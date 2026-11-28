@@ -4462,6 +4462,7 @@
             <button class="tab-btn" id="tab-btn-hava-durumu" onclick="openTab('tab-hava-durumu', this)"><span class="tab-icon">⛅</span> <span class="tab-text">Hava Durumu</span></button>
             <button class="tab-btn" id="tab-btn-barcode" onclick="openTab('tab-barcode', this)"><span class="tab-icon">🏷️</span> <span class="tab-text">Barkod/Satış</span></button>
             <button class="tab-btn" id="tab-btn-excel" onclick="openTab('tab-excel', this)"><span class="tab-icon">📊</span> <span class="tab-text">Tablo &amp; Grafikler</span></button>
+            <button class="tab-btn" id="tab-btn-belgeler" onclick="openTab('tab-belgeler', this)"><span class="tab-icon">📁</span> <span class="tab-text">Belgeler</span></button>
             <button class="tab-btn cam-admin" id="tab-btn-camera" onclick="openTab('tab-camera', this)"><span class="tab-icon">📹</span> <span class="tab-text">Atölye Kamerası</span></button>
             <button class="tab-btn" id="tab-btn-settings" onclick="openTab('tab-settings', this)"><span class="tab-icon">⚙️</span> <span class="tab-text">Ayarlar</span></button>
         </nav>
@@ -4505,6 +4506,9 @@
                     </button>
                     <button onclick="openTab('tab-excel', this)" class="nav-link" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; text-align: left; transition: all 0.2s;">
                         <span style="font-size: 17px;">📊</span> <span class="sidebar-hide-on-collapse">Tablo &amp; Grafikler</span>
+                    </button>
+                    <button onclick="openTab('tab-belgeler', this)" class="nav-link" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; text-align: left; transition: all 0.2s;">
+                        <span style="font-size: 17px;">📁</span> <span class="sidebar-hide-on-collapse">Belgeler</span>
                     </button>
                     <button onclick="openTab('tab-camera', this)" class="nav-link cam-admin" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; text-align: left; transition: all 0.2s;">
                         <span style="font-size: 17px;">📹</span> <span class="sidebar-hide-on-collapse">Atölye Kamerası</span>
@@ -5793,6 +5797,298 @@
                 };
             })();
             </script>
+
+            <!-- 📁 TAB: BELGELER -->
+            <style>
+                .bg-wrap { display:flex; flex-direction:column; gap:16px; }
+                .bg-head h2 { margin:0 0 4px; }
+                .bg-head p { margin:0; opacity:.8; font-size:13px; }
+                .bg-form { display:grid; grid-template-columns: 1fr 1fr; gap:10px; padding:14px; border-radius:16px; background:rgba(255,255,255,.35); border:1px solid rgba(255,255,255,.6); }
+                .bg-form .full { grid-column: 1 / -1; }
+                .bg-form label { display:block; font-size:12px; font-weight:800; margin-bottom:4px; }
+                .bg-form .aero-input { width:100%; box-sizing:border-box; }
+                .bg-form textarea.aero-input { min-height:64px; resize:vertical; font-family:inherit; }
+                .bg-drop { border:2px dashed rgba(2,132,199,.55); border-radius:14px; padding:18px; text-align:center; cursor:pointer; font-weight:700; font-size:13px; background:rgba(255,255,255,.3); transition:all .2s; }
+                .bg-drop.over, .bg-drop:hover { background:rgba(255,255,255,.65); border-color:#0284c7; }
+                .bg-drop small { display:block; font-weight:500; opacity:.75; margin-top:4px; }
+                .bg-secili { margin-top:8px; font-size:12px; font-weight:700; }
+                .bg-bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+                .bg-bar .aero-input { flex:1; min-width:160px; box-sizing:border-box; }
+                .bg-count { font-size:12px; font-weight:800; opacity:.8; }
+                .bg-list { display:grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
+                .bg-item { display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:16px; background:rgba(255,255,255,.5); border:1px solid rgba(255,255,255,.7); box-shadow:0 2px 8px rgba(0,0,0,.06); }
+                .bg-top { display:flex; gap:10px; align-items:flex-start; }
+                .bg-thumb { width:64px; height:64px; border-radius:12px; flex-shrink:0; background:rgba(2,132,199,.12); display:flex; align-items:center; justify-content:center; font-size:30px; overflow:hidden; cursor:pointer; }
+                .bg-thumb img { width:100%; height:100%; object-fit:cover; }
+                .bg-info { min-width:0; flex:1; }
+                .bg-name { font-weight:800; font-size:14px; word-break:break-word; }
+                .bg-meta { font-size:11px; opacity:.75; margin-top:2px; }
+                .bg-cat { display:inline-block; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:10px; background:rgba(2,132,199,.18); margin-top:4px; }
+                .bg-desc { font-size:12.5px; line-height:1.4; word-break:break-word; opacity:.9; }
+                .bg-act { display:flex; gap:6px; flex-wrap:wrap; }
+                .bg-act .aero-btn { padding:5px 10px; font-size:12px; }
+                .bg-empty { text-align:center; padding:30px 10px; opacity:.7; font-weight:700; grid-column:1/-1; }
+                #bg-modal { position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,.65); display:none; align-items:center; justify-content:center; padding:16px; }
+                #bg-modal.open { display:flex; }
+                #bg-modal .bg-mbox { background:#fff; color:#01579b; border-radius:16px; width:min(960px,100%); max-height:94vh; display:flex; flex-direction:column; overflow:hidden; }
+                #bg-modal .bg-mhead { display:flex; gap:8px; align-items:center; padding:10px 14px; border-bottom:1px solid #e0e0e0; }
+                #bg-modal .bg-mhead b { flex:1; word-break:break-word; }
+                #bg-modal .bg-mbody { flex:1; overflow:auto; min-height:200px; display:flex; align-items:center; justify-content:center; background:#f5f5f5; }
+                #bg-modal .bg-mbody img { max-width:100%; max-height:80vh; }
+                #bg-modal .bg-mbody iframe { width:100%; height:80vh; border:0; }
+                @media (max-width:640px){ .bg-form{ grid-template-columns:1fr; } }
+            </style>
+            <div id="tab-belgeler" class="tab-content">
+                <div class="card glass">
+                    <div class="bg-wrap">
+                        <div class="bg-head">
+                            <h2>📁 Belgeler</h2>
+                            <p>Belgelerinizi PDF veya resim olarak yükleyin; ad ve açıklama ekleyin, istediğiniz zaman görüntüleyin veya indirin.</p>
+                        </div>
+
+                        <div class="bg-form">
+                            <div>
+                                <label for="bg-ad">Belge adı *</label>
+                                <input type="text" id="bg-ad" class="aero-input" placeholder="örn. Organik Sertifika 2026" maxlength="120">
+                            </div>
+                            <div>
+                                <label for="bg-kat">Kategori</label>
+                                <select id="bg-kat" class="aero-input">
+                                    <option>Genel</option><option>Sertifika</option><option>Sözleşme</option><option>Fatura / Makbuz</option>
+                                    <option>Rapor</option><option>Toplantı Tutanağı</option><option>Fotoğraf</option><option>Diğer</option>
+                                </select>
+                            </div>
+                            <div class="full">
+                                <label for="bg-acik">Açıklama</label>
+                                <textarea id="bg-acik" class="aero-input" placeholder="Belge hakkında kısa not..." maxlength="600"></textarea>
+                            </div>
+                            <div class="full">
+                                <div class="bg-drop" id="bg-drop">
+                                    📎 Dosya seçmek için tıklayın veya buraya sürükleyin
+                                    <small>PDF, JPG, PNG, WEBP · en fazla 15 MB</small>
+                                </div>
+                                <input type="file" id="bg-dosya" accept="application/pdf,image/*,.pdf" style="display:none;">
+                                <div class="bg-secili" id="bg-secili"></div>
+                            </div>
+                            <div class="full" style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <button class="aero-btn btn-green" id="bg-kaydet">💾 Belgeyi Kaydet</button>
+                                <button class="aero-btn" id="bg-iptal" style="display:none;">✖ Düzenlemeyi İptal Et</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-bar">
+                            <input type="text" id="bg-ara" class="aero-input" placeholder="🔍 Belge adı veya açıklamada ara...">
+                            <select id="bg-filtre" class="aero-input" style="max-width:200px;">
+                                <option value="">Tüm kategoriler</option>
+                                <option>Genel</option><option>Sertifika</option><option>Sözleşme</option><option>Fatura / Makbuz</option>
+                                <option>Rapor</option><option>Toplantı Tutanağı</option><option>Fotoğraf</option><option>Diğer</option>
+                            </select>
+                            <span class="bg-count" id="bg-sayi"></span>
+                        </div>
+
+                        <div class="bg-list" id="bg-liste"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bg-modal" onclick="if(event.target===this) belgeKapat()">
+                <div class="bg-mbox">
+                    <div class="bg-mhead">
+                        <b id="bg-mbaslik"></b>
+                        <button class="aero-btn" id="bg-mindir">⬇ İndir</button>
+                        <button class="aero-btn btn-red" onclick="belgeKapat()">✖ Kapat</button>
+                    </div>
+                    <div class="bg-mbody" id="bg-mbody"></div>
+                </div>
+            </div>
+
+            <script>
+            (function () {
+                'use strict';
+                var DB_AD = 'bkvBelgelerDB', STORE = 'belgeler', MAX = 15 * 1024 * 1024;
+                var db = null, secilenDosya = null, duzenleId = null, onizUrl = null, kisaUrller = [];
+
+                function g(id) { return document.getElementById(id); }
+                function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+                function bildir(m, t) { if (typeof showNotification === 'function') showNotification(m, t || 'success'); else alert(m); }
+                function boyut(b) { return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB'; }
+                function tarih(ts) { try { return new Date(ts).toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric' }); } catch (e) { return ''; } }
+                function adSafe(n) { return String(n || 'belge').replace(/[\\/:*?"<>|]+/g, '_').trim() || 'belge'; }
+                function uzanti(d) {
+                    var m = (d.dosyaAdi || '').match(/\.([A-Za-z0-9]{1,5})$/);
+                    if (m) return '.' + m[1].toLowerCase();
+                    return d.tip === 'application/pdf' ? '.pdf' : ({ 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif' }[d.tip] || '.jpg');
+                }
+
+                function dbAc() {
+                    return new Promise(function (res, rej) {
+                        if (db) return res(db);
+                        if (!window.indexedDB) return rej(new Error('Tarayıcı IndexedDB desteklemiyor'));
+                        var r = indexedDB.open(DB_AD, 1);
+                        r.onupgradeneeded = function () { r.result.createObjectStore(STORE, { keyPath: 'id' }); };
+                        r.onsuccess = function () { db = r.result; res(db); };
+                        r.onerror = function () { rej(r.error); };
+                    });
+                }
+                function tx(mod, fn) {
+                    return dbAc().then(function (d) {
+                        return new Promise(function (res, rej) {
+                            var t = d.transaction(STORE, mod), st = t.objectStore(STORE), rq = fn(st);
+                            t.oncomplete = function () { res(rq && rq.result); };
+                            t.onerror = t.onabort = function () { rej(t.error); };
+                        });
+                    });
+                }
+                function hepsi() { return tx('readonly', function (s) { return s.getAll(); }); }
+                function getir(id) { return tx('readonly', function (s) { return s.get(id); }); }
+                function yaz(k) { return tx('readwrite', function (s) { return s.put(k); }); }
+                function sil(id) { return tx('readwrite', function (s) { return s.delete(id); }); }
+
+                function formuSifirla() {
+                    g('bg-ad').value = ''; g('bg-acik').value = ''; g('bg-kat').value = 'Genel';
+                    g('bg-dosya').value = ''; secilenDosya = null; duzenleId = null;
+                    g('bg-secili').textContent = '';
+                    g('bg-kaydet').textContent = '💾 Belgeyi Kaydet';
+                    g('bg-iptal').style.display = 'none';
+                }
+
+                function dosyaSec(f) {
+                    if (!f) return;
+                    var pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+                    var img = (f.type || '').indexOf('image/') === 0;
+                    if (!pdf && !img) { bildir('⚠️ Yalnızca PDF veya resim dosyası yükleyebilirsiniz.', 'warning'); return; }
+                    if (f.size > MAX) { bildir('⚠️ Dosya çok büyük (en fazla 15 MB).', 'warning'); return; }
+                    secilenDosya = f;
+                    g('bg-secili').textContent = '✅ ' + f.name + ' (' + boyut(f.size) + ')';
+                    if (!g('bg-ad').value.trim()) g('bg-ad').value = f.name.replace(/\.[^.]+$/, '');
+                }
+
+                function kaydet() {
+                    var ad = g('bg-ad').value.trim();
+                    if (!ad) { bildir('⚠️ Lütfen belge adını yazın.', 'warning'); g('bg-ad').focus(); return; }
+                    var kat = g('bg-kat').value, acik = g('bg-acik').value.trim();
+                    var kullanici = sessionStorage.getItem('currentUser') || 'Kullanıcı';
+
+                    if (duzenleId) {
+                        getir(duzenleId).then(function (d) {
+                            if (!d) throw new Error('Belge bulunamadı');
+                            d.ad = ad; d.kategori = kat; d.aciklama = acik;
+                            if (secilenDosya) {
+                                d.blob = secilenDosya; d.tip = secilenDosya.type || (/\.pdf$/i.test(secilenDosya.name) ? 'application/pdf' : 'image/jpeg');
+                                d.dosyaAdi = secilenDosya.name; d.boyut = secilenDosya.size;
+                            }
+                            return yaz(d);
+                        }).then(function () { formuSifirla(); bildir('✅ Belge güncellendi.'); listele(); })
+                          .catch(function (e) { bildir('❌ Güncellenemedi: ' + e.message, 'error'); });
+                        return;
+                    }
+                    if (!secilenDosya) { bildir('⚠️ Lütfen bir PDF veya resim seçin.', 'warning'); return; }
+                    var tip = secilenDosya.type || (/\.pdf$/i.test(secilenDosya.name) ? 'application/pdf' : 'image/jpeg');
+                    var kayit = {
+                        id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+                        ad: ad, kategori: kat, aciklama: acik, blob: secilenDosya, tip: tip,
+                        dosyaAdi: secilenDosya.name, boyut: secilenDosya.size, tarih: Date.now(), yukleyen: kullanici
+                    };
+                    yaz(kayit).then(function () { formuSifirla(); bildir('✅ Belge kaydedildi.'); listele(); })
+                      .catch(function (e) { bildir('❌ Kaydedilemedi: ' + e.message, 'error'); });
+                }
+
+                function listele() {
+                    var liste = g('bg-liste');
+                    hepsi().then(function (tum) {
+                        kisaUrller.forEach(function (u) { URL.revokeObjectURL(u); }); kisaUrller = [];
+                        var q = g('bg-ara').value.trim().toLocaleLowerCase('tr'), k = g('bg-filtre').value;
+                        var l = (tum || []).filter(function (d) {
+                            if (k && d.kategori !== k) return false;
+                            return !q || (d.ad + ' ' + (d.aciklama || '') + ' ' + (d.dosyaAdi || '')).toLocaleLowerCase('tr').indexOf(q) > -1;
+                        }).sort(function (a, b) { return b.tarih - a.tarih; });
+                        g('bg-sayi').textContent = l.length + ' / ' + (tum || []).length + ' belge';
+                        if (!l.length) { liste.innerHTML = '<div class="bg-empty">' + ((tum || []).length ? 'Aramaya uygun belge bulunamadı.' : '📂 Henüz belge yok. Yukarıdan ilk belgenizi ekleyin.') + '</div>'; return; }
+                        liste.innerHTML = l.map(function (d) {
+                            var isImg = (d.tip || '').indexOf('image/') === 0, th;
+                            if (isImg) { var u = URL.createObjectURL(d.blob); kisaUrller.push(u); th = '<img src="' + u + '" alt="">'; } else th = '📄';
+                            return '<div class="bg-item" data-id="' + esc(d.id) + '">' +
+                                '<div class="bg-top"><div class="bg-thumb" data-act="ac">' + th + '</div>' +
+                                '<div class="bg-info"><div class="bg-name">' + esc(d.ad) + '</div>' +
+                                '<div class="bg-meta">' + tarih(d.tarih) + ' · ' + boyut(d.boyut || 0) + ' · ' + esc(d.yukleyen || '') + '</div>' +
+                                '<span class="bg-cat">' + esc(d.kategori || 'Genel') + '</span></div></div>' +
+                                (d.aciklama ? '<div class="bg-desc">' + esc(d.aciklama) + '</div>' : '') +
+                                '<div class="bg-act"><button class="aero-btn" data-act="ac">👁 Aç</button>' +
+                                '<button class="aero-btn btn-green" data-act="indir">⬇ İndir</button>' +
+                                '<button class="aero-btn" data-act="duzenle">✏️ Düzenle</button>' +
+                                '<button class="aero-btn btn-red" data-act="sil">🗑️ Sil</button></div></div>';
+                        }).join('');
+                    }).catch(function (e) {
+                        liste.innerHTML = '<div class="bg-empty">❌ Belgeler okunamadı: ' + esc(e.message) + '</div>';
+                    });
+                }
+
+                function indir(d) {
+                    var u = URL.createObjectURL(d.blob), a = document.createElement('a');
+                    var ad = adSafe(d.ad), ext = uzanti(d);
+                    a.href = u; a.download = ad.toLowerCase().endsWith(ext) ? ad : ad + ext;
+                    document.body.appendChild(a); a.click(); a.remove();
+                    setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+                }
+
+                window.belgeKapat = function () {
+                    g('bg-modal').classList.remove('open'); g('bg-mbody').innerHTML = '';
+                    if (onizUrl) { URL.revokeObjectURL(onizUrl); onizUrl = null; }
+                };
+                function onizle(d) {
+                    if (onizUrl) URL.revokeObjectURL(onizUrl);
+                    onizUrl = URL.createObjectURL(d.blob);
+                    g('bg-mbaslik').textContent = d.ad;
+                    g('bg-mindir').onclick = function () { indir(d); };
+                    g('bg-mbody').innerHTML = (d.tip || '').indexOf('image/') === 0
+                        ? '<img src="' + onizUrl + '" alt="">'
+                        : '<iframe src="' + onizUrl + '" title="PDF"></iframe>';
+                    g('bg-modal').classList.add('open');
+                }
+
+                function duzenle(d) {
+                    duzenleId = d.id; secilenDosya = null;
+                    g('bg-ad').value = d.ad; g('bg-acik').value = d.aciklama || ''; g('bg-kat').value = d.kategori || 'Genel';
+                    g('bg-secili').textContent = '✏️ Düzenleniyor — dosyayı değiştirmek isterseniz yeni dosya seçin (mevcut: ' + (d.dosyaAdi || '') + ')';
+                    g('bg-kaydet').textContent = '💾 Değişiklikleri Kaydet';
+                    g('bg-iptal').style.display = '';
+                    g('bg-ad').scrollIntoView({ behavior: 'smooth', block: 'center' }); g('bg-ad').focus();
+                }
+
+                var hazir = false;
+                function kur() {
+                    if (hazir) return; hazir = true;
+                    var drop = g('bg-drop'), inp = g('bg-dosya');
+                    drop.addEventListener('click', function () { inp.click(); });
+                    inp.addEventListener('change', function () { dosyaSec(inp.files[0]); });
+                    ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+                    ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+                    drop.addEventListener('drop', function (e) { dosyaSec(e.dataTransfer.files[0]); });
+                    g('bg-kaydet').addEventListener('click', kaydet);
+                    g('bg-iptal').addEventListener('click', formuSifirla);
+                    g('bg-ara').addEventListener('input', listele);
+                    g('bg-filtre').addEventListener('change', listele);
+                    g('bg-liste').addEventListener('click', function (e) {
+                        var btn = e.target.closest('[data-act]'); if (!btn) return;
+                        var id = btn.closest('.bg-item').getAttribute('data-id'), act = btn.getAttribute('data-act');
+                        getir(id).then(function (d) {
+                            if (!d) return;
+                            if (act === 'ac') onizle(d);
+                            else if (act === 'indir') indir(d);
+                            else if (act === 'duzenle') duzenle(d);
+                            else if (act === 'sil') {
+                                if (confirm('"' + d.ad + '" belgesi kalıcı olarak silinsin mi?')) {
+                                    sil(id).then(function () { if (duzenleId === id) formuSifirla(); bildir('🗑️ Belge silindi.'); listele(); });
+                                }
+                            }
+                        });
+                    });
+                    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') belgeKapat(); });
+                }
+                window.belgelerAc = function () { kur(); listele(); };
+            })();
+            </script>
+
 
             <!-- TAB 9: AYARLAR -->
             <div id="tab-settings" class="tab-content">
@@ -8250,6 +8546,7 @@
             if (tabId === 'tab-uretim' && typeof window.uretimAc === 'function') window.uretimAc();
             if (tabId === 'tab-tohum' && typeof window.tohumAc === 'function') window.tohumAc();
             if (tabId === 'tab-excel' && typeof window.renderDashCharts === 'function') window.renderDashCharts();
+            if (tabId === 'tab-belgeler' && typeof window.belgelerAc === 'function') window.belgelerAc();
             if (targetTab) targetTab.classList.add('active');
             if (btnElement) {
                 btnElement.classList.add('active');
