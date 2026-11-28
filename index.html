@@ -6065,7 +6065,7 @@
                                             <span class="aero-switch-desc">En uygun modeli otomatik seçer, yoğunlukta yedeklere geçer.</span>
                                         </div>
                                         <div class="aero-toggle-switch">
-                                            <input type="checkbox" id="eco-cfg-model-auto" class="toggle-blue">
+                                            <input type="checkbox" id="eco-cfg-model-auto" class="toggle-blue" checked>
                                             <span class="aero-toggle-track"></span>
                                         </div>
                                     </label>
@@ -6191,7 +6191,7 @@
                     <button type="button" data-m="lettuce" onclick="marulModelPick('lettuce')"><b>🥬 Terra Lettuce</b><small>Groq altyapısı, çok hızlı</small><i>✓</i></button>
                     <button type="button" data-m="live" onclick="marulLiveOpen()"><b>🎙️ Terra Live</b><small>Sesli sohbet: konuş, sesli cevap versin</small><i></i></button>
                 </div>
-                <button type="button" class="marul-model-btn" title="Yapay zeka modeli" onclick="marulModelMenu(event)">⚡ Terra ⌄</button>
+                <button type="button" class="marul-model-btn" title="Yapay zeka modeli" onclick="marulModelMenu(event)">🤖 Terra Otomatik ⌄</button>
             </div>
             <div id="marul-img-prev" style="display:none"></div>
             <input type="file" id="marul-file" accept="image/*" style="display:none" onchange="marulPickImg(this)">
@@ -10042,7 +10042,7 @@
             set('eco-cfg-tone', el => el.value = c.tone || 'friendly');
             set('eco-cfg-emoji', el => el.value = c.emoji || 'many');
             set('eco-cfg-limit', el => el.value = Number(c.dailyLimit) || 0);
-            { const sm = Array.isArray(c.studentModels) ? c.studentModels : ['flash','lite'];
+            { const sm = Array.isArray(c.studentModels) ? c.studentModels : ['auto','flash','lite'];
               set('eco-cfg-model-auto', el => el.checked = sm.indexOf('auto') > -1);
               set('eco-cfg-model-flash', el => el.checked = sm.indexOf('flash') > -1);
               set('eco-cfg-model-lite', el => el.checked = sm.indexOf('lite') > -1);
@@ -15127,10 +15127,10 @@ function marulMic(input,where,btn){
   try{rec.start();}catch(e){btn.classList.remove('rec');marulRec=null;}
 }
 var MARUL_MODEL_FLASH='gemini-flash-latest', MARUL_MODEL_LITE='gemini-flash-lite-latest', MARUL_MODEL_LETTUCE='lettuce', MARUL_MODEL_AUTO='auto';
-var MARUL_LETTUCE_PICK=false, MARUL_AUTO_PICK=false; try{ var _mt=localStorage.getItem('MARUL_TIER'); MARUL_LETTUCE_PICK=(_mt==='lettuce'); MARUL_AUTO_PICK=(_mt==='auto'); }catch(e){}
+var MARUL_LETTUCE_PICK=false, MARUL_AUTO_PICK=true; try{ var _mt=localStorage.getItem('MARUL_TIER'); if(_mt!==null){ MARUL_LETTUCE_PICK=(_mt==='lettuce'); MARUL_AUTO_PICK=(_mt==='auto'); } }catch(e){}
 function marulModelIsLite(){return /lite/i.test(String(MARUL_MODEL||''));}
 // Öğrencilere izin verilen modeller (yönetici ayarı). Tanımsız = Terra ve Terra Lite serbest.
-function marulStudentAllowed(){ var a=marulCfg().studentModels; if(!Array.isArray(a)) return ['flash','lite']; a=a.filter(function(x){return x==='auto'||x==='flash'||x==='lite'||x==='lettuce';}); return a.length?a:['flash','lite']; }
+function marulStudentAllowed(){ var a=marulCfg().studentModels; if(!Array.isArray(a)) return ['auto','flash','lite']; a=a.filter(function(x){return x==='auto'||x==='flash'||x==='lite'||x==='lettuce';}); return a.length?a:['auto','flash','lite']; }
 // 🎙️ Terra Live: yönetici her zaman; öğrenci yalnızca yönetici açtıysa (varsayılan kapalı)
 function marulLiveAllowed(){ try{ if(sessionStorage.getItem('isUnlocked')!=='true') return false; if(marulIsAdminNow()) return true; var a=marulCfg().studentModels; return Array.isArray(a)&&a.indexOf('live')>-1; }catch(e){ return false; } }
 function marulIsAdminNow(){ try{ return (sessionStorage.getItem('isUnlocked')==='true') && (typeof marulIsAdmin==='function') && marulIsAdmin(); }catch(e){ return false; } }
