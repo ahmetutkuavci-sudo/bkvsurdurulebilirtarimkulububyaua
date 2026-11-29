@@ -5884,6 +5884,7 @@
                                 <option>Rapor</option><option>Toplantı Tutanağı</option><option>Fotoğraf</option><option>Diğer</option>
                             </select>
                             <span class="bg-count" id="bg-sayi"></span>
+                            <span class="bg-count" id="bg-bulut"></span>
                         </div>
 
                         <div class="bg-list" id="bg-liste"></div>
@@ -5905,12 +5906,13 @@
             <script>
             (function () {
                 'use strict';
-                var DB_AD = 'bkvBelgelerDB', STORE = 'belgeler', MAX = 15 * 1024 * 1024;
+                var DB_AD = 'bkvBelgelerDB', STORE = 'belgeler', MAX = 15 * 1024 * 1024, THUMB_MAX = 1.5 * 1048576;
                 var db = null, secilenDosya = null, duzenleId = null, onizUrl = null, kisaUrller = [];
+                var bulutListe = null, bulutOnbellek = false, bulutHata = null, bulutIptal = null, listeNo = 0, sonListe = [], mesgul = false;
 
                 function g(id) { return document.getElementById(id); }
                 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
-                function bildir(m, t) { if (typeof showNotification === 'function') showNotification(m, t || 'success'); else alert(m); }
+                function bildir(m, t, s) { if (typeof showNotification === 'function') showNotification(m, t || 'success', s); else alert(m); }
                 function boyut(b) { return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB'; }
                 function tarih(ts) { try { return new Date(ts).toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric' }); } catch (e) { return ''; } }
                 function adSafe(n) { return String(n || 'belge').replace(/[\\/:*?"<>|]+/g, '_').trim() || 'belge'; }
@@ -5918,6 +5920,13 @@
                     var m = (d.dosyaAdi || '').match(/\.([A-Za-z0-9]{1,5})$/);
                     if (m) return '.' + m[1].toLowerCase();
                     return d.tip === 'application/pdf' ? '.pdf' : ({ 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif' }[d.tip] || '.jpg');
+                }
+                function bulut() { return window.bkvBelgeCloud || null; }
+                function hataMesaj(e) {
+                    var m = (e && (e.code || e.message)) ? String(e.code || e.message) : 'bilinmeyen hata';
+                    if (/permission|PERMISSION/.test(m)) return 'Firestore kuralları "belgeler" ve "belgeler_parcalar" koleksiyonlarına yazmaya izin vermiyor (Firebase Console > Firestore > Rules).';
+                    if (/unavailable|network|offline/i.test(m)) return 'Bulut sunucusuna ulaşılamadı. İnternet bağlantınızı kontrol edin.';
+                    return m;
                 }
 
                 function dbAc() {
@@ -5944,6 +5953,17 @@
                 function yaz(k) { return tx('readwrite', function (s) { return s.put(k); }); }
                 function sil(id) { return tx('readwrite', function (s) { return s.delete(id); }); }
 
+                function metaOf(d) {
+                    return { id: d.id, ad: d.ad, kategori: d.kategori || 'Genel', aciklama: d.aciklama || '', tip: d.tip || '', dosyaAdi: d.dosyaAdi || '', boyut: d.boyut || 0, tarih: d.tarih || Date.now(), yukleyen: d.yukleyen || '' };
+                }
+                function bul(id) { for (var i = 0; i < sonListe.length; i++) if (sonListe[i].id === id) return sonListe[i]; return null; }
+
+                function ilerleme(p, etiket) { g('bg-kaydet').textContent = '☁️ ' + (etiket || 'Yükleniyor') + ' %' + Math.round(p * 100); }
+                function mesgulYap(a) {
+                    mesgul = a; g('bg-kaydet').disabled = a;
+                    if (!a) g('bg-kaydet').textContent = duzenleId ? '💾 Değişiklikleri Kaydet' : '💾 Belgeyi Kaydet';
+                }
+
                 function formuSifirla() {
                     g('bg-ad').value = ''; g('bg-acik').value = ''; g('bg-kat').value = 'Genel';
                     g('bg-dosya').value = ''; secilenDosya = null; duzenleId = null;
@@ -5963,23 +5983,46 @@
                     if (!g('bg-ad').value.trim()) g('bg-ad').value = f.name.replace(/\.[^.]+$/, '');
                 }
 
+                // Yerel kaydı buluta gönderir; başarılıysa yerel kaydı "bulut:true" işaretler
+                function buluta(kayit, oldCount) {
+                    var c = bulut();
+                    if (!c) return Promise.reject(new Error('Bulut bağlantısı henüz hazır değil'));
+                    return c.upload(metaOf(kayit), kayit.blob, function (p) { ilerleme(p); }, oldCount).then(function (n) {
+                        kayit.bulut = true; kayit.parca = n; return yaz(kayit);
+                    });
+                }
+
                 function kaydet() {
+                    if (mesgul) return;
                     var ad = g('bg-ad').value.trim();
                     if (!ad) { bildir('⚠️ Lütfen belge adını yazın.', 'warning'); g('bg-ad').focus(); return; }
                     var kat = g('bg-kat').value, acik = g('bg-acik').value.trim();
                     var kullanici = sessionStorage.getItem('currentUser') || 'Kullanıcı';
 
                     if (duzenleId) {
-                        getir(duzenleId).then(function (d) {
-                            if (!d) throw new Error('Belge bulunamadı');
+                        var eskiD = bul(duzenleId), id = duzenleId;
+                        if (!eskiD) { bildir('❌ Belge bulunamadı.', 'error'); return; }
+                        mesgulYap(true);
+                        getir(id).then(function (rec) {
+                            var d = rec || Object.assign({}, eskiD);
                             d.ad = ad; d.kategori = kat; d.aciklama = acik;
                             if (secilenDosya) {
                                 d.blob = secilenDosya; d.tip = secilenDosya.type || (/\.pdf$/i.test(secilenDosya.name) ? 'application/pdf' : 'image/jpeg');
                                 d.dosyaAdi = secilenDosya.name; d.boyut = secilenDosya.size;
                             }
+                            if (!d.blob && !eskiD.bulut) throw new Error('Dosya içeriği bulunamadı');
+                            d.parca = eskiD.parca || d.parca || 0;
+                            var c = bulut();
+                            if (secilenDosya) {
+                                return yaz(Object.assign({}, d, { bulut: false })).then(function () { return buluta(d, eskiD.parca || 0); });
+                            }
+                            if (eskiD.bulut) {
+                                if (!c) throw new Error('Bulut bağlantısı henüz hazır değil');
+                                return c.updateMeta(id, { ad: ad, kategori: kat, aciklama: acik }).then(function () { if (rec) { rec.ad = ad; rec.kategori = kat; rec.aciklama = acik; return yaz(rec); } });
+                            }
                             return yaz(d);
-                        }).then(function () { formuSifirla(); bildir('✅ Belge güncellendi.'); listele(); })
-                          .catch(function (e) { bildir('❌ Güncellenemedi: ' + e.message, 'error'); });
+                        }).then(function () { formuSifirla(); mesgulYap(false); bildir('✅ Belge güncellendi.'); listele(); })
+                          .catch(function (e) { mesgulYap(false); bildir('❌ Güncellenemedi: ' + hataMesaj(e), 'error', 7000); listele(); });
                         return;
                     }
                     if (!secilenDosya) { bildir('⚠️ Lütfen bir PDF veya resim seçin.', 'warning'); return; }
@@ -5987,48 +6030,126 @@
                     var kayit = {
                         id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
                         ad: ad, kategori: kat, aciklama: acik, blob: secilenDosya, tip: tip,
-                        dosyaAdi: secilenDosya.name, boyut: secilenDosya.size, tarih: Date.now(), yukleyen: kullanici
+                        dosyaAdi: secilenDosya.name, boyut: secilenDosya.size, tarih: Date.now(), yukleyen: kullanici, bulut: false
                     };
-                    yaz(kayit).then(function () { formuSifirla(); bildir('✅ Belge kaydedildi.'); listele(); })
-                      .catch(function (e) { bildir('❌ Kaydedilemedi: ' + e.message, 'error'); });
+                    mesgulYap(true);
+                    yaz(kayit).then(function () { return buluta(kayit, 0); })
+                      .then(function () { formuSifirla(); mesgulYap(false); bildir('✅ Belge buluta (Firebase) kaydedildi.'); listele(); })
+                      .catch(function (e) {
+                          mesgulYap(false);
+                          formuSifirla(); listele();
+                          bildir('⚠️ Belge bu cihaza kaydedildi ancak buluta yüklenemedi: ' + hataMesaj(e) + ' Karttaki "☁️ Buluta Yükle" ile tekrar deneyebilirsiniz.', 'warning', 9000);
+                      });
+                }
+
+                // Bulut listesi + yalnızca bu cihazdaki kayıtlar
+                function birlesik() {
+                    return hepsi().then(function (yerel) {
+                        var harita = {}, sonuc = [], silinecek = [];
+                        (yerel || []).forEach(function (r) { harita[r.id] = r; });
+                        var bulutKimlik = {};
+                        (bulutListe || []).forEach(function (m) {
+                            bulutKimlik[m.id] = true;
+                            sonuc.push(Object.assign({}, m, { bulut: true, yerelVar: !!(harita[m.id] && harita[m.id].blob) }));
+                        });
+                        (yerel || []).forEach(function (r) {
+                            if (bulutKimlik[r.id]) return;
+                            // Buluta yüklenmişti ama artık bulutta yok → başka cihazdan silinmiş
+                            if (r.bulut === true && bulutListe !== null && !bulutOnbellek) { silinecek.push(r.id); return; }
+                            var m = metaOf(r); m.bulut = !!r.bulut; m.parca = r.parca || 0; m.yerelVar = true; sonuc.push(m);
+                        });
+                        silinecek.forEach(function (id) { sil(id).catch(function () {}); });
+                        return sonuc;
+                    });
+                }
+
+                function blobAl(d) {
+                    return getir(d.id).then(function (rec) {
+                        if (rec && rec.blob) return rec.blob;
+                        if (!d.bulut || !bulut()) return null;
+                        ilerleme(0, 'İndiriliyor');
+                        return bulut().download(d.id, d.parca || 1, d.tip, function (p) { ilerleme(p, 'İndiriliyor'); }).then(function (b) {
+                            mesgulYap(false);
+                            var kayit = Object.assign({}, metaOf(d), { blob: b, bulut: true, parca: d.parca || 1 });
+                            return yaz(kayit).catch(function () {}).then(function () { return b; });
+                        }, function (e) { mesgulYap(false); throw e; });
+                    });
+                }
+                function blobAlSessiz(d) {
+                    return getir(d.id).then(function (rec) {
+                        if (rec && rec.blob) return rec.blob;
+                        if (!d.bulut || !bulut()) return null;
+                        return bulut().download(d.id, d.parca || 1, d.tip).then(function (b) {
+                            return yaz(Object.assign({}, metaOf(d), { blob: b, bulut: true, parca: d.parca || 1 })).catch(function () {}).then(function () { return b; });
+                        });
+                    });
+                }
+
+                function durumYaz() {
+                    var el = g('bg-bulut'); if (!el) return;
+                    if (bulutHata) { el.textContent = '☁️ Bulut: hata'; el.title = hataMesaj(bulutHata); el.style.color = '#c62828'; }
+                    else if (bulutListe === null) { el.textContent = '☁️ Bulut: bağlanıyor…'; el.title = ''; el.style.color = ''; }
+                    else { el.textContent = bulutOnbellek ? '☁️ Bulut: çevrimdışı (önbellek)' : '☁️ Bulut: bağlı'; el.title = ''; el.style.color = bulutOnbellek ? '#e65100' : '#2e7d32'; }
                 }
 
                 function listele() {
-                    var liste = g('bg-liste');
-                    hepsi().then(function (tum) {
+                    var liste = g('bg-liste'), no = ++listeNo;
+                    durumYaz();
+                    birlesik().then(function (tum) {
+                        if (no !== listeNo) return;
                         kisaUrller.forEach(function (u) { URL.revokeObjectURL(u); }); kisaUrller = [];
+                        sonListe = tum;
                         var q = g('bg-ara').value.trim().toLocaleLowerCase('tr'), k = g('bg-filtre').value;
-                        var l = (tum || []).filter(function (d) {
+                        var l = tum.filter(function (d) {
                             if (k && d.kategori !== k) return false;
                             return !q || (d.ad + ' ' + (d.aciklama || '') + ' ' + (d.dosyaAdi || '')).toLocaleLowerCase('tr').indexOf(q) > -1;
                         }).sort(function (a, b) { return b.tarih - a.tarih; });
-                        g('bg-sayi').textContent = l.length + ' / ' + (tum || []).length + ' belge';
-                        if (!l.length) { liste.innerHTML = '<div class="bg-empty">' + ((tum || []).length ? 'Aramaya uygun belge bulunamadı.' : '📂 Henüz belge yok. Yukarıdan ilk belgenizi ekleyin.') + '</div>'; return; }
+                        g('bg-sayi').textContent = l.length + ' / ' + tum.length + ' belge';
+                        if (!l.length) { liste.innerHTML = '<div class="bg-empty">' + (tum.length ? 'Aramaya uygun belge bulunamadı.' : '📂 Henüz belge yok. Yukarıdan ilk belgenizi ekleyin.') + '</div>'; return; }
                         liste.innerHTML = l.map(function (d) {
-                            var isImg = (d.tip || '').indexOf('image/') === 0, th;
-                            if (isImg) { var u = URL.createObjectURL(d.blob); kisaUrller.push(u); th = '<img src="' + u + '" alt="">'; } else th = '📄';
+                            var isImg = (d.tip || '').indexOf('image/') === 0;
+                            var th = isImg ? '<span data-thumb="' + esc(d.id) + '">🖼️</span>' : '📄';
                             return '<div class="bg-item" data-id="' + esc(d.id) + '">' +
                                 '<div class="bg-top"><div class="bg-thumb" data-act="ac">' + th + '</div>' +
                                 '<div class="bg-info"><div class="bg-name">' + esc(d.ad) + '</div>' +
                                 '<div class="bg-meta">' + tarih(d.tarih) + ' · ' + boyut(d.boyut || 0) + ' · ' + esc(d.yukleyen || '') + '</div>' +
-                                '<span class="bg-cat">' + esc(d.kategori || 'Genel') + '</span></div></div>' +
+                                '<span class="bg-cat">' + esc(d.kategori || 'Genel') + '</span> ' +
+                                (d.bulut ? '<span class="bg-cat" style="background:rgba(46,125,50,.18)">☁️ Bulutta</span>' : '<span class="bg-cat" style="background:rgba(230,81,0,.2)">📱 Yalnızca bu cihazda</span>') +
+                                '</div></div>' +
                                 (d.aciklama ? '<div class="bg-desc">' + esc(d.aciklama) + '</div>' : '') +
                                 '<div class="bg-act"><button class="aero-btn" data-act="ac">👁 Aç</button>' +
                                 '<button class="aero-btn btn-green" data-act="indir">⬇ İndir</button>' +
+                                (d.bulut ? '' : '<button class="aero-btn" data-act="bulut">☁️ Buluta Yükle</button>') +
                                 '<button class="aero-btn" data-act="duzenle">✏️ Düzenle</button>' +
                                 '<button class="aero-btn btn-red" data-act="sil">🗑️ Sil</button></div></div>';
                         }).join('');
+                        // Resim küçük görselleri (yerelde varsa ya da küçükse buluttan)
+                        l.forEach(function (d) {
+                            if ((d.tip || '').indexOf('image/') !== 0) return;
+                            if (!d.yerelVar && (d.boyut || 0) > THUMB_MAX) return;
+                            blobAlSessiz(d).then(function (b) {
+                                if (!b || no !== listeNo) return;
+                                var span = liste.querySelector('[data-thumb="' + (window.CSS && CSS.escape ? CSS.escape(d.id) : d.id) + '"]');
+                                if (!span) return;
+                                var u = URL.createObjectURL(b); kisaUrller.push(u);
+                                span.outerHTML = '<img src="' + u + '" alt="">';
+                            }).catch(function () {});
+                        });
                     }).catch(function (e) {
                         liste.innerHTML = '<div class="bg-empty">❌ Belgeler okunamadı: ' + esc(e.message) + '</div>';
                     });
                 }
 
-                function indir(d) {
-                    var u = URL.createObjectURL(d.blob), a = document.createElement('a');
+                function indirDosya(d, blob) {
+                    var u = URL.createObjectURL(blob), a = document.createElement('a');
                     var ad = adSafe(d.ad), ext = uzanti(d);
                     a.href = u; a.download = ad.toLowerCase().endsWith(ext) ? ad : ad + ext;
                     document.body.appendChild(a); a.click(); a.remove();
                     setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+                }
+                function indir(d) {
+                    blobAl(d).then(function (b) { if (!b) throw new Error('Dosya içeriği bulunamadı'); indirDosya(d, b); })
+                        .catch(function (e) { bildir('❌ İndirilemedi: ' + hataMesaj(e), 'error', 6000); });
                 }
 
                 window.belgeKapat = function () {
@@ -6036,14 +6157,17 @@
                     if (onizUrl) { URL.revokeObjectURL(onizUrl); onizUrl = null; }
                 };
                 function onizle(d) {
-                    if (onizUrl) URL.revokeObjectURL(onizUrl);
-                    onizUrl = URL.createObjectURL(d.blob);
-                    g('bg-mbaslik').textContent = d.ad;
-                    g('bg-mindir').onclick = function () { indir(d); };
-                    g('bg-mbody').innerHTML = (d.tip || '').indexOf('image/') === 0
-                        ? '<img src="' + onizUrl + '" alt="">'
-                        : '<iframe src="' + onizUrl + '" title="PDF"></iframe>';
-                    g('bg-modal').classList.add('open');
+                    blobAl(d).then(function (b) {
+                        if (!b) throw new Error('Dosya içeriği bulunamadı');
+                        if (onizUrl) URL.revokeObjectURL(onizUrl);
+                        onizUrl = URL.createObjectURL(b);
+                        g('bg-mbaslik').textContent = d.ad;
+                        g('bg-mindir').onclick = function () { indirDosya(d, b); };
+                        g('bg-mbody').innerHTML = (d.tip || '').indexOf('image/') === 0
+                            ? '<img src="' + onizUrl + '" alt="">'
+                            : '<iframe src="' + onizUrl + '" title="PDF"></iframe>';
+                        g('bg-modal').classList.add('open');
+                    }).catch(function (e) { bildir('❌ Açılamadı: ' + hataMesaj(e), 'error', 6000); });
                 }
 
                 function duzenle(d) {
@@ -6053,6 +6177,33 @@
                     g('bg-kaydet').textContent = '💾 Değişiklikleri Kaydet';
                     g('bg-iptal').style.display = '';
                     g('bg-ad').scrollIntoView({ behavior: 'smooth', block: 'center' }); g('bg-ad').focus();
+                }
+
+                function belgeSil(d) {
+                    var yap = function () {
+                        var is = d.bulut && bulut() ? bulut().remove(d.id, d.parca || 0) : Promise.resolve();
+                        is.then(function () { return sil(d.id); })
+                          .then(function () { if (duzenleId === d.id) formuSifirla(); bildir('🗑️ Belge silindi.', 'info'); listele(); })
+                          .catch(function (e) { bildir('❌ Silinemedi: ' + hataMesaj(e), 'error', 7000); });
+                    };
+                    var msg = '"' + d.ad + '" belgesi kalıcı olarak silinsin mi?' + (d.bulut ? '\nBelge buluttan da silinecek ve tüm cihazlardan kalkacaktır.' : '');
+                    if (typeof showCustomConfirm === 'function') showCustomConfirm('Belgeyi Sil', msg, yap, null, 'Evet, Sil', 'Vazgeç');
+                    else if (confirm(msg)) yap();
+                }
+
+                function baglan() {
+                    if (bulutIptal) return true;
+                    var c = bulut(); if (!c) return false;
+                    try {
+                        bulutIptal = c.subscribe(function (l, onbellek) {
+                            if (!l.length && onbellek) { listele(); return; } // çevrimdışı boş önbelleği "bulut boş" sanma
+                            bulutListe = l; bulutOnbellek = onbellek; bulutHata = null; listele();
+                        }, function (e) {
+                            bulutHata = e; bulutListe = bulutListe || []; listele();
+                            bildir('❌ Bulut bağlantı hatası: ' + hataMesaj(e), 'error', 9000);
+                        });
+                    } catch (e) { bulutHata = e; }
+                    return true;
                 }
 
                 var hazir = false;
@@ -6071,21 +6222,27 @@
                     g('bg-liste').addEventListener('click', function (e) {
                         var btn = e.target.closest('[data-act]'); if (!btn) return;
                         var id = btn.closest('.bg-item').getAttribute('data-id'), act = btn.getAttribute('data-act');
-                        getir(id).then(function (d) {
-                            if (!d) return;
-                            if (act === 'ac') onizle(d);
-                            else if (act === 'indir') indir(d);
-                            else if (act === 'duzenle') duzenle(d);
-                            else if (act === 'sil') {
-                                if (confirm('"' + d.ad + '" belgesi kalıcı olarak silinsin mi?')) {
-                                    sil(id).then(function () { if (duzenleId === id) formuSifirla(); bildir('🗑️ Belge silindi.'); listele(); });
-                                }
-                            }
-                        });
+                        var d = bul(id); if (!d) return;
+                        if (act === 'ac') onizle(d);
+                        else if (act === 'indir') indir(d);
+                        else if (act === 'duzenle') duzenle(d);
+                        else if (act === 'sil') belgeSil(d);
+                        else if (act === 'bulut') {
+                            if (mesgul) return;
+                            mesgulYap(true);
+                            getir(id).then(function (rec) { if (!rec || !rec.blob) throw new Error('Yerel dosya bulunamadı'); return buluta(rec, 0); })
+                                .then(function () { mesgulYap(false); bildir('✅ Belge buluta yüklendi.'); listele(); })
+                                .catch(function (er) { mesgulYap(false); bildir('❌ Buluta yüklenemedi: ' + hataMesaj(er), 'error', 8000); });
+                        }
                     });
                     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') belgeKapat(); });
                 }
-                window.belgelerAc = function () { kur(); listele(); };
+                window.belgelerAc = function () {
+                    kur(); listele();
+                    if (!baglan()) { // Firebase modülü henüz yüklenmemiş olabilir: kısa süre tekrar dene
+                        var n = 0, t = setInterval(function () { n++; if (baglan() || n > 30) { clearInterval(t); if (n > 30 && !bulutIptal) { bulutHata = new Error('Firebase yüklenemedi'); listele(); } } }, 500);
+                    }
+                };
             })();
             </script>
 
@@ -10077,6 +10234,82 @@
         };
 
         console.log("🔥 Firebase Firestore bağlantısı başarıyla kuruldu.");
+
+        // ========================================================
+        // 📁 BELGELER → FİRESTORE (dosya parçalara bölünerek base64 olarak saklanır; Storage/Blaze planı gerekmez)
+        //   belgeler           : belge bilgileri (ad, kategori, açıklama, tip, boyut, parça sayısı...)
+        //   belgeler_parcalar  : dosya içeriği parçaları  (<belgeId>_0, <belgeId>_1 ...)
+        // ========================================================
+        (function () {
+            const COL = 'belgeler', PCOL = 'belgeler_parcalar', CH = 700000; // 700000 % 4 === 0 → her parça bağımsız çözülebilir
+
+            function blobToB64(blob) {
+                return new Promise((res, rej) => {
+                    const r = new FileReader();
+                    r.onload = () => { const s = String(r.result); res(s.slice(s.indexOf(',') + 1)); };
+                    r.onerror = () => rej(r.error || new Error('Dosya okunamadı'));
+                    r.readAsDataURL(blob);
+                });
+            }
+            function b64ToBlob(parts, type) {
+                const arr = parts.map(p => { const bin = atob(p); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; });
+                return new Blob(arr, { type: type || 'application/octet-stream' });
+            }
+            async function inGroups(n, total, fn) {
+                for (let s = 0; s < total; s += n) {
+                    const jobs = [];
+                    for (let i = s; i < Math.min(s + n, total); i++) jobs.push(fn(i));
+                    await Promise.all(jobs);
+                }
+            }
+            function cleanMeta(m) {
+                return {
+                    id: String(m.id), ad: String(m.ad || ''), kategori: String(m.kategori || 'Genel'), aciklama: String(m.aciklama || ''),
+                    tip: String(m.tip || ''), dosyaAdi: String(m.dosyaAdi || ''), boyut: Number(m.boyut) || 0,
+                    tarih: Number(m.tarih) || Date.now(), yukleyen: String(m.yukleyen || '')
+                };
+            }
+
+            window.bkvBelgeCloud = {
+                // Anlık dinleme: cb(liste, onbellektenMi)
+                subscribe(cb, onErr) {
+                    return onSnapshot(collection(db, COL), (snap) => {
+                        const l = []; snap.forEach(d => l.push(Object.assign({ id: d.id }, d.data())));
+                        cb(l, !!(snap.metadata && snap.metadata.fromCache));
+                    }, (e) => { if (onErr) onErr(e); });
+                },
+                // Dosyayı parçalayıp yükler, en son belge kaydını yazar (liste yarım belge göstermesin)
+                async upload(meta, blob, progress, oldCount) {
+                    const b64 = await blobToB64(blob);
+                    const n = Math.max(1, Math.ceil(b64.length / CH));
+                    let done = 0;
+                    await inGroups(3, n, async (i) => {
+                        await setDoc(doc(db, PCOL, meta.id + '_' + i), { belge: meta.id, i: i, data: b64.slice(i * CH, (i + 1) * CH) });
+                        done++; if (progress) progress(done / n);
+                    });
+                    await setDoc(doc(db, COL, meta.id), Object.assign(cleanMeta(meta), { parca: n, guncelleme: Date.now() }));
+                    for (let i = n; i < (oldCount || 0); i++) { try { await deleteDoc(doc(db, PCOL, meta.id + '_' + i)); } catch (e) {} }
+                    return n;
+                },
+                async updateMeta(id, fields) {
+                    await setDoc(doc(db, COL, id), Object.assign({}, fields, { guncelleme: Date.now() }), { merge: true });
+                },
+                async download(id, parca, tip, progress) {
+                    const parts = new Array(parca); let done = 0;
+                    await inGroups(4, parca, async (i) => {
+                        const s = await getDoc(doc(db, PCOL, id + '_' + i));
+                        if (!s.exists()) throw new Error('Dosya parçası bulunamadı (' + (i + 1) + '/' + parca + ')');
+                        parts[i] = s.data().data; done++; if (progress) progress(done / parca);
+                    });
+                    return b64ToBlob(parts, tip);
+                },
+                async remove(id, parca) {
+                    await deleteDoc(doc(db, COL, id));
+                    for (let i = 0; i < (parca || 0); i++) { try { await deleteDoc(doc(db, PCOL, id + '_' + i)); } catch (e) {} }
+                }
+            };
+        })();
+
 
         // ========================================================
         // 🖥️ CİHAZ KAYIT DEFTERİ (device_logs) — yazma: her cihaz, okuma/silme: yönetici arayüzü
