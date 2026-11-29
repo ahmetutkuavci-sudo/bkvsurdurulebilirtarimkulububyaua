@@ -41,8 +41,6 @@
     <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
     <!-- ⚙️ Ortam Yapılandırması (.gitignore tarafından korunur, GitHub'a yüklenmez) -->
     <script src="config.js" onerror="/* config.js yoksa dahili güvenli yapılandırma kullanılır */"></script>
-    <!-- 🔐 GİRİŞ MODU: false = eski giriş (Firestore users). true = Firebase Authentication (şifre hiçbir yerde saklanmaz). Geçişten önce gecis.html çalıştırılmalı, firestore.rules yayınlanmalı. -->
-    <script>window.BKV_USE_AUTH = false;</script>
 
     <style>
         /* =========================================
@@ -4242,27 +4240,9 @@
             if (!warn) return;
             warn.style.display = (e && e.getModifierState && e.getModifierState('CapsLock')) ? 'block' : 'none';
         }
-        var _lgForgotBusy = false;
-        async function lgForgot() {
+        function lgForgot() {
             var h = document.getElementById('lg-forgot-hint');
-            if (!window.BKV_USE_AUTH) { if (h) h.style.display = (h.style.display === 'block') ? 'none' : 'block'; return; }
-            // Firebase Auth modu: şifre sıfırlama bağlantısı e-postaya gönderilir
-            var em = ((document.getElementById('login-email') || {}).value || '').trim().toLowerCase();
-            var say = function (m) { if (h) { h.textContent = m; h.style.display = 'block'; } };
-            if (!em) { say('Önce yukarıdaki e-posta alanına kayıtlı e-posta adresini yaz, sonra "Şifremi unuttum"a tekrar bas.'); return; }
-            if (_lgForgotBusy) { say('Az önce bir istek gönderildi, lütfen biraz bekle.'); return; }
-            if (typeof window.bkvAuthSendReset !== 'function') { say('Bağlantı kuruluyor, birkaç saniye sonra tekrar dene.'); return; }
-            _lgForgotBusy = true; setTimeout(function () { _lgForgotBusy = false; }, 30000);
-            try {
-                await window.bkvAuthSendReset(em);
-                say('📧 ' + em + ' adresine şifre sıfırlama bağlantısı gönderdik. Gelen kutunu ve spam/önemsiz klasörünü kontrol et; bağlantıdan yeni şifreni belirleyebilirsin.');
-            } catch (err) {
-                var c = (err && err.code) || '';
-                if (c.indexOf('invalid-email') >= 0) say('Geçerli bir e-posta adresi yaz.');
-                else if (c.indexOf('too-many-requests') >= 0) say('Çok fazla deneme yapıldı, biraz bekleyip tekrar dene.');
-                else if (c.indexOf('network') >= 0) say('İnternet bağlantısı yok.');
-                else say('Bu adres kayıtlıysa şifre sıfırlama bağlantısı gönderildi. Gelmezse kulüp öğretmenine veya yöneticiye başvur.');
-            }
+            if (h) h.style.display = (h.style.display === 'block') ? 'none' : 'block';
         }
         function lgGo(sectionId) { var b = document.querySelector('#' + sectionId + ' .lg-btn'); if (b) b.click(); }
         function lgSubmit(ev, btn, fnName, errId) {
@@ -7716,26 +7696,15 @@
             setTimeout(() => { toggleForms(); }, 1800);
         }
 
-        async function login() {
+        function login() {
             const emailIn = document.getElementById('login-email').value.trim().toLowerCase();
             const passIn = document.getElementById('login-pass').value;
             document.getElementById('login-error').style.display = 'none';
 
             if(!emailIn || !passIn) return showFormError('login-error', "E-posta adresi ve şifre boş bırakılamaz!");
             
-            let validUser = null;
-            if (window.BKV_USE_AUTH) {
-                if (typeof window.bkvAuthSignIn !== 'function') return showFormError('login-error', "Bağlantı kuruluyor, birkaç saniye sonra tekrar deneyin.");
-                try {
-                    const _rm = document.getElementById('login-remember');
-                    validUser = await window.bkvAuthSignIn(emailIn, passIn, !!(_rm && _rm.checked));
-                } catch (err) {
-                    return showFormError('login-error', (window.bkvAuthMsg ? window.bkvAuthMsg(err) : "Giriş başarısız!"));
-                }
-            } else {
-                let users = (window._liveUsers && window._liveUsers.length > 0) ? window._liveUsers : getSafeUsers();
-                validUser = users.find(u => u.email.toLowerCase().trim() === emailIn && u.password === passIn);
-            }
+            let users = (window._liveUsers && window._liveUsers.length > 0) ? window._liveUsers : getSafeUsers();
+            let validUser = users.find(u => u.email.toLowerCase().trim() === emailIn && u.password === passIn);
             
             if (validUser) {
                 sessionStorage.setItem('isUnlocked', 'true'); 
@@ -7934,7 +7903,6 @@
             document.getElementById('login-error').style.display = 'none';
             openTab('tab-dashboard', document.getElementById('tab-btn-dashboard') || document.querySelectorAll('.tab-btn')[0]);
             showNotification("Sistemden güvenli çıkış yapıldı.", "info");
-            if (window.BKV_USE_AUTH && window.bkvAuthSignOut) { window.bkvAuthSignOut().finally(function(){ location.reload(); }); }
         }
 
         function applyUserRoleUI() {
@@ -10197,14 +10165,14 @@
         // ⛔ Bulut boş göründüğünde cihazdaki (eski) yerel kayıtları buluta TEKRAR YÜKLEME: silinen veriler eski cihazdan geri geliyordu.
         // Bulut tek doğru kaynaktır; boşsa yerel de boşaltılır.
         const BKV_REUPLOAD_LOCAL_TO_CLOUD = false;
-        import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
         import { 
             getFirestore, 
             collection, 
             addDoc, 
             getDocs, 
             getDoc, 
-            onSnapshot as _rawOnSnapshot, 
+            onSnapshot, 
             doc, 
             updateDoc, 
             deleteDoc, 
@@ -10223,72 +10191,6 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-
-        // ==========================================================
-        // 🔐 FİREBASE AUTHENTICATION KATMANI (window.BKV_USE_AUTH = true iken etkin)
-        // false iken hiçbir şey değişmez: onSnapshot doğrudan çalışır.
-        // ==========================================================
-        const USE_AUTH = window.BKV_USE_AUTH === true;
-        let getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, browserLocalPersistence, browserSessionPersistence;
-        if (USE_AUTH) {
-            ({ getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, browserLocalPersistence, browserSessionPersistence } = await import("https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js"));
-        }
-        const auth = USE_AUTH ? getAuth(app) : null;
-        const _authQueue = [];
-        // Giriş yapılana kadar dinleyiciler bekletilir (giriş yokken Firestore kuralları reddeder)
-        function onSnapshot(...args) {
-            if (!USE_AUTH || auth.currentUser) return _rawOnSnapshot(...args);
-            let real = null, cancelled = false;
-            _authQueue.push(() => { if (!cancelled) real = _rawOnSnapshot(...args); });
-            return () => { cancelled = true; if (real) real(); };
-        }
-        function bkvAuthMsg(err) {
-            const c = (err && err.code) || '';
-            if (/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)) return 'Hatalı e-posta adresi veya şifre girdiniz!';
-            if (c.includes('too-many-requests')) return 'Çok fazla hatalı deneme. Biraz bekleyip tekrar deneyin.';
-            if (c.includes('email-already-in-use')) return 'Bu e-posta adresi zaten sistemde kayıtlı!';
-            if (c.includes('weak-password')) return 'Şifre en az 6 karakter olmalıdır!';
-            if (c.includes('network')) return 'İnternet bağlantısı yok.';
-            if (c.includes('requires-recent-login')) return 'Güvenlik için çıkış yapıp tekrar giriş yapın.';
-            return (err && err.message) || 'Bilinmeyen hata';
-        }
-        window.bkvAuthMsg = bkvAuthMsg;
-        if (USE_AUTH) {
-            window.bkvAuth = auth;
-            // Eski sürümlerden tarayıcıda kalmış düz metin şifreleri temizle
-            try {
-                const a = JSON.parse(localStorage.getItem('bkvUsers') || '[]');
-                if (Array.isArray(a)) { a.forEach(u => { if (u && typeof u === 'object') delete u.password; }); localStorage.setItem('bkvUsers', JSON.stringify(a)); }
-            } catch (e) {}
-            onAuthStateChanged(auth, (u) => {
-                if (u) { while (_authQueue.length) { try { _authQueue.shift()(); } catch (e) { console.error(e); } } }
-                else if (sessionStorage.getItem('isUnlocked') === 'true') {
-                    try { sessionStorage.removeItem('isUnlocked'); } catch (e) {}
-                    location.reload();
-                }
-            });
-            window.bkvAuthSignIn = async function (email, pass, remember) {
-                await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
-                await signInWithEmailAndPassword(auth, email, pass);
-                const snap = await getDoc(doc(db, "users", email));
-                if (!snap.exists()) { await signOut(auth); const e = new Error('Hesabınız panelde bulunamadı. Yöneticiye başvurun.'); throw e; }
-                return { _docId: snap.id, ...snap.data() };
-            };
-            window.bkvAuthSignOut = async function () { try { await signOut(auth); } catch (e) {} };
-            window.bkvAuthSendReset = async function (email) { await sendPasswordResetEmail(auth, email); };
-            window.bkvAuthChangePassword = async function (oldPass, newPass) {
-                const u = auth.currentUser;
-                if (!u) throw new Error('Oturum bulunamadı.');
-                await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, oldPass));
-                await updatePassword(u, newPass);
-            };
-            // Yönetici oturumu bozulmadan yeni hesap açmak için ikinci (geçici) uygulama kullanılır
-            window.bkvAuthCreateUser = async function (email, pass) {
-                const sec = initializeApp(firebaseConfig, 'sec-' + Date.now());
-                try { const sa = getAuth(sec); await createUserWithEmailAndPassword(sa, email, pass); await signOut(sa); }
-                finally { try { await deleteApp(sec); } catch (e) {} }
-            };
-        }
 
         // Global erişim nesneleri
         window.firebaseApp = app;
@@ -11399,20 +11301,6 @@
                 return showFormError('reg-error', "Lütfen Ad-Soyad, Sınıf/Şube, E-posta ve Şifre alanlarının tamamını doldurun!");
             }
 
-            if (USE_AUTH) {
-                if (newPass.length < 6) return showFormError('reg-error', "Şifre en az 6 karakter olmalıdır!");
-                try {
-                    await createUserWithEmailAndPassword(auth, newEmail, newPass);
-                    await setDoc(doc(db, "users", newEmail), { username: newName, grade: newGrade, email: newEmail, role: 'guest', createdAt: Date.now() });
-                    await signOut(auth);
-                    showFormSuccess('reg-success', "Kayıt işlemi başarılı! Giriş ekranına yönlendiriliyorsunuz...");
-                    setTimeout(() => location.reload(), 1800);
-                } catch (err) {
-                    showFormError('reg-error', "Kayıt sırasında hata oluştu: " + bkvAuthMsg(err));
-                    try { await signOut(auth); } catch (e) {}
-                }
-                return;
-            }
             let users = window.getSafeUsers();
             if (users.find(u => u.email.toLowerCase() === newEmail)) {
                 return showFormError('reg-error', "Bu e-posta adresi zaten sistemde kayıtlı!");
@@ -11453,16 +11341,6 @@
             
             if(!newU || !newG || !newE || !newP) {
                 if (typeof showNotification === 'function') showNotification("Bilgileri (Sınıf/Şube dahil) eksiksiz doldurun.", "warning");
-                return;
-            }
-            if (USE_AUTH) {
-                if (newP.length < 6) { showNotification("Şifre en az 6 karakter olmalıdır.", "warning"); return; }
-                try {
-                    await window.bkvAuthCreateUser(newE, newP);
-                    await setDoc(doc(db, "users", newE), { username: newU, grade: newG, email: newE, role: newRole, userType: (document.getElementById('new-user-type') || {}).value || 'ogrenci', createdAt: Date.now() });
-                    showNotification(`"${newU}" adlı hesap (${newG}) oluşturuldu!`, "success");
-                    ['new-user-name','new-user-grade','new-user-email','new-user-pass'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-                } catch (err) { showNotification("Kullanıcı oluşturulurken hata: " + bkvAuthMsg(err), "error"); }
                 return;
             }
             let users = window.getSafeUsers();
@@ -11593,13 +11471,6 @@
                 showNotification("⚠️ Şifre sıfırlama yetkisi yalnızca yöneticilere aittir!", "warning");
                 return;
             }
-            if (USE_AUTH) {
-                showCustomConfirm("Şifre Sıfırlama E-postası", `"${email}" adresine şifre sıfırlama bağlantısı gönderilsin mi? Kullanıcı e-postasındaki bağlantıdan yeni şifresini belirler.`, async () => {
-                    try { await sendPasswordResetEmail(auth, email); showNotification("✅ Sıfırlama e-postası gönderildi.", "success"); }
-                    catch (err) { showNotification("E-posta gönderilemedi: " + bkvAuthMsg(err), "error"); }
-                });
-                return;
-            }
             if (email.toLowerCase() === 'www.ahmetutkuavci@gmail.com') {
                 showNotification("Kurucu hesabının şifresi buradan sıfırlanamaz!", "warning");
                 return;
@@ -11697,18 +11568,14 @@
             const wantsPass = !!(oldPass || newPass || confPass);
             if (wantsPass) {
                 if (!oldPass || !newPass || !confPass) return fail('⚠️ Şifre değiştirmek için üç şifre alanını da doldurun (ya da hepsini boş bırakın).');
-                if (!USE_AUTH && user.password !== oldPass) return fail('❌ Mevcut şifrenizi hatalı girdiniz!');
-                if (newPass.length < (USE_AUTH ? 6 : 4)) return fail('⚠️ Yeni şifre en az ' + (USE_AUTH ? 6 : 4) + ' karakter olmalıdır!');
+                if (user.password !== oldPass) return fail('❌ Mevcut şifrenizi hatalı girdiniz!');
+                if (newPass.length < 4) return fail('⚠️ Yeni şifre en az 4 karakter olmalıdır!');
                 if (newPass !== confPass) return fail('⚠️ Yeni şifre ile şifre tekrarı uyuşmuyor!');
             }
 
             const oldName = user.username || '';
             const patch = { username: newName, grade: newGrade, updatedAt: Date.now() };
-            if (wantsPass && !USE_AUTH) patch.password = newPass;
-            if (wantsPass && USE_AUTH) {
-                try { await window.bkvAuthChangePassword(oldPass, newPass); }
-                catch (err) { return fail('❌ ' + ((err && /invalid-credential|wrong-password/.test(err.code || '')) ? 'Mevcut şifrenizi hatalı girdiniz!' : bkvAuthMsg(err))); }
-            }
+            if (wantsPass) patch.password = newPass;
             try {
                 await updateDoc(doc(db, "users", user._docId || email), patch);
             } catch(err) {
@@ -11799,12 +11666,11 @@
             const newPass = _bkvVal('me-pass');
             if (!newName) return fail('⚠️ Ad Soyad boş bırakılamaz!');
             if (!newGrade) return fail('⚠️ Sınıf / Şube boş bırakılamaz!');
-            if (newPass && USE_AUTH) return fail('⚠️ Şifre buradan değiştirilemez. "Şifre Sıfırla" ile kullanıcının e-postasına sıfırlama bağlantısı gönderin.');
             if (newPass && newPass.length < 4) return fail('⚠️ Yeni şifre en az 4 karakter olmalıdır!');
 
             const oldName = user.username || '';
             const patch = { username: newName, grade: newGrade, updatedAt: Date.now() };
-            if (newPass && !USE_AUTH) patch.password = newPass;
+            if (newPass) patch.password = newPass;
             const btn = document.getElementById('me-save'); if (btn) { btn.disabled = true; btn.innerText = 'Kaydediliyor...'; }
             try {
                 await updateDoc(doc(db, "users", user._docId || email), patch);
@@ -11855,7 +11721,7 @@
                                 'Görev Türü': typeLabels[bkvUserType(u)] || '',
                                 'Yetki Rolü': u.role === 'admin' ? 'Yönetici' : 'Normal Üye',
                                 'E-posta (Giriş)': u.email || '',
-                                'Şifre': (USE_AUTH || isKurucu) ? '(gösterilmiyor)' : String(u.password == null ? '' : u.password),
+                                'Şifre': isKurucu ? '(Kurucu - gizli)' : String(u.password == null ? '' : u.password),
                                 'Kayıt Tarihi': u.createdAt ? new Date(u.createdAt).toLocaleDateString('tr-TR') : ''
                             };
                         });
@@ -11891,7 +11757,7 @@
                                     username: u.username || 'Kullanıcı',
                                     grade: u.grade || 'Üye',
                                     email: uEmail,
-                                    ...(USE_AUTH ? {} : { password: u.password || '123456' }),
+                                    password: u.password || '123456',
                                     role: u.role || 'guest',
                                     userType: bkvUserType(u),
                                     createdAt: u.createdAt || Date.now()
@@ -12107,7 +11973,6 @@
         window.saveProduct = window._firebaseSaveProduct;
 
         window._firebaseUpdateUserPassword = async function(email, newPass) {
-            if (USE_AUTH) return;
             try {
                 await updateDoc(doc(db, "users", email.toLowerCase()), {
                     password: newPass,
@@ -15390,14 +15255,6 @@ function marulCtxUserRec(em){
   for(var i=0;i<us.length;i++){if(((us[i].email||'')+'').toLowerCase().trim()===em) return us[i];}
   return null;
 }
-async function marulCtxSecret(email,rec){
-  if(!window.BKV_USE_AUTH) return rec&&rec.password;
-  var ref=window.doc(window.db,'user_secrets',email), snap=await window.getDoc(ref);
-  if(snap.exists()&&snap.data().chatKey) return snap.data().chatKey;
-  var hex=Array.from(crypto.getRandomValues(new Uint8Array(32))).map(function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
-  await window.setDoc(ref,{chatKey:hex,createdAt:Date.now()});
-  return hex;
-}
 function marulCtxRender(quiet){
   ['marul-pop-answer','marul-dash-answer'].forEach(function(id){
     var bx=document.getElementById(id); if(!bx) return; bx.innerHTML='';
@@ -15412,14 +15269,14 @@ async function marulCtxInit(gen){
   var c=marulChatState, rec=null;
   for(var t=0;t<12;t++){
     if(marulChatState.gen!==gen) return;
-    if(marulCtxCanCloud()){rec=marulCtxUserRec(c.email); if(rec&&(window.BKV_USE_AUTH||rec.password)) break;}
+    if(marulCtxCanCloud()){rec=marulCtxUserRec(c.email); if(rec&&rec.password) break;}
     await new Promise(function(r){setTimeout(r,1500);});
   }
   if(marulChatState.gen!==gen) return;
-  if(!marulCtxCanCloud()||!rec||(!window.BKV_USE_AUTH&&!rec.password)){console.warn('Eagle Ai: bulut sohbet geçmişi kullanılamıyor, bu oturumda yalnızca bellekte tutulacak.');return;}
+  if(!marulCtxCanCloud()||!rec||!rec.password){console.warn('Eagle Ai: bulut sohbet geçmişi kullanılamıyor, bu oturumda yalnızca bellekte tutulacak.');return;}
   try{
     c.hash=await marulSha('ecomind-chat:'+c.email);
-    c.key=await marulDeriveKey(c.email,String(await marulCtxSecret(c.email,rec)));
+    c.key=await marulDeriveKey(c.email,String(rec.password));
     var ref=window.doc(window.db,'ecomind_chats',c.hash);
     if(c.wiped){ if(window.deleteDoc){try{await window.deleteDoc(ref);}catch(e){}} c.ready=true; return; }
     var snap=await window.getDoc(ref), loaded=[], bad=false;
