@@ -10324,9 +10324,10 @@
                 const provider = new GoogleAuthProvider();
                 provider.setCustomParameters({ prompt: 'select_account' });
                 const cred = await signInWithPopup(auth, provider);
-                const email = String(cred.user.email || '').trim().toLowerCase();
+                const gProv = (cred.user.providerData || []).find(p => p.providerId === 'google.com');
+                const email = String((gProv && gProv.email) || cred.user.email || '').trim().toLowerCase();
                 const fail = (msg) => { setTimeout(() => location.reload(), 3000); return new Error(msg); };
-                if (!email || !cred.user.emailVerified) { await signOut(auth); throw fail('Google hesabının e-postası doğrulanmamış.'); }
+                if (!email) { await signOut(auth); throw fail('Google hesabından e-posta adresi alınamadı.'); }
                 let snap = await getDoc(doc(db, "users", email));
                 if (!snap.exists()) {
                     const domains = (window.BKV_GOOGLE_AUTO_DOMAINS || []).map(d => String(d).toLowerCase());
