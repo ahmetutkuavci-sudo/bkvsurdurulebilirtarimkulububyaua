@@ -4179,6 +4179,7 @@
                         </div>
 
                         <button type="button" class="lg-btn alt" onclick="lgSubmit(event,this,'registerUser','reg-error')"><span class="lg-btn-t">Kayıt Ol</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="lg-spin"></i></button>
+                        <button type="button" class="bkv-google-btn" style="display:none; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:12px; padding:12px 14px; border:1.5px solid #dadce0; border-radius:12px; background:#fff; color:#3c4043; font-weight:700; font-size:15px; cursor:pointer;" onclick="bkvGoogleRegister()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Google ile kayıt ol</button>
 
                         <div class="lg-switch">Zaten üye misin? <button type="button" class="lg-link" onclick="toggleForms()">Giriş yap</button></div>
                     </div>
@@ -4226,6 +4227,7 @@
                 <input type="email" id="reg-email" class="aero-input" placeholder="📧 E-posta Adresi" style="margin-bottom: 10px; width: 100%;">
                 <input type="password" id="reg-pass" class="aero-input" placeholder="🔑 Şifre" onkeypress="if(event.key === 'Enter') registerUser()" style="margin-bottom: 15px; width: 100%;">
                 <button class="aero-btn btn-green" style="width: 100%; font-size: 16px; padding: 15px;" onclick="registerUser()">Kayıt Ol</button>
+                        <button type="button" class="bkv-google-btn" style="display:none; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:12px; padding:12px 14px; border:1.5px solid #dadce0; border-radius:12px; background:#fff; color:#3c4043; font-weight:700; font-size:15px; cursor:pointer;" onclick="bkvGoogleRegister()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Google ile kayıt ol</button>
                 
                 <div style="margin-top: 25px; font-size: 14px; color: #01579b; font-weight: bold; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);">
                     Zaten Üye Misin? <span onclick="toggleForms()" style="color: #d84315; font-weight: 900; cursor: pointer; text-decoration: underline;">Giriş Yap</span>
@@ -7738,6 +7740,27 @@
             } catch (e) {}
         }
 
+        async function bkvGoogleRegister() {
+            if (!window.BKV_USE_AUTH) return;
+            var nm = (document.getElementById('reg-name').value || '').trim();
+            var gr = (document.getElementById('reg-grade').value || '').trim();
+            document.getElementById('reg-error').style.display = 'none';
+            document.getElementById('reg-success').style.display = 'none';
+            if (!nm || !gr) return showFormError('reg-error', "Google ile kayıt için önce Ad-Soyad ve Sınıf/Şube alanlarını doldur.");
+            if (!(await bkvWaitAuth('bkvAuthGoogleRegister'))) return showFormError('reg-error', "Bağlantı kurulamadı. İnternetinizi kontrol edip sayfayı yenileyin.");
+            var btns = document.querySelectorAll('#register-section .bkv-google-btn, #register-section .lg-btn');
+            btns.forEach(function (b) { b.disabled = true; b.style.opacity = '.6'; });
+            var gUser = null;
+            try {
+                gUser = await window.bkvAuthGoogleRegister(nm, gr);
+            } catch (err) {
+                btns.forEach(function (b) { b.disabled = false; b.style.opacity = ''; });
+                return showFormError('reg-error', (window.bkvAuthMsg ? window.bkvAuthMsg(err) : "Google ile kayıt başarısız!"));
+            }
+            btns.forEach(function (b) { b.disabled = false; b.style.opacity = ''; });
+            return login(gUser);
+        }
+
         async function bkvGoogleLogin() {
             if (!window.BKV_USE_AUTH) return;
             document.getElementById('login-error').style.display = 'none';
@@ -10351,6 +10374,24 @@
                         await signOut(auth);
                         throw fail('Bu Google hesabı panelde kayıtlı değil. Yöneticiden hesabını eklemesini iste.');
                     }
+                }
+                return { _docId: snap.id, ...snap.data(), email: snap.data().email || email };
+            };
+            window.bkvAuthGoogleRegister = async function (name, grade) {
+                await setPersistence(auth, browserSessionPersistence);
+                const provider = new GoogleAuthProvider();
+                provider.addScope('email');
+                provider.addScope('profile');
+                provider.setCustomParameters({ prompt: 'select_account' });
+                const cred = await signInWithPopup(auth, provider);
+                const gProv = (cred.user.providerData || []).find(p => p.providerId === 'google.com');
+                let email = String((gProv && gProv.email) || cred.user.email || '').trim().toLowerCase();
+                if (!email) { try { const idt = await cred.user.getIdTokenResult(); email = String((idt.claims && idt.claims.email) || '').trim().toLowerCase(); } catch (e) {} }
+                if (!email) { await signOut(auth); throw new Error('Google hesabından e-posta adresi alınamadı.'); }
+                let snap = await getDoc(doc(db, "users", email));
+                if (!snap.exists()) {
+                    await setDoc(doc(db, "users", email), { username: name, grade: grade, email: email, role: 'guest', createdAt: Date.now() });
+                    snap = await getDoc(doc(db, "users", email));
                 }
                 return { _docId: snap.id, ...snap.data(), email: snap.data().email || email };
             };
