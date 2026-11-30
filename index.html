@@ -7531,7 +7531,7 @@
                 const todayStr = (typeof getLocalDateStr === 'function') ? getLocalDateStr(new Date()) : new Date().toISOString().split('T')[0];
                 let todayTasks = taskList.filter(t => t.date === todayStr);
                 if (todayTasks.length === 0) todayTasks = taskList;
-                const completed = todayTasks.filter(t => t.completed).length;
+                const completed = todayTasks.filter(t => (typeof window.isTaskCompletedForDate === 'function') ? window.isTaskCompletedForDate(t, todayStr) : !!t.completed).length;
                 const taskEl = document.getElementById('dash-kpi-tasks');
                 if (taskEl) taskEl.innerText = `${completed} / ${todayTasks.length}`;
 
@@ -10864,15 +10864,32 @@
 
         // Varsayılan seçili görev tarihi: Bugün
         window.currentTaskDate = getLocalDateStr();
+        let _bkvLastTodayStr = window.currentTaskDate;
+        function _bkvSyncTaskDayRollover() {
+            const nowToday = getLocalDateStr();
+            if (nowToday !== _bkvLastTodayStr) {
+                if (window.currentTaskDate === _bkvLastTodayStr) {
+                    window.currentTaskDate = nowToday;
+                }
+                _bkvLastTodayStr = nowToday;
+                if (typeof window.renderTasks === 'function') window.renderTasks();
+                if (typeof updateDashKPIs === 'function') updateDashKPIs();
+            }
+        }
+        setInterval(_bkvSyncTaskDayRollover, 60000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) _bkvSyncTaskDayRollover(); });
 
         function isTaskCompletedForDate(task, dateStr) {
             if (!task) return false;
-            if (task.completions && typeof task.completions === 'object') {
-                if (task.completions[dateStr] !== undefined) {
-                    return !!task.completions[dateStr];
-                }
+            const hasCompletionsMap = !!(task.completions && typeof task.completions === 'object');
+            if (hasCompletionsMap && task.completions[dateStr] !== undefined) {
+                return !!task.completions[dateStr];
             }
-            // Geriye dönük uyumluluk: Eğer task.completed varsa ve completions henüz yoksa
+            // Eğer görevde günlük kayıtlar (completions) zaten tutuluyorsa, yeni/kayıtsız günde işaretlenmemiş başlasın
+            if (hasCompletionsMap && Object.keys(task.completions).length > 0) {
+                return false;
+            }
+            // Geriye dönük uyumluluk: Yalnızca completions hiç kullanılmamış eski görevler için
             const todayStr = getLocalDateStr();
             if (dateStr === todayStr && task.completed !== undefined) {
                 return !!task.completed;
@@ -11209,10 +11226,6 @@
                     
                     task.completions = task.completions || {};
                     task.completions[activeDateStr] = newStatus;
-                    
-                    if (activeDateStr === getLocalDateStr()) {
-                        task.completed = newStatus;
-                    }
 
                     localStorage.setItem('bkvTasks', JSON.stringify(taskList));
                     window.renderTasks();
@@ -11224,9 +11237,6 @@
                         const updatePayload = {
                             ["completions." + activeDateStr]: newStatus
                         };
-                        if (activeDateStr === getLocalDateStr()) {
-                            updatePayload.completed = newStatus;
-                        }
                         await updateDoc(doc(db, "tasks", String(id)), updatePayload);
                     } catch(err) {
                         console.error("Firestore toggleTask hatası:", err);
@@ -13415,11 +13425,9 @@
             if (!admin && day !== today) throw new Error('Üyeler yalnızca bugünün görevini işaretleyebilir');
             task.completions = task.completions || {};
             task.completions[day] = !!done;
-            if (day === today) task.completed = !!done;
             localStorage.setItem('bkvTasks', JSON.stringify(list));
             bkvAiRefresh();
             const payload = { ['completions.' + day]: !!done };
-            if (day === today) payload.completed = !!done;
             await updateDoc(doc(db, "tasks", String(id)), payload);
         };
         window.bkvAiTaskDelete = async function(id) {
