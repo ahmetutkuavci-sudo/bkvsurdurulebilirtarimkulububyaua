@@ -45,6 +45,7 @@
     <script>window.BKV_USE_AUTH = true;</script>
     <!-- 🔵 Google ile giriş (BKV_USE_AUTH = true iken görünür). Listede kayıtlı olmayan ama bu alan adlarından birine sahip Google hesapları otomatik "misafir" olarak kaydolur; diğer Google hesapları yalnızca yönetici ekleyince girebilir. Otomatik kaydı kapatmak için listeyi boş bırakın: [] -->
     <script>window.BKV_GOOGLE_AUTO_DOMAINS = ['bjkkabatasvakfiokullari.k12.tr'];
+    if (window.BKV_USE_AUTH) { try { var _pl = document.createElement('link'); _pl.rel = 'modulepreload'; _pl.href = 'https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js'; document.head.appendChild(_pl); } catch (e) {} }
     document.addEventListener('DOMContentLoaded', function () { if (window.BKV_USE_AUTH) document.querySelectorAll('.bkv-google-btn').forEach(function (b) { b.style.display = 'flex'; }); });</script>
 
     <style>
@@ -4256,7 +4257,7 @@
             var say = function (m) { if (h) { h.textContent = m; h.style.display = 'block'; } };
             if (!em) { say('Önce yukarıdaki e-posta alanına kayıtlı e-posta adresini yaz, sonra "Şifremi unuttum"a tekrar bas.'); return; }
             if (_lgForgotBusy) { say('Az önce bir istek gönderildi, lütfen biraz bekle.'); return; }
-            if (typeof window.bkvAuthSendReset !== 'function') { say('Bağlantı kuruluyor, birkaç saniye sonra tekrar dene.'); return; }
+            if (!(await bkvWaitAuth('bkvAuthSendReset'))) { say('Bağlantı kurulamadı. İnternetini kontrol edip sayfayı yenile.'); return; }
             _lgForgotBusy = true; setTimeout(function () { _lgForgotBusy = false; }, 30000);
             try {
                 await window.bkvAuthSendReset(em);
@@ -7721,16 +7722,34 @@
             setTimeout(() => { toggleForms(); }, 1800);
         }
 
+        async function bkvWaitAuth(fn) {
+            fn = fn || 'bkvAuthSignIn';
+            for (var i = 0; i < 100; i++) {
+                if (typeof window[fn] === 'function') return true;
+                await new Promise(function (r) { setTimeout(r, 100); });
+            }
+            return false;
+        }
+        function bkvLoginBusy(on) {
+            try {
+                document.querySelectorAll('#login-section .lg-btn, #login-section .bkv-google-btn, .aero-btn[onclick="login()"]').forEach(function (b) { b.disabled = on; b.style.opacity = on ? '.6' : ''; b.style.cursor = on ? 'wait' : ''; });
+                var bt = document.querySelector('#login-section .lg-btn .lg-btn-t');
+                if (bt) { if (on) { bt.dataset.o = bt.textContent; bt.textContent = 'Giriş yapılıyor…'; } else if (bt.dataset.o) { bt.textContent = bt.dataset.o; } }
+            } catch (e) {}
+        }
+
         async function bkvGoogleLogin() {
-            if (!window.BKV_USE_AUTH || typeof window.bkvAuthGoogle !== 'function') return showFormError('login-error', "Bağlantı kuruluyor, birkaç saniye sonra tekrar deneyin.");
+            if (!window.BKV_USE_AUTH) return;
             document.getElementById('login-error').style.display = 'none';
+            if (!(await bkvWaitAuth('bkvAuthGoogle'))) return showFormError('login-error', "Bağlantı kurulamadı. İnternetinizi kontrol edip sayfayı yenileyin.");
             let gUser = null;
+            bkvLoginBusy(true);
             try {
                 const _rm = document.getElementById('login-remember');
                 gUser = await window.bkvAuthGoogle(!!(_rm && _rm.checked));
             } catch (err) {
                 return showFormError('login-error', (window.bkvAuthMsg ? window.bkvAuthMsg(err) : "Google ile giriş başarısız!"));
-            }
+            } finally { bkvLoginBusy(false); }
             return login(gUser);
         }
 
@@ -7745,13 +7764,14 @@
             let validUser = null;
             if (_gu) { validUser = _gu; }
             else if (window.BKV_USE_AUTH) {
-                if (typeof window.bkvAuthSignIn !== 'function') return showFormError('login-error', "Bağlantı kuruluyor, birkaç saniye sonra tekrar deneyin.");
+                if (!(await bkvWaitAuth('bkvAuthSignIn'))) return showFormError('login-error', "Bağlantı kurulamadı. İnternetinizi kontrol edip sayfayı yenileyin.");
+                bkvLoginBusy(true);
                 try {
                     const _rm = document.getElementById('login-remember');
                     validUser = await window.bkvAuthSignIn(emailIn, passIn, !!(_rm && _rm.checked));
                 } catch (err) {
                     return showFormError('login-error', (window.bkvAuthMsg ? window.bkvAuthMsg(err) : "Giriş başarısız!"));
-                }
+                } finally { bkvLoginBusy(false); }
             } else {
                 let users = (window._liveUsers && window._liveUsers.length > 0) ? window._liveUsers : getSafeUsers();
                 validUser = users.find(u => u.email.toLowerCase().trim() === emailIn && u.password === passIn);
