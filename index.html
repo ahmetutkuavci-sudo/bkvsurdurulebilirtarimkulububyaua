@@ -42,7 +42,10 @@
     <!-- ⚙️ Ortam Yapılandırması (.gitignore tarafından korunur, GitHub'a yüklenmez) -->
     <script src="config.js" onerror="/* config.js yoksa dahili güvenli yapılandırma kullanılır */"></script>
     <!-- 🔐 GİRİŞ MODU: false = eski giriş (Firestore users). true = Firebase Authentication (şifre hiçbir yerde saklanmaz). Geçişten önce gecis.html çalıştırılmalı, firestore.rules yayınlanmalı. -->
-    <script>window.BKV_USE_AUTH = false;</script>
+    <script>window.BKV_USE_AUTH = true;</script>
+    <!-- 🔵 Google ile giriş (BKV_USE_AUTH = true iken görünür). Listede kayıtlı olmayan ama bu alan adlarından birine sahip Google hesapları otomatik "misafir" olarak kaydolur; diğer Google hesapları yalnızca yönetici ekleyince girebilir. Otomatik kaydı kapatmak için listeyi boş bırakın: [] -->
+    <script>window.BKV_GOOGLE_AUTO_DOMAINS = ['bjkkabatasvakfiokullari.k12.tr'];
+    document.addEventListener('DOMContentLoaded', function () { if (window.BKV_USE_AUTH) document.querySelectorAll('.bkv-google-btn').forEach(function (b) { b.style.display = 'flex'; }); });</script>
 
     <style>
         /* =========================================
@@ -4126,6 +4129,7 @@
                         <div class="lg-hint" id="lg-forgot-hint">Şifreni unuttuysan kulüp öğretmenine veya yöneticiye başvur; yönetici Ayarlar → Kayıtlı Üyeler bölümünden sana geçici bir şifre oluşturabilir.</div>
 
                         <button type="button" class="lg-btn" onclick="lgSubmit(event,this,'login','login-error')"><span class="lg-btn-t">Giriş Yap</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i class="lg-spin"></i></button>
+                        <button type="button" class="bkv-google-btn" style="display:none; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:12px; padding:12px 14px; border:1.5px solid #dadce0; border-radius:12px; background:#fff; color:#3c4043; font-weight:700; font-size:15px; cursor:pointer;" onclick="bkvGoogleLogin()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Google ile giriş yap</button>
 
                         <div class="lg-switch">Hesabın yok mu? <button type="button" class="lg-link" onclick="toggleForms()">Kulübe katıl, kayıt ol</button></div>
                     </div>
@@ -4201,6 +4205,7 @@
                     <span>🔐 Beni Hatırla</span>
                 </label>
                 <button class="aero-btn" style="width: 100%; font-size: 16px; padding: 15px;" onclick="login()">Giriş Yap</button>
+                        <button type="button" class="bkv-google-btn" style="display:none; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:12px; padding:12px 14px; border:1.5px solid #dadce0; border-radius:12px; background:#fff; color:#3c4043; font-weight:700; font-size:15px; cursor:pointer;" onclick="bkvGoogleLogin()"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Google ile giriş yap</button>
                 
                 <div style="margin-top: 25px; font-size: 14px; color: #01579b; font-weight: bold; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);">
                     Kulübümüze Katılmak İçin <span onclick="toggleForms()" style="color: #d84315; font-weight: 900; cursor: pointer; text-decoration: underline;">Kayıt Ol</span>
@@ -7716,15 +7721,30 @@
             setTimeout(() => { toggleForms(); }, 1800);
         }
 
-        async function login() {
-            const emailIn = document.getElementById('login-email').value.trim().toLowerCase();
-            const passIn = document.getElementById('login-pass').value;
+        async function bkvGoogleLogin() {
+            if (!window.BKV_USE_AUTH || typeof window.bkvAuthGoogle !== 'function') return showFormError('login-error', "Bağlantı kuruluyor, birkaç saniye sonra tekrar deneyin.");
+            document.getElementById('login-error').style.display = 'none';
+            let gUser = null;
+            try {
+                const _rm = document.getElementById('login-remember');
+                gUser = await window.bkvAuthGoogle(!!(_rm && _rm.checked));
+            } catch (err) {
+                return showFormError('login-error', (window.bkvAuthMsg ? window.bkvAuthMsg(err) : "Google ile giriş başarısız!"));
+            }
+            return login(gUser);
+        }
+
+        async function login(googleUser) {
+            const _gu = (googleUser && googleUser._docId) ? googleUser : null;
+            const emailIn = _gu ? String(_gu.email || _gu._docId).trim().toLowerCase() : document.getElementById('login-email').value.trim().toLowerCase();
+            const passIn = _gu ? '' : document.getElementById('login-pass').value;
             document.getElementById('login-error').style.display = 'none';
 
-            if(!emailIn || !passIn) return showFormError('login-error', "E-posta adresi ve şifre boş bırakılamaz!");
+            if(!_gu && (!emailIn || !passIn)) return showFormError('login-error', "E-posta adresi ve şifre boş bırakılamaz!");
             
             let validUser = null;
-            if (window.BKV_USE_AUTH) {
+            if (_gu) { validUser = _gu; }
+            else if (window.BKV_USE_AUTH) {
                 if (typeof window.bkvAuthSignIn !== 'function') return showFormError('login-error', "Bağlantı kuruluyor, birkaç saniye sonra tekrar deneyin.");
                 try {
                     const _rm = document.getElementById('login-remember');
@@ -10229,9 +10249,9 @@
         // false iken hiçbir şey değişmez: onSnapshot doğrudan çalışır.
         // ==========================================================
         const USE_AUTH = window.BKV_USE_AUTH === true;
-        let getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, browserLocalPersistence, browserSessionPersistence;
+        let getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, browserLocalPersistence, browserSessionPersistence, GoogleAuthProvider, signInWithPopup;
         if (USE_AUTH) {
-            ({ getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, browserLocalPersistence, browserSessionPersistence } = await import("https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js"));
+            ({ getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider, setPersistence, browserLocalPersistence, browserSessionPersistence, GoogleAuthProvider, signInWithPopup } = await import("https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js"));
         }
         const auth = USE_AUTH ? getAuth(app) : null;
         const _authQueue = [];
@@ -10249,6 +10269,11 @@
             if (c.includes('email-already-in-use')) return 'Bu e-posta adresi zaten sistemde kayıtlı!';
             if (c.includes('weak-password')) return 'Şifre en az 6 karakter olmalıdır!';
             if (c.includes('network')) return 'İnternet bağlantısı yok.';
+            if (c.includes('popup-closed-by-user') || c.includes('cancelled-popup-request')) return 'Google giriş penceresi kapatıldı.';
+            if (c.includes('popup-blocked')) return 'Tarayıcı açılır pencereyi engelledi. Pencere iznini verip tekrar dene.';
+            if (c.includes('account-exists-with-different-credential')) return 'Bu e-posta başka bir yöntemle kayıtlı. E-posta ve şifrenle giriş yap.';
+            if (c.includes('operation-not-allowed')) return 'Google girişi henüz etkinleştirilmemiş (yönetici Firebase’de açmalı).';
+            if (c.includes('unauthorized-domain')) return 'Bu site adresi Firebase’de yetkili değil (Authorized domains).';
             if (c.includes('requires-recent-login')) return 'Güvenlik için çıkış yapıp tekrar giriş yapın.';
             return (err && err.message) || 'Bilinmeyen hata';
         }
@@ -10273,6 +10298,27 @@
                 const snap = await getDoc(doc(db, "users", email));
                 if (!snap.exists()) { await signOut(auth); const e = new Error('Hesabınız panelde bulunamadı. Yöneticiye başvurun.'); throw e; }
                 return { _docId: snap.id, ...snap.data() };
+            };
+            window.bkvAuthGoogle = async function (remember) {
+                await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                const cred = await signInWithPopup(auth, provider);
+                const email = String(cred.user.email || '').trim().toLowerCase();
+                const fail = (msg) => { setTimeout(() => location.reload(), 3000); return new Error(msg); };
+                if (!email || !cred.user.emailVerified) { await signOut(auth); throw fail('Google hesabının e-postası doğrulanmamış.'); }
+                let snap = await getDoc(doc(db, "users", email));
+                if (!snap.exists()) {
+                    const domains = (window.BKV_GOOGLE_AUTO_DOMAINS || []).map(d => String(d).toLowerCase());
+                    if (domains.includes(email.split('@')[1] || '')) {
+                        await setDoc(doc(db, "users", email), { username: cred.user.displayName || email.split('@')[0], grade: 'Belirtilmedi', email: email, role: 'guest', createdAt: Date.now() });
+                        snap = await getDoc(doc(db, "users", email));
+                    } else {
+                        await signOut(auth);
+                        throw fail('Bu Google hesabı panelde kayıtlı değil. Yöneticiden hesabını eklemesini iste.');
+                    }
+                }
+                return { _docId: snap.id, ...snap.data(), email: snap.data().email || email };
             };
             window.bkvAuthSignOut = async function () { try { await signOut(auth); } catch (e) {} };
             window.bkvAuthSendReset = async function (email) { await sendPasswordResetEmail(auth, email); };
