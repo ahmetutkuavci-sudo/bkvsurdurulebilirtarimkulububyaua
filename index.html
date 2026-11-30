@@ -3947,8 +3947,8 @@
                     <button class="aero-btn" onclick="changeTheme('blue')" style="flex: 1 1 85px; background: linear-gradient(to bottom, #81d4fa, #29b6f6); color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.15); font-size: 12px; padding: 8px 6px; border-radius: 8px;">💧 Buz Mavisi</button>
                     <button class="aero-btn" onclick="changeTheme('green')" style="flex: 1 1 85px; background: linear-gradient(to bottom, #6ee7b7, #059669); color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.15); border-color: #047857; font-size: 12px; padding: 8px 6px; border-radius: 8px;">🌿 Doğa Zümrüt</button>
                     <button class="aero-btn" onclick="changeTheme('orange')" style="flex: 1 1 85px; background: linear-gradient(to bottom, #fdba74, #ea580c); color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.15); border-color: #c2410c; font-size: 12px; padding: 8px 6px; border-radius: 8px;">🍊 Sıcak Amber</button>
-                    <button class="aero-btn" onclick="changeTheme('red')" style="flex: 1 1 85px; background: linear-gradient(to bottom, #fb7185, #be123c); color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.15); border-color: #9f1239; font-size: 12px; padding: 8px 6px; border-radius: 8px;">🍷 BKV Yakutu</button>
-                    <button class="aero-btn btn-pink" onclick="changeTheme('pink')" style="flex: 1 1 115px; background: linear-gradient(to bottom, #fce7f0, #f48fb1); color: #831843; text-shadow: none; border-color: #d87093; font-weight: bold; font-size: 12px; padding: 8px 6px; border-radius: 8px;">🌸 Pudra Rose</button>
+                    <button class="aero-btn" onclick="changeTheme('red')" style="flex: 1 1 85px; background: linear-gradient(to bottom, #fb7185, #be123c); color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.15); border-color: #9f1239; font-size: 12px; padding: 8px 6px; border-radius: 8px;">🍷 Kraliyet Yakutu</button>
+                    <button class="aero-btn btn-pink" onclick="changeTheme('pink')" style="flex: 1 1 115px; background: linear-gradient(to bottom, #fce7f0, #f48fb1); color: #831843; text-shadow: none; border-color: #d87093; font-weight: bold; font-size: 12px; padding: 8px 6px; border-radius: 8px;">🌸 Pudra Rose Gold</button>
                 </div>
             </div>
 
@@ -5866,6 +5866,16 @@
                 @media (max-width:640px){ .bg-form{ grid-template-columns:1fr; } }
             </style>
             <div id="tab-belgeler" class="tab-content">
+                <div class="card glass" id="cert-entry" style="margin-bottom:14px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                        <div>
+                            <h2 style="margin:0; border:none; padding:0;">🎓 Sertifika Düzenleyici</h2>
+                            <p style="margin:4px 0 0; font-size:13px; opacity:.8;">Katılım, başarı, teşekkür ve derece sertifikaları hazırlayın; hazır tasarımları kullanın ya da kendi sertifika şablonunuzu yükleyin. İsim listesiyle toplu PDF/PNG üretin.</p>
+                        </div>
+                        <button type="button" class="aero-btn btn-green" id="cert-open-btn" onclick="window.sertifikaDuzenleyiciAc && window.sertifikaDuzenleyiciAc()" style="padding:10px 16px; font-weight:800;">🎓 Sertifika Oluştur</button>
+                    </div>
+                </div>
+
                 <div class="card glass">
                     <div class="bg-wrap">
                         <div class="bg-head">
@@ -18826,6 +18836,605 @@ window.marulApplyImgGen();
     };
   }
   console.info('🦅 Eagle Ai: tüm menülere okuma erişimi etkin (tohum bankası, mesajlar, bokashi, üretim, ürün, satış, talepler, günlük, notlar, alınacaklar).');
+})();
+</script>
+
+<!-- ======================= 🎓 SERTİFİKA DÜZENLEYİCİ (Belgeler sekmesi) ======================= -->
+<style id="ce-style">
+#cert-ov{position:fixed;inset:0;z-index:2147483100;display:none;flex-direction:column;background:#eef1f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2937;padding-top:env(safe-area-inset-top,0px)}
+#cert-ov *{box-sizing:border-box}
+#cert-ov .ce-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--ce-acc,#bd1402);color:#fff}
+#cert-ov .ce-top b{font-size:16px;margin-right:auto}
+#cert-ov button,#cert-ov select,#cert-ov input,#cert-ov textarea{font-family:inherit;font-size:13px}
+#cert-ov .ce-top button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:9px;padding:7px 11px;font-weight:700;cursor:pointer}
+#cert-ov .ce-top button:hover{background:rgba(255,255,255,.3)}
+#cert-ov .ce-main{flex:1;min-height:0;display:flex}
+#cert-ov .ce-stage{flex:1;min-width:0;overflow:auto;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#cert-ov .ce-nav{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px}
+#cert-ov .ce-nav button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:800}
+#cert-ov .ce-cvwrap{width:100%;max-width:1000px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.25);line-height:0}
+#cert-ov canvas{width:100%;height:auto;display:block;touch-action:pan-y;cursor:move}
+#cert-ov .ce-msg{font-size:13px;font-weight:700;min-height:18px;text-align:center;max-width:1000px}
+#cert-ov .ce-side{width:380px;max-width:100%;overflow:auto;background:#fff;border-left:1px solid #d5dbe3;padding:8px 10px 30px}
+#cert-ov details{border:1px solid #e2e8f0;border-radius:10px;margin:8px 0;background:#fafbfc}
+#cert-ov summary{cursor:pointer;font-weight:800;padding:9px 11px;font-size:13.5px}
+#cert-ov .ce-sec{padding:4px 11px 12px;display:flex;flex-direction:column;gap:8px}
+#cert-ov label{font-size:12px;font-weight:700;color:#475569;display:block;margin-bottom:2px}
+#cert-ov .ce-in{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;background:#fff;color:#111}
+#cert-ov textarea.ce-in{resize:vertical;min-height:60px}
+#cert-ov .ce-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#cert-ov .ce-row>*{flex:1 1 auto}
+#cert-ov .ce-btn{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:7px 10px;font-weight:700;cursor:pointer;color:#1f2937}
+#cert-ov .ce-btn:hover{background:#f1f5f9}
+#cert-ov .ce-btn.pri{background:var(--ce-acc,#bd1402);border-color:var(--ce-acc,#bd1402);color:#fff}
+#cert-ov .ce-btn.on{background:#1f2937;color:#fff;border-color:#1f2937}
+#cert-ov .ce-btn.red{color:#b91c1c;border-color:#fecaca}
+#cert-ov input[type=range]{width:100%}
+#cert-ov input[type=color]{width:44px;height:34px;padding:0;border:1px solid #cbd5e1;border-radius:8px;flex:0 0 auto}
+#cert-ov .ce-hint{font-size:12px;color:#64748b;line-height:1.4}
+#cert-ov .ce-lbl-v{float:right;font-weight:800;color:#111}
+@media (max-width:860px){
+  #cert-ov{overflow:auto}
+  #cert-ov .ce-main{flex-direction:column;flex:none}
+  #cert-ov .ce-stage{overflow:visible;padding:10px}
+  #cert-ov .ce-side{width:100%;overflow:visible;border-left:0;border-top:1px solid #d5dbe3}
+}
+</style>
+
+<div id="cert-ov" role="dialog" aria-modal="true" aria-label="Sertifika Düzenleyici">
+  <div class="ce-top">
+    <b>🎓 Sertifika Düzenleyici</b>
+    <button type="button" id="ce-b-docs">📁 Belgelere Kaydet</button>
+    <button type="button" id="ce-b-png">⬇ PNG (görünen)</button>
+    <button type="button" id="ce-b-pdf">⬇ PDF (tüm isimler)</button>
+    <button type="button" id="ce-b-zip">📦 PNG ZIP (tüm isimler)</button>
+    <button type="button" id="ce-b-x">✖ Kapat</button>
+  </div>
+  <div class="ce-main">
+    <div class="ce-stage">
+      <div class="ce-nav"><button type="button" id="ce-prev">◀</button><span id="ce-pv"></span><button type="button" id="ce-next">▶</button></div>
+      <div class="ce-cvwrap"><canvas id="ce-cv" width="1754" height="1240"></canvas></div>
+      <div class="ce-msg" id="ce-msg"></div>
+      <div class="ce-hint" style="max-width:1000px;text-align:center">Yazıları sürükleyerek yerleştirin; seçmek için üzerine dokunun. Telefonda konumu sağdaki X/Y çubuklarıyla da ayarlayabilirsiniz.</div>
+    </div>
+    <div class="ce-side">
+      <details open><summary>🎨 Şablon ve Tasarım</summary><div class="ce-sec">
+        <div><label>Sertifika türü</label>
+          <select id="ce-preset" class="ce-in">
+            <option value="katilim">📜 Katılım Sertifikası</option>
+            <option value="basari">🏆 Başarı Sertifikası</option>
+            <option value="tesekkur">💐 Teşekkür Belgesi</option>
+            <option value="derece">🥇 Derece / Ödül Belgesi</option>
+            <option value="onur">🎖️ Onur / Üstün Başarı Belgesi</option>
+            <option value="bos">▫️ Sadece alanlar (ad, tarih, imza) – kendi şablonum için</option>
+          </select></div>
+        <div><label>Hazır tasarım teması</label><select id="ce-theme" class="ce-in"></select></div>
+        <div class="ce-row">
+          <div><label>Sayfa yönü</label><select id="ce-orient" class="ce-in"><option value="land">Yatay (A4)</option><option value="port">Dikey (A4)</option><option value="custom">Yüklenen şablonun oranı</option></select></div>
+          <label style="display:flex;align-items:center;gap:6px;margin:16px 0 0;flex:0 0 auto"><input type="checkbox" id="ce-seal"> Rozet / mühür</label>
+        </div>
+        <hr style="border:0;border-top:1px dashed #cbd5e1;width:100%">
+        <label>🖼️ Kendi sertifika şablonunuzu kullanın</label>
+        <div class="ce-row"><button type="button" class="ce-btn pri" id="ce-up-bg">📤 Şablon yükle (PNG / JPG / PDF)</button><button type="button" class="ce-btn red" id="ce-rm-bg" style="display:none">✖ Şablonu kaldır</button></div>
+        <input type="file" id="ce-f-bg" accept="image/*,application/pdf,.pdf" style="display:none">
+        <div class="ce-hint">Yüklediğiniz şablonun üzerine ad, tarih, imza gibi yazılar eklenir. Şablonda ad yazılacak alan boş olmalı.</div>
+        <hr style="border:0;border-top:1px dashed #cbd5e1;width:100%">
+        <label>💾 Kayıtlı şablonlarım (bu cihazda)</label>
+        <select id="ce-saved" class="ce-in"></select>
+        <div class="ce-row"><button type="button" class="ce-btn" id="ce-tpl-load">📂 Yükle</button><button type="button" class="ce-btn" id="ce-tpl-save">💾 Mevcut tasarımı kaydet</button><button type="button" class="ce-btn red" id="ce-tpl-del">🗑 Sil</button></div>
+      </div></details>
+
+      <details open><summary>📝 Bilgiler ve İsim Listesi</summary><div class="ce-sec">
+        <div><label>Etkinlik / Eğitim adı <span class="ce-hint">{ETKINLIK}</span></label><input class="ce-in" id="ce-event" maxlength="120"></div>
+        <div><label>Kulüp adı <span class="ce-hint">{KULUP}</span></label><input class="ce-in" id="ce-club" maxlength="120"></div>
+        <div class="ce-row">
+          <div><label>Derece / Ünvan <span class="ce-hint">{DERECE}</span></label><input class="ce-in" id="ce-rank" maxlength="80" placeholder="örn. Birincilik"></div>
+          <div><label>Tarih <span class="ce-hint">{TARIH}</span></label><input class="ce-in" type="date" id="ce-date"></div>
+        </div>
+        <div><label>Katılımcı adları <span class="ce-hint">{AD} — her satıra bir kişi</span></label>
+          <textarea class="ce-in" id="ce-names" rows="5" placeholder="Ayşe Yılmaz&#10;Mehmet Demir&#10;..."></textarea></div>
+        <div class="ce-hint">Birden fazla isim yazarsanız PDF ve ZIP seçenekleri hepsi için ayrı sertifika üretir. Üstteki ◀ ▶ ile önizlemede gezebilirsiniz.</div>
+      </div></details>
+
+      <details open><summary>✏️ Seçili Öğe</summary><div class="ce-sec" id="ce-sel">
+        <div class="ce-hint" id="ce-sel-none">Düzenlemek için sertifika üzerinde bir yazıya veya resme dokunun.</div>
+        <div id="ce-sel-box" style="display:none;flex-direction:column;gap:8px">
+          <div class="ce-txt"><label>Metin <span class="ce-hint">({AD} {ETKINLIK} {TARIH} {KULUP} {DERECE})</span></label><textarea class="ce-in" id="ce-s-text" rows="3"></textarea></div>
+          <div class="ce-txt ce-row"><div><label>Yazı tipi</label><select class="ce-in" id="ce-s-font"></select></div></div>
+          <div class="ce-txt"><label>Yazı boyutu <span class="ce-lbl-v" id="ce-v-size"></span></label><input type="range" id="ce-s-size" min="10" max="300"></div>
+          <div class="ce-txt ce-row">
+            <input type="color" id="ce-s-color" title="Renk"><button type="button" class="ce-btn" id="ce-s-theme" title="Temanın rengini kullan">↺ Tema rengi</button>
+            <button type="button" class="ce-btn" id="ce-s-b"><b>K</b></button><button type="button" class="ce-btn" id="ce-s-i"><i>İ</i></button>
+            <select class="ce-in" id="ce-s-al" style="flex:1 1 90px"><option value="left">Sola</option><option value="center">Ortaya</option><option value="right">Sağa</option></select>
+          </div>
+          <div class="ce-txt"><label>Harf aralığı <span class="ce-lbl-v" id="ce-v-sp"></span></label><input type="range" id="ce-s-sp" min="0" max="20"></div>
+          <div><label><span id="ce-w-lbl">Kutu genişliği</span> <span class="ce-lbl-v" id="ce-v-w"></span></label><input type="range" id="ce-s-w" min="4" max="100"></div>
+          <div><label>Yatay konum (X) <span class="ce-lbl-v" id="ce-v-x"></span></label><input type="range" id="ce-s-x" min="0" max="100" step="0.5"></div>
+          <div><label>Dikey konum (Y) <span class="ce-lbl-v" id="ce-v-y"></span></label><input type="range" id="ce-s-y" min="0" max="100" step="0.5"></div>
+          <div class="ce-row"><button type="button" class="ce-btn" id="ce-s-dup">⧉ Çoğalt</button><button type="button" class="ce-btn red" id="ce-s-del">🗑 Sil</button></div>
+        </div>
+      </div></details>
+
+      <details><summary>➕ Öğe Ekle</summary><div class="ce-sec">
+        <div class="ce-row"><button type="button" class="ce-btn" id="ce-add-t">🔤 Metin ekle</button><button type="button" class="ce-btn" id="ce-add-i">🖼️ Resim / imza / logo yükle</button><button type="button" class="ce-btn" id="ce-add-logo">🏷️ Panel logosu</button></div>
+        <input type="file" id="ce-f-img" accept="image/*" style="display:none">
+        <div class="ce-hint">İmza veya mühür için şeffaf arka planlı PNG kullanmanız önerilir.</div>
+      </div></details>
+    </div>
+  </div>
+</div>
+
+<script id="ce-script">
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var IS_FORUM = !!$('bd-new-btn');
+  var ORG = IS_FORUM ? 'BKV Forum / Münazara Kulübü' : 'BKV Sürdürülebilir Tarım Kulübü';
+  var DEF_EVENT = IS_FORUM ? 'MUN Konferansı' : 'Sürdürülebilir Tarım Eğitimi';
+  var ov = $('cert-ov'); if (!ov) return;
+  ov.style.setProperty('--ce-acc', IS_FORUM ? '#bd1402' : '#2e7d32');
+
+  var FONTS = {
+    'Playfair Display': 'Georgia,serif', 'Great Vibes': 'cursive', 'Dancing Script': 'cursive',
+    'Montserrat': 'Arial,sans-serif', 'Merriweather': 'Georgia,serif', 'Lora': 'Georgia,serif',
+    'Georgia': 'serif', 'Arial': 'sans-serif', 'Courier New': 'monospace'
+  };
+  var GF = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Dancing+Script:wght@500;700&family=Montserrat:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&display=swap';
+  var THEMES = [
+    { n: 'Lacivert & Altın (Resmî)', fr: 'klasik', bg: '#ffffff', p: '#12305c', a: '#c9a227', ink: '#12305c', mu: '#5b6b86' },
+    { n: 'Altın Klasik', fr: 'klasik', bg: '#fffbef', p: '#b8860b', a: '#8a6d1d', ink: '#2b2b2b', mu: '#7a6a3a' },
+    { n: 'Bordo Zarif', fr: 'klasik', bg: '#fff8f1', p: '#7c1219', a: '#b8860b', ink: '#4a0d11', mu: '#8a5a50' },
+    { n: 'Doğa Yeşili', fr: 'klasik', bg: '#f7fbf1', p: '#2e7d32', a: '#9bbf2e', ink: '#1b4d1f', mu: '#5d7d52' },
+    { n: 'Modern Mavi', fr: 'modern', bg: '#ffffff', p: '#0d47a1', a: '#29b6f6', ink: '#12305c', mu: '#64748b' },
+    { n: 'Modern Yeşil', fr: 'modern', bg: '#ffffff', p: '#1b5e20', a: '#8bc34a', ink: '#1b4d1f', mu: '#64748b' },
+    { n: 'Koyu Altın', fr: 'koyu', bg: '#10213f', p: '#c9a227', a: '#e6c75a', ink: '#f4e9c1', mu: '#c8c0a0' },
+    { n: 'Sade Siyah-Beyaz', fr: 'sade', bg: '#ffffff', p: '#222222', a: '#888888', ink: '#111111', mu: '#666666' }
+  ];
+  var PRESET_NAMES = { katilim: 'Katılım Sertifikası', basari: 'Başarı Sertifikası', tesekkur: 'Teşekkür Belgesi', derece: 'Derece Belgesi', onur: 'Onur Belgesi', bos: 'Sertifika' };
+
+  var uid = 0;
+  var S = { W: 1754, H: 1240, theme: IS_FORUM ? 0 : 3, preset: 'katilim', seal: true, items: [], bgImg: null, bgSrc: '', sel: null, pv: 0, dirty: false, drag: null };
+
+  function T(o) { return Object.assign({ id: ++uid, type: 'text', text: '', x: .5, y: .5, w: .7, size: 32, font: 'Montserrat', color: '@ink', bold: false, italic: false, align: 'center', sp: 0, fit: false }, o); }
+
+  function buildItems(key) {
+    var P = {
+      katilim: { title: 'KATILIM SERTİFİKASI', sub: 'Bu belge', body: '{ETKINLIK} etkinliğine katılarak gösterdiği ilgi ve emek için verilmiştir.' },
+      basari: { title: 'BAŞARI SERTİFİKASI', sub: 'Bu belge', body: '{ETKINLIK} kapsamında sergilediği üstün başarı ve örnek performans nedeniyle bu sertifikaya layık görülmüştür.' },
+      tesekkur: { title: 'TEŞEKKÜR BELGESİ', sub: 'Değerli katkılarından dolayı', body: 'Kulübümüze sağladığı değerli destek ve özverili çalışmaları için teşekkür eder, başarılarının devamını dileriz.' },
+      derece: { title: 'DERECE BELGESİ', sub: 'Bu belge', body: '{ETKINLIK} etkinliğinde {DERECE} elde ederek kulübümüzü başarıyla temsil ettiği için verilmiştir.' },
+      onur: { title: 'ONUR BELGESİ', sub: 'Üstün gayret ve başarısından dolayı', body: '{ETKINLIK} süresince gösterdiği üstün başarı, liderlik ve örnek davranışları nedeniyle Onur Belgesi ile ödüllendirilmiştir.' }
+    };
+    var sig = function (x, lbl) { return T({ text: '______________________\n' + lbl, x: x, y: .865, w: .28, size: 24, font: 'Montserrat' }); };
+    var name = T({ text: '{AD}', y: .495, w: .8, size: 118, font: 'Great Vibes', color: '@primary', fit: true });
+    var date = T({ text: '{TARIH}', x: .5, y: .915, w: .26, size: 26, font: 'Montserrat' });
+    if (key === 'bos') {
+      return [name, date, sig(.22, 'Kulüp Başkanı'), sig(.78, 'Danışman Öğretmen')];
+    }
+    var p = P[key] || P.katilim;
+    return [
+      T({ text: '{KULUP}', y: .15, w: .8, size: 26, font: 'Montserrat', bold: true, color: '@muted', sp: 4 }),
+      T({ text: p.title, y: .265, w: .86, size: 74, font: 'Playfair Display', bold: true, color: '@primary', sp: 5, fit: true }),
+      T({ text: p.sub, y: .385, w: .6, size: 30, font: 'Lora', italic: true, color: '@muted' }),
+      name,
+      T({ text: p.body, y: .64, w: .64, size: 32, font: 'Lora' }),
+      sig(.22, 'Kulüp Başkanı'), date, sig(.78, 'Danışman Öğretmen')
+    ];
+  }
+
+  function th() { return THEMES[S.theme] || THEMES[0]; }
+  function col(c) { if (!c || c.charAt(0) !== '@') return c || '#000'; var t = th(); return ({ ink: t.ink, primary: t.p, accent: t.a, muted: t.mu })[c.slice(1)] || t.ink; }
+  function famStr(f) { return '"' + f + '",' + (FONTS[f] || 'serif'); }
+
+  /* ---------- değişkenler ---------- */
+  function trDate(v) { try { var d = v ? new Date(v + 'T12:00:00') : new Date(); return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return v || ''; } }
+  function names() { return ($('ce-names').value || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean); }
+  function curName() { var n = names(); if (!n.length) return 'Ad Soyad'; if (S.pv >= n.length) S.pv = n.length - 1; if (S.pv < 0) S.pv = 0; return n[S.pv]; }
+  function vars(nm) { return { AD: nm, ETKINLIK: $('ce-event').value || '', KULUP: $('ce-club').value || '', DERECE: $('ce-rank').value || '', TARIH: trDate($('ce-date').value) }; }
+  function subst(s, v) { return String(s || '').replace(/\{(AD|ETKINLIK|KULUP|DERECE|TARIH)\}/g, function (_, k) { return v[k]; }); }
+
+  /* ---------- çizim ---------- */
+  function diamond(c, x, y, r) { c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.closePath(); c.fill(); }
+  function frame(c, W, H, t) {
+    var u = Math.min(W, H) / 1240;
+    c.fillStyle = t.bg; c.fillRect(0, 0, W, H);
+    if (t.fr === 'klasik' || t.fr === 'koyu') {
+      if (t.fr === 'koyu') { var g = c.createRadialGradient(W / 2, H / 2, 60 * u, W / 2, H / 2, Math.max(W, H) * .62); g.addColorStop(0, 'rgba(255,255,255,.08)'); g.addColorStop(1, 'rgba(0,0,0,.22)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+      c.strokeStyle = t.p; c.lineWidth = 12 * u; c.strokeRect(34 * u, 34 * u, W - 68 * u, H - 68 * u);
+      c.strokeStyle = t.a; c.lineWidth = 3 * u; c.strokeRect(60 * u, 60 * u, W - 120 * u, H - 120 * u);
+      c.strokeStyle = t.p; c.lineWidth = 1.5 * u; c.strokeRect(72 * u, 72 * u, W - 144 * u, H - 144 * u);
+      c.fillStyle = t.a;
+      [[60, 60], [W / u - 60, 60], [60, H / u - 60], [W / u - 60, H / u - 60]].forEach(function (p) { diamond(c, p[0] * u, p[1] * u, 15 * u); });
+      c.fillStyle = t.p;
+      [[60, 60], [W / u - 60, 60], [60, H / u - 60], [W / u - 60, H / u - 60]].forEach(function (p) { diamond(c, p[0] * u, p[1] * u, 7 * u); });
+    } else if (t.fr === 'modern') {
+      c.fillStyle = t.p; c.fillRect(0, 0, W, 56 * u); c.fillRect(0, H - 56 * u, W, 56 * u);
+      c.fillStyle = t.a; c.fillRect(0, 56 * u, W, 9 * u); c.fillRect(0, H - 65 * u, W, 9 * u);
+      c.beginPath(); c.moveTo(0, 65 * u); c.lineTo(190 * u, 65 * u); c.lineTo(0, 255 * u); c.closePath(); c.fillStyle = t.a; c.globalAlpha = .25; c.fill(); c.globalAlpha = 1;
+      c.beginPath(); c.moveTo(W, H - 65 * u); c.lineTo(W - 190 * u, H - 65 * u); c.lineTo(W, H - 255 * u); c.closePath(); c.fillStyle = t.p; c.globalAlpha = .18; c.fill(); c.globalAlpha = 1;
+      c.strokeStyle = t.p; c.globalAlpha = .55; c.lineWidth = 2 * u; c.strokeRect(80 * u, 105 * u, W - 160 * u, H - 210 * u); c.globalAlpha = 1;
+    } else {
+      c.strokeStyle = t.p; c.lineWidth = 7 * u; c.strokeRect(40 * u, 40 * u, W - 80 * u, H - 80 * u);
+      c.strokeStyle = t.a; c.lineWidth = 1.5 * u; c.strokeRect(58 * u, 58 * u, W - 116 * u, H - 116 * u);
+    }
+  }
+  function sealDraw(c, cx, cy, r, t) {
+    c.fillStyle = t.p;
+    [-1, 1].forEach(function (s) {
+      c.beginPath(); c.moveTo(cx + s * .62 * r, cy + .5 * r); c.lineTo(cx + s * .15 * r, cy + .5 * r); c.lineTo(cx + s * .05 * r, cy + 1.75 * r); c.lineTo(cx + s * .38 * r, cy + 1.45 * r); c.lineTo(cx + s * .72 * r, cy + 1.75 * r); c.closePath(); c.fill();
+    });
+    c.beginPath();
+    for (var i = 0; i <= 120; i++) { var a = i / 120 * Math.PI * 2, rr = r * (1 + .06 * Math.cos(a * 28)); c[i ? 'lineTo' : 'moveTo'](cx + rr * Math.cos(a), cy + rr * Math.sin(a)); }
+    c.closePath(); c.fillStyle = t.a; c.fill();
+    c.beginPath(); c.arc(cx, cy, r * .8, 0, Math.PI * 2); c.fillStyle = t.p; c.fill();
+    c.beginPath(); c.arc(cx, cy, r * .72, 0, Math.PI * 2); c.strokeStyle = t.a; c.lineWidth = r * .04; c.stroke();
+    c.fillStyle = t.bg; c.beginPath();
+    for (var k = 0; k < 10; k++) { var ang = -Math.PI / 2 + k * Math.PI / 5, rad = (k % 2 ? .2 : .46) * r; c[k ? 'lineTo' : 'moveTo'](cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)); }
+    c.closePath(); c.fill();
+  }
+  function wrapLines(c, txt, bw) {
+    var out = [];
+    String(txt).split('\n').forEach(function (par) {
+      var words = par.split(' '), line = '';
+      words.forEach(function (w) {
+        var tst = line ? line + ' ' + w : w;
+        if (line && c.measureText(tst).width > bw) { out.push(line); line = w; } else line = tst;
+      });
+      out.push(line);
+    });
+    return out;
+  }
+  function drawItem(c, it, W, H, u, v) {
+    var cx = it.x * W, cy = it.y * H;
+    if (it.type === 'image') {
+      if (!it.img || !it.img.complete || !it.img.naturalWidth) { it._bb = { x: cx - 40, y: cy - 40, w: 80, h: 80 }; return; }
+      var w = it.w * W, h = w * it.img.naturalHeight / it.img.naturalWidth;
+      c.drawImage(it.img, cx - w / 2, cy - h / 2, w, h);
+      it._bb = { x: cx - w / 2, y: cy - h / 2, w: w, h: h }; return;
+    }
+    var size = it.size * u, bw = it.w * W, txt = subst(it.text, v);
+    var setF = function (s) { c.font = (it.italic ? 'italic ' : '') + (it.bold ? '700 ' : '400 ') + s + 'px ' + famStr(it.font); };
+    c.textBaseline = 'middle'; c.textAlign = it.align;
+    if ('letterSpacing' in c) c.letterSpacing = (it.sp * u) + 'px';
+    setF(size);
+    var lines;
+    if (it.fit) {
+      lines = txt.split('\n'); var g = 0, mx = function () { return Math.max.apply(null, lines.map(function (l) { return c.measureText(l).width; })); };
+      while (g++ < 60 && mx() > bw && size > it.size * u * .35) { size *= .96; setF(size); }
+    } else lines = wrapLines(c, txt, bw);
+    var lh = size * 1.3, total = lh * lines.length, y0 = cy - total / 2 + lh / 2;
+    var ax = it.align === 'left' ? cx - bw / 2 : it.align === 'right' ? cx + bw / 2 : cx;
+    c.fillStyle = col(it.color);
+    var mw = 40;
+    lines.forEach(function (l, i) { c.fillText(l, ax, y0 + i * lh); mw = Math.max(mw, c.measureText(l).width); });
+    if ('letterSpacing' in c) c.letterSpacing = '0px';
+    var bx = it.align === 'left' ? cx - bw / 2 : it.align === 'right' ? cx + bw / 2 - mw : cx - mw / 2;
+    it._bb = { x: bx - 8, y: cy - total / 2 - 6, w: mw + 16, h: total + 12 };
+  }
+  function paint(c, W, H, exp, v) {
+    var t = th(), u = Math.min(W, H) / 1240;
+    c.clearRect(0, 0, W, H);
+    if (S.bgImg && S.bgImg.complete && S.bgImg.naturalWidth) { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.drawImage(S.bgImg, 0, 0, W, H); } else frame(c, W, H, t);
+    if (S.seal) sealDraw(c, W / 2, H * .775, 62 * u, t);
+    S.items.forEach(function (it) { drawItem(c, it, W, H, u, v); });
+    if (!exp) {
+      var s = S.items.filter(function (i) { return i.id === S.sel; })[0];
+      if (s && s._bb) { c.save(); c.setLineDash([10 * u, 7 * u]); c.lineWidth = 3 * u; c.strokeStyle = IS_FORUM ? '#bd1402' : '#1565c0'; c.strokeRect(s._bb.x, s._bb.y, s._bb.w, s._bb.h); c.restore(); }
+    }
+  }
+  var cv = $('ce-cv'), cx0 = cv.getContext('2d');
+  function render() {
+    if (cv.width !== S.W) cv.width = S.W; if (cv.height !== S.H) cv.height = S.H;
+    paint(cx0, S.W, S.H, false, vars(curName()));
+    var n = names();
+    $('ce-pv').textContent = n.length ? ('Önizleme: ' + curName() + ' (' + (S.pv + 1) + '/' + n.length + ')') : 'Önizleme: örnek ad';
+    $('ce-prev').style.visibility = $('ce-next').style.visibility = n.length > 1 ? 'visible' : 'hidden';
+  }
+
+  /* ---------- yazı tipleri ---------- */
+  var fontsP = null;
+  function ensureFonts() {
+    if (fontsP) return fontsP;
+    try {
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = GF; document.head.appendChild(l);
+      var loads = [];
+      Object.keys(FONTS).forEach(function (f) { ['400', '700'].forEach(function (w) { loads.push(document.fonts.load(w + ' 40px "' + f + '"', 'AğüşıİöçĞÜŞÖÇ')); }); loads.push(document.fonts.load('italic 400 40px "' + f + '"', 'AğüşıİöçĞÜŞÖÇ')); });
+      fontsP = Promise.race([Promise.all(loads.map(function (p) { return p.catch(function () { }); })), new Promise(function (r) { setTimeout(r, 6000); })]);
+    } catch (e) { fontsP = Promise.resolve(); }
+    return fontsP;
+  }
+
+  /* ---------- görsel yükleme ---------- */
+  function readDataURL(f) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = function () { rej(new Error('Dosya okunamadı')); }; r.readAsDataURL(f); }); }
+  function loadImage(src) { return new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { rej(new Error('Resim açılamadı')); }; i.src = src; }); }
+  function downscale(img, maxSide, type, q) {
+    var k = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; if (type === 'image/jpeg') x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL(type, q);
+  }
+  function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('Kütüphane yüklenemedi')); }; document.head.appendChild(s); }); }
+  function pdfToDataURL(file) {
+    return loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js').then(function () {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      return file.arrayBuffer();
+    }).then(function (buf) { return window.pdfjsLib.getDocument({ data: buf }).promise; })
+      .then(function (pdf) { return pdf.getPage(1); })
+      .then(function (page) {
+        var v0 = page.getViewport({ scale: 1 }), sc = 2000 / Math.max(v0.width, v0.height), vp = page.getViewport({ scale: sc });
+        var c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        return page.render({ canvasContext: x, viewport: vp }).promise.then(function () { return c.toDataURL('image/jpeg', .9); });
+      });
+  }
+
+  function msg(t, bad) { var m = $('ce-msg'); m.textContent = t || ''; m.style.color = bad ? '#b91c1c' : '#166534'; if (t) { clearTimeout(msg._t); msg._t = setTimeout(function () { if (m.textContent === t) m.textContent = ''; }, 9000); } }
+
+  function setBg(dataUrl) {
+    return loadImage(dataUrl).then(function (img) {
+      S.bgImg = img; S.bgSrc = dataUrl;
+      var long = 1754, r = img.naturalWidth / img.naturalHeight;
+      if (r >= 1) { S.W = long; S.H = Math.round(long / r); } else { S.H = long; S.W = Math.round(long * r); }
+      $('ce-orient').value = 'custom'; $('ce-rm-bg').style.display = '';
+      render();
+    });
+  }
+  function clearBg() { S.bgImg = null; S.bgSrc = ''; $('ce-rm-bg').style.display = 'none'; if ($('ce-orient').value === 'custom') { $('ce-orient').value = 'land'; S.W = 1754; S.H = 1240; } render(); }
+
+  function addImageItem(src, w) {
+    return loadImage(src).then(function (img) {
+      var it = T({ type: 'image', src: src, x: .5, y: .5, w: w || .16 }); it.img = img; S.items.push(it); S.sel = it.id; S.dirty = true; refreshSel(); render();
+    });
+  }
+  function rehydrate(it) { if (it.type === 'image' && it.src) { it.img = new Image(); it.img.onload = render; it.img.src = it.src; } }
+
+  /* ---------- seçili öğe paneli ---------- */
+  function selItem() { return S.items.filter(function (i) { return i.id === S.sel; })[0]; }
+  function hex(c) { c = col(c); if (/^#[0-9a-f]{6}$/i.test(c)) return c; return '#000000'; }
+  function refreshSel() {
+    var it = selItem(), box = $('ce-sel-box');
+    $('ce-sel-none').style.display = it ? 'none' : ''; box.style.display = it ? 'flex' : 'none';
+    if (!it) return;
+    var isT = it.type === 'text';
+    Array.prototype.forEach.call(box.querySelectorAll('.ce-txt'), function (e) { e.style.display = isT ? '' : 'none'; });
+    $('ce-w-lbl').textContent = isT ? 'Kutu genişliği' : 'Resim genişliği';
+    if (isT) {
+      $('ce-s-text').value = it.text; $('ce-s-font').value = it.font; $('ce-s-size').value = it.size; $('ce-v-size').textContent = it.size;
+      $('ce-s-color').value = hex(it.color); $('ce-s-sp').value = it.sp; $('ce-v-sp').textContent = it.sp; $('ce-s-al').value = it.align;
+      $('ce-s-b').className = 'ce-btn' + (it.bold ? ' on' : ''); $('ce-s-i').className = 'ce-btn' + (it.italic ? ' on' : '');
+    }
+    syncPos();
+  }
+  function syncPos() {
+    var it = selItem(); if (!it) return;
+    $('ce-s-w').value = Math.round(it.w * 100); $('ce-v-w').textContent = Math.round(it.w * 100) + '%';
+    $('ce-s-x').value = (it.x * 100).toFixed(1); $('ce-v-x').textContent = Math.round(it.x * 100) + '%';
+    $('ce-s-y').value = (it.y * 100).toFixed(1); $('ce-v-y').textContent = Math.round(it.y * 100) + '%';
+  }
+  function upd(fn) { var it = selItem(); if (!it) return; fn(it); S.dirty = true; render(); }
+
+  /* ---------- sürükleme ---------- */
+  function pos(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * S.W / r.width, y: (e.clientY - r.top) * S.H / r.height }; }
+  function hit(p) { for (var i = S.items.length - 1; i >= 0; i--) { var b = S.items[i]._bb; if (b && p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h) return S.items[i]; } return null; }
+  cv.addEventListener('pointerdown', function (e) {
+    var p = pos(e), it = hit(p);
+    S.sel = it ? it.id : null; S.drag = it ? { dx: p.x - it.x * S.W, dy: p.y - it.y * S.H } : null;
+    if (it) { try { cv.setPointerCapture(e.pointerId); } catch (x) { } }
+    refreshSel(); render();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!S.drag) return; var it = selItem(); if (!it) return; var p = pos(e);
+    var nx = (p.x - S.drag.dx) / S.W, ny = (p.y - S.drag.dy) / S.H;
+    if (Math.abs(nx - .5) * S.W < 10) nx = .5;
+    it.x = Math.max(0, Math.min(1, nx)); it.y = Math.max(0, Math.min(1, ny)); S.dirty = true; syncPos(); render();
+  });
+  var endDrag = function () { S.drag = null; };
+  cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+
+  /* ---------- dışa aktarma ---------- */
+  function makeCanvas(nm) { var c = document.createElement('canvas'); c.width = S.W; c.height = S.H; paint(c.getContext('2d'), S.W, S.H, true, vars(nm)); return c; }
+  function toBlob(c, type, q) {
+    return new Promise(function (res) {
+      try { c.toBlob(function (b) { res(b); }, type, q); }
+      catch (e) { msg('⚠️ Tarayıcı güvenliği nedeniyle görsel dışa aktarılamadı (panel logosu gibi dış kaynaklı bir resim olabilir). Logoyu kaldırıp kendi bilgisayarınızdan yükleyin.', true); res(null); }
+    });
+  }
+  function dl(blob, fname) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  function safe(s) { return String(s).replace(/[\\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_').slice(0, 60) || 'sertifika'; }
+  var tick = function () { return new Promise(function (r) { setTimeout(r, 0); }); };
+  function allNames() { var n = names(); return n.length ? n : ['Ad Soyad']; }
+
+  function buildPDF(pages, W, H) {
+    var pw = (W * .48).toFixed(2), ph = (H * .48).toFixed(2), parts = [], offs = [], len = 0, enc = new TextEncoder();
+    function push(x) { var b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; }
+    function obj(n, body) { offs[n] = len; push(n + ' 0 obj\n' + body + '\nendobj\n'); }
+    var n = pages.length, kids = [], i;
+    push('%PDF-1.4\n');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    for (i = 0; i < n; i++) kids.push((3 + 3 * i) + ' 0 R');
+    obj(2, '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>');
+    for (i = 0; i < n; i++) {
+      var pg = 3 + 3 * i, ct = 4 + 3 * i, im = 5 + 3 * i, cs = 'q ' + pw + ' 0 0 ' + ph + ' 0 0 cm /Im0 Do Q';
+      obj(pg, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pw + ' ' + ph + '] /Resources << /XObject << /Im0 ' + im + ' 0 R >> >> /Contents ' + ct + ' 0 R >>');
+      obj(ct, '<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
+      offs[im] = len;
+      push(im + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + W + ' /Height ' + H + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pages[i].length + ' >>\nstream\n');
+      push(pages[i]); push('\nendstream\nendobj\n');
+    }
+    var xo = len, total = 3 * n + 3, x = 'xref\n0 ' + total + '\n0000000000 65535 f \n';
+    for (i = 1; i < total; i++) x += ('0000000000' + offs[i]).slice(-10) + ' 00000 n \n';
+    push(x); push('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + xo + '\n%%EOF');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
+  function busy(on) { ['ce-b-docs', 'ce-b-png', 'ce-b-pdf', 'ce-b-zip'].forEach(function (id) { $(id).disabled = on; $(id).style.opacity = on ? .55 : 1; }); }
+  function kindName() { return PRESET_NAMES[S.preset] || 'Sertifika'; }
+
+  async function exPNG() {
+    busy(true); try { await ensureFonts(); var nm = curName(), b = await toBlob(makeCanvas(nm), 'image/png'); if (b) { dl(b, safe(kindName() + '_' + nm) + '.png'); msg('✅ PNG indirildi.'); } } finally { busy(false); }
+  }
+  async function exPDF() {
+    busy(true);
+    try {
+      await ensureFonts(); var ns = allNames(), pages = [];
+      for (var i = 0; i < ns.length; i++) {
+        msg('PDF hazırlanıyor… ' + (i + 1) + '/' + ns.length); await tick();
+        var b = await toBlob(makeCanvas(ns[i]), 'image/jpeg', .93); if (!b) return;
+        pages.push(new Uint8Array(await b.arrayBuffer()));
+      }
+      dl(buildPDF(pages, S.W, S.H), safe(kindName() + (ns.length > 1 ? '_toplu' : '_' + ns[0])) + '.pdf'); msg('✅ PDF indirildi (' + ns.length + ' sayfa).');
+    } finally { busy(false); }
+  }
+  async function exZIP() {
+    if (!window.JSZip) { msg('ZIP kütüphanesi yüklenemedi; PDF seçeneğini kullanın.', true); return; }
+    busy(true);
+    try {
+      await ensureFonts(); var ns = allNames(), z = new window.JSZip();
+      for (var i = 0; i < ns.length; i++) {
+        msg('ZIP hazırlanıyor… ' + (i + 1) + '/' + ns.length); await tick();
+        var b = await toBlob(makeCanvas(ns[i]), 'image/png'); if (!b) return;
+        z.file((i + 1) + '_' + safe(ns[i]) + '.png', b);
+      }
+      dl(await z.generateAsync({ type: 'blob' }), safe(kindName()) + '_toplu.zip'); msg('✅ ZIP indirildi (' + ns.length + ' sertifika).');
+    } finally { busy(false); }
+  }
+  async function toDocs() {
+    busy(true);
+    try {
+      await ensureFonts(); var nm = curName(), b = await toBlob(makeCanvas(nm), 'image/jpeg', .92); if (!b) return;
+      var file = new File([b], 'Sertifika - ' + nm + '.jpg', { type: 'image/jpeg' }), title = kindName() + ' – ' + nm;
+      var ok = false;
+      closeOv();
+      if (IS_FORUM) {
+        var nb = $('bd-new-btn'); if (nb) { nb.click(); }
+        await new Promise(function (r) { setTimeout(r, 80); });
+        var form = $('bd-form');
+        if (form && form.style.display !== 'none') {
+          $('bd-name').value = title;
+          var cat = $('bd-cat'); if (cat) Array.prototype.forEach.call(cat.options, function (o) { if (/Sertifika/i.test(o.text)) cat.value = o.value; });
+          var ds = $('bd-desc'); if (ds) ds.value = (S.bgSrc ? 'Özel şablon' : 'Hazır tasarım') + ' ile oluşturulan sertifika. ' + ($('ce-event').value || '');
+          var dt = new DataTransfer(); dt.items.add(file); $('bd-file').files = dt.files; $('bd-file').dispatchEvent(new Event('change', { bubbles: true }));
+          form.scrollIntoView({ behavior: 'smooth', block: 'center' }); ok = true;
+        }
+      } else if ($('bg-dosya')) {
+        $('bg-ad').value = title; $('bg-kat').value = 'Sertifika'; $('bg-acik').value = (S.bgSrc ? 'Özel şablon' : 'Hazır tasarım') + ' ile oluşturulan sertifika. ' + ($('ce-event').value || '');
+        var dt2 = new DataTransfer(); dt2.items.add(file); $('bg-dosya').files = dt2.files; $('bg-dosya').dispatchEvent(new Event('change', { bubbles: true }));
+        $('bg-ad').scrollIntoView({ behavior: 'smooth', block: 'center' }); ok = true;
+      }
+      if (!ok) { dl(b, safe(title) + '.jpg'); alert('Belge formu açılamadı; sertifika bilgisayarınıza indirildi. Belgeler sekmesinden yükleyebilirsiniz.'); }
+      else alert('Sertifika Belgeler formuna eklendi. Bilgileri kontrol edip "Kaydet" butonuna basın.');
+    } finally { busy(false); }
+  }
+
+  /* ---------- kayıtlı şablonlar ---------- */
+  var TK = 'bkvCertTplV1';
+  function tplList() { try { return JSON.parse(localStorage.getItem(TK) || '[]'); } catch (e) { return []; } }
+  function fillSaved() { var l = tplList(), s = $('ce-saved'); s.innerHTML = l.length ? l.map(function (t, i) { return '<option value="' + i + '">' + String(t.n).replace(/</g, '&lt;') + '</option>'; }).join('') : '<option value="">(kayıtlı şablon yok)</option>'; }
+  function snapshot() { return { W: S.W, H: S.H, theme: S.theme, preset: S.preset, seal: S.seal, bgSrc: S.bgSrc, orient: $('ce-orient').value, items: S.items.map(function (i) { var o = Object.assign({}, i); delete o.img; delete o._bb; return o; }) }; }
+  function restore(d) {
+    S.W = d.W; S.H = d.H; S.theme = d.theme; S.preset = d.preset || 'katilim'; S.seal = !!d.seal; S.sel = null;
+    S.items = d.items.map(function (i) { i.id = ++uid; rehydrate(i); return i; });
+    $('ce-theme').value = S.theme; $('ce-preset').value = S.preset; $('ce-seal').checked = S.seal;
+    if (d.bgSrc) { loadImage(d.bgSrc).then(function (img) { S.bgImg = img; S.bgSrc = d.bgSrc; $('ce-rm-bg').style.display = ''; $('ce-orient').value = d.orient || 'custom'; render(); }); }
+    else { S.bgImg = null; S.bgSrc = ''; $('ce-rm-bg').style.display = 'none'; $('ce-orient').value = d.orient === 'port' ? 'port' : 'land'; }
+    S.dirty = false; refreshSel(); render();
+  }
+
+  /* ---------- kurulum ---------- */
+  var inited = false;
+  function init() {
+    if (inited) return; inited = true;
+    $('ce-theme').innerHTML = THEMES.map(function (t, i) { return '<option value="' + i + '">' + t.n + '</option>'; }).join('');
+    $('ce-theme').value = S.theme;
+    $('ce-s-font').innerHTML = Object.keys(FONTS).map(function (f) { return '<option>' + f + '</option>'; }).join('');
+    var meta = {}; try { meta = JSON.parse(localStorage.getItem('bkvCertMeta') || '{}'); } catch (e) { }
+    $('ce-event').value = meta.event || DEF_EVENT; $('ce-club').value = meta.club || ORG; $('ce-rank').value = meta.rank || '';
+    $('ce-date').value = new Date().toISOString().slice(0, 10);
+    $('ce-seal').checked = S.seal; S.items = buildItems('katilim'); fillSaved();
+
+    var saveMeta = function () { try { localStorage.setItem('bkvCertMeta', JSON.stringify({ event: $('ce-event').value, club: $('ce-club').value, rank: $('ce-rank').value })); } catch (e) { } };
+    ['ce-event', 'ce-club', 'ce-rank', 'ce-date', 'ce-names'].forEach(function (id) { $(id).addEventListener('input', function () { S.pv = 0; if (id !== 'ce-names') saveMeta(); render(); }); });
+    $('ce-names').addEventListener('input', function () { S.pv = 0; render(); });
+    $('ce-prev').onclick = function () { var n = names().length; if (n) { S.pv = (S.pv - 1 + n) % n; render(); } };
+    $('ce-next').onclick = function () { var n = names().length; if (n) { S.pv = (S.pv + 1) % n; render(); } };
+
+    $('ce-preset').onchange = function () {
+      if (S.dirty && !confirm('Yazı yerleşimi seçilen türe göre yeniden oluşturulacak. Yaptığınız değişiklikler kaybolur. Devam edilsin mi?')) { $('ce-preset').value = S.preset; return; }
+      S.preset = this.value; S.items = buildItems(S.preset); S.sel = null; S.dirty = false;
+      if (S.preset === 'bos') { S.seal = false; $('ce-seal').checked = false; } else if (!S.bgImg) { S.seal = true; $('ce-seal').checked = true; }
+      refreshSel(); render();
+    };
+    $('ce-theme').onchange = function () { S.theme = +this.value; render(); refreshSel(); };
+    $('ce-seal').onchange = function () { S.seal = this.checked; render(); };
+    $('ce-orient').onchange = function () {
+      var v = this.value;
+      if (v === 'land') { S.W = 1754; S.H = 1240; } else if (v === 'port') { S.W = 1240; S.H = 1754; }
+      else if (!S.bgImg) { this.value = 'land'; return; }
+      render();
+    };
+
+    $('ce-up-bg').onclick = function () { $('ce-f-bg').click(); };
+    $('ce-f-bg').onchange = async function () {
+      var f = this.files[0]; this.value = ''; if (!f) return;
+      try {
+        msg('Şablon yükleniyor…');
+        var isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name), url;
+        if (isPdf) url = await pdfToDataURL(f); else { var img = await loadImage(await readDataURL(f)); url = downscale(img, 2000, 'image/jpeg', .9); }
+        await setBg(url);
+        if (S.preset !== 'bos') { S.preset = 'bos'; $('ce-preset').value = 'bos'; S.items = buildItems('bos'); S.sel = null; }
+        S.seal = false; $('ce-seal').checked = false; S.dirty = false; refreshSel(); render();
+        msg('✅ Şablon yüklendi. Ad, tarih ve imza alanlarını sürükleyip yerleştirin; ihtiyaç duyduğunuz diğer metinleri "Öğe Ekle" bölümünden ekleyin.');
+      } catch (e) { msg('❌ Şablon açılamadı: ' + (e.message || e) + (/PDF|pdf|Kütüphane/.test(String(e.message)) ? ' — PDF yerine PNG/JPG olarak yüklemeyi deneyin.' : ''), true); }
+    };
+    $('ce-rm-bg').onclick = clearBg;
+
+    $('ce-tpl-save').onclick = function () {
+      var n = prompt('Şablon adı:', kindName() + ' – ' + (S.bgSrc ? 'özel' : THEMES[S.theme].n)); if (!n) return;
+      var l = tplList(); l.push({ n: n.slice(0, 60), d: snapshot() });
+      try { localStorage.setItem(TK, JSON.stringify(l)); fillSaved(); $('ce-saved').value = l.length - 1; msg('✅ Şablon bu cihaza kaydedildi.'); }
+      catch (e) { msg('❌ Tarayıcı depolama alanı doldu; eski şablonları silin veya daha küçük bir şablon görseli kullanın.', true); }
+    };
+    $('ce-tpl-load').onclick = function () { var l = tplList(), t = l[+$('ce-saved').value]; if (!t) return; restore(JSON.parse(JSON.stringify(t.d))); msg('✅ Şablon yüklendi.'); };
+    $('ce-tpl-del').onclick = function () { var l = tplList(), i = +$('ce-saved').value; if (!l[i] || !confirm('"' + l[i].n + '" silinsin mi?')) return; l.splice(i, 1); try { localStorage.setItem(TK, JSON.stringify(l)); } catch (e) { } fillSaved(); };
+
+    $('ce-add-t').onclick = function () { var it = T({ text: 'Yeni metin', x: .5, y: .55, w: .5, size: 34, font: 'Montserrat' }); S.items.push(it); S.sel = it.id; S.dirty = true; refreshSel(); render(); };
+    $('ce-add-i').onclick = function () { $('ce-f-img').click(); };
+    $('ce-f-img').onchange = async function () {
+      var f = this.files[0]; this.value = ''; if (!f) return;
+      try { var url = await readDataURL(f), img = await loadImage(url); if (Math.max(img.naturalWidth, img.naturalHeight) > 1200) url = downscale(img, 1200, 'image/png'); await addImageItem(url, .16); }
+      catch (e) { msg('❌ ' + (e.message || e), true); }
+    };
+    $('ce-add-logo').onclick = function () { addImageItem('Logo.jpg', .12).catch(function () { msg('Logo.jpg bulunamadı; "Resim yükle" ile ekleyin.', true); }); };
+
+    $('ce-s-text').oninput = function () { var v = this.value; upd(function (i) { i.text = v; }); };
+    $('ce-s-font').onchange = function () { var v = this.value; upd(function (i) { i.font = v; }); };
+    $('ce-s-size').oninput = function () { var v = +this.value; $('ce-v-size').textContent = v; upd(function (i) { i.size = v; }); };
+    $('ce-s-sp').oninput = function () { var v = +this.value; $('ce-v-sp').textContent = v; upd(function (i) { i.sp = v; }); };
+    $('ce-s-color').oninput = function () { var v = this.value; upd(function (i) { i.color = v; }); };
+    $('ce-s-theme').onclick = function () { upd(function (i) { i.color = '@ink'; }); refreshSel(); };
+    $('ce-s-b').onclick = function () { upd(function (i) { i.bold = !i.bold; }); refreshSel(); };
+    $('ce-s-i').onclick = function () { upd(function (i) { i.italic = !i.italic; }); refreshSel(); };
+    $('ce-s-al').onchange = function () { var v = this.value; upd(function (i) { i.align = v; }); };
+    $('ce-s-w').oninput = function () { var v = +this.value / 100; upd(function (i) { i.w = v; }); $('ce-v-w').textContent = this.value + '%'; };
+    $('ce-s-x').oninput = function () { var v = +this.value / 100; upd(function (i) { i.x = v; }); $('ce-v-x').textContent = Math.round(v * 100) + '%'; };
+    $('ce-s-y').oninput = function () { var v = +this.value / 100; upd(function (i) { i.y = v; }); $('ce-v-y').textContent = Math.round(v * 100) + '%'; };
+    $('ce-s-del').onclick = function () { S.items = S.items.filter(function (i) { return i.id !== S.sel; }); S.sel = null; S.dirty = true; refreshSel(); render(); };
+    $('ce-s-dup').onclick = function () {
+      var it = selItem(); if (!it) return; var c = Object.assign({}, it); c.id = ++uid; c.x = Math.min(1, it.x + .03); c.y = Math.min(1, it.y + .03); delete c._bb;
+      S.items.push(c); S.sel = c.id; S.dirty = true; refreshSel(); render();
+    };
+
+    $('ce-b-png').onclick = exPNG; $('ce-b-pdf').onclick = exPDF; $('ce-b-zip').onclick = exZIP; $('ce-b-docs').onclick = toDocs; $('ce-b-x').onclick = closeOv;
+  }
+
+  function openOv() {
+    init(); ov.style.display = 'flex'; document.body.style.overflow = 'hidden';
+    render(); ensureFonts().then(render); if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+  }
+  function closeOv() { ov.style.display = 'none'; document.body.style.overflow = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.style.display === 'flex' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) closeOv(); });
+  window.sertifikaDuzenleyiciAc = openOv;
+  var eb = $('cert-open-btn'); if (eb) eb.onclick = openOv;
 })();
 </script>
 
