@@ -46,7 +46,7 @@
     <!-- 🔵 Google ile giriş (BKV_USE_AUTH = true iken görünür). Listede kayıtlı olmayan ama bu alan adlarından birine sahip Google hesapları otomatik "misafir" olarak kaydolur; diğer Google hesapları yalnızca yönetici ekleyince girebilir. Otomatik kaydı kapatmak için listeyi boş bırakın: [] -->
     <script>window.BKV_GOOGLE_AUTO_DOMAINS = ['bjkkabatasvakfiokullari.k12.tr'];
     if (window.BKV_USE_AUTH) { try { var _pl = document.createElement('link'); _pl.rel = 'modulepreload'; _pl.href = 'https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js'; document.head.appendChild(_pl); } catch (e) {} }
-    document.addEventListener('DOMContentLoaded', function () { if (window.BKV_USE_AUTH) document.querySelectorAll('.bkv-google-btn').forEach(function (b) { b.style.display = 'flex'; }); });</script>
+    document.addEventListener('DOMContentLoaded', function () { document.querySelectorAll('[data-minpass]').forEach(function (e) { e.placeholder = e.getAttribute('data-minpass').replace('{n}', window.BKV_USE_AUTH ? 6 : 4); }); if (window.BKV_USE_AUTH) document.querySelectorAll('.bkv-google-btn').forEach(function (b) { b.style.display = 'flex'; }); });</script>
 
     <style>
         /* =========================================
@@ -3967,7 +3967,7 @@
                     <div style="font-size: 12px; font-weight: 700; color: #01579b; margin-top: 4px;">🔑 Şifre değiştir (isteğe bağlı)</div>
                     <input type="password" id="prof-old-pass" class="aero-input" placeholder="Mevcut Şifreniz" style="padding: 8px 10px; font-size: 13px; width: 100%;">
                     <div style="display: flex; gap: 8px;">
-                        <input type="password" id="prof-new-pass" class="aero-input" placeholder="Yeni Şifre (En az 4 karakter)" style="flex: 1; min-width: 0; padding: 8px 10px; font-size: 13px;">
+                        <input type="password" id="prof-new-pass" class="aero-input" placeholder="Yeni Şifre (En az 6 karakter)" data-minpass="Yeni Şifre (En az {n} karakter)" style="flex: 1; min-width: 0; padding: 8px 10px; font-size: 13px;">
                         <input type="password" id="prof-confirm-pass" class="aero-input" placeholder="Yeni Şifre (Tekrar)" style="flex: 1; min-width: 0; padding: 8px 10px; font-size: 13px;" onkeypress="if(event.key === 'Enter') bkvSaveMyProfile()">
                     </div>
                     <button class="aero-btn btn-green" onclick="bkvSaveMyProfile()" style="padding: 10px; font-size: 13px; font-weight: bold; width: 100%; margin-top: 4px;">💾 Değişiklikleri Kaydet</button>
@@ -7902,9 +7902,9 @@
                 return;
             }
 
-            if (newPass.length < 4) {
+            if (newPass.length < (window.BKV_USE_AUTH ? 6 : 4)) {
                 if (errEl) {
-                    errEl.innerText = '⚠️ Yeni şifre en az 4 karakter olmalıdır!';
+                    errEl.innerText = '⚠️ Yeni şifre en az ' + (window.BKV_USE_AUTH ? 6 : 4) + ' karakter olmalıdır!';
                     errEl.style.display = 'block';
                 }
                 return;
@@ -11831,7 +11831,7 @@
                         <label style="font-size:12px;font-weight:700;color:#01579b;">Sınıf / Şube</label>
                         <input type="text" id="me-grade" class="aero-input" maxlength="30" placeholder="Örn: 9-A, Öğretmen" style="padding:8px 10px;font-size:13px;width:100%;box-sizing:border-box;">
                         ${isSelf ? '' : `<label style="font-size:12px;font-weight:700;color:#01579b;">Yeni Şifre <span style="font-weight:400;opacity:0.7;">(boş bırakırsan değişmez)</span></label>
-                        <input type="text" id="me-pass" class="aero-input" autocomplete="off" placeholder="En az 4 karakter" style="padding:8px 10px;font-size:13px;width:100%;box-sizing:border-box;">`}
+                        <input type="text" id="me-pass" class="aero-input" autocomplete="off" placeholder="En az ${window.BKV_USE_AUTH ? 6 : 4} karakter" style="padding:8px 10px;font-size:13px;width:100%;box-sizing:border-box;">`}
                     </div>
                     <div style="display:flex;gap:8px;margin-top:14px;">
                         <button type="button" onclick="bkvMemberEditClose()" style="flex:1;background:#eceff1;color:#37474f;border:none;border-radius:8px;padding:10px;font-weight:700;cursor:pointer;">Vazgeç</button>
