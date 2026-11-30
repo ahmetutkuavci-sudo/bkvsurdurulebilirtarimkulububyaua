@@ -10322,12 +10322,25 @@
             window.bkvAuthGoogle = async function (remember) {
                 await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
                 const provider = new GoogleAuthProvider();
+                provider.addScope('email');
+                provider.addScope('profile');
                 provider.setCustomParameters({ prompt: 'select_account' });
                 const cred = await signInWithPopup(auth, provider);
                 const gProv = (cred.user.providerData || []).find(p => p.providerId === 'google.com');
-                const email = String((gProv && gProv.email) || cred.user.email || '').trim().toLowerCase();
-                const fail = (msg) => { setTimeout(() => location.reload(), 3000); return new Error(msg); };
-                if (!email) { await signOut(auth); throw fail('Google hesabından e-posta adresi alınamadı.'); }
+                let email = String((gProv && gProv.email) || cred.user.email || '').trim().toLowerCase();
+                const fail = (msg) => { setTimeout(() => location.reload(), 4000); return new Error(msg); };
+                if (!email) { try { const idt = await cred.user.getIdTokenResult(); email = String((idt.claims && idt.claims.email) || '').trim().toLowerCase(); } catch (e) {} }
+                if (!email) {
+                    try {
+                        const gc = GoogleAuthProvider.credentialFromResult(cred);
+                        if (gc && gc.idToken) { const pl = JSON.parse(atob(gc.idToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); email = String(pl.email || '').trim().toLowerCase(); }
+                    } catch (e) {}
+                }
+                if (!email) {
+                    const ids = (cred.user.providerData || []).map(p => p.providerId).join(',') || 'yok';
+                    await signOut(auth);
+                    throw fail('Google hesabından e-posta adresi alınamadı. (tanı: sağlayıcı=' + ids + ')');
+                }
                 let snap = await getDoc(doc(db, "users", email));
                 if (!snap.exists()) {
                     const domains = (window.BKV_GOOGLE_AUTO_DOMAINS || []).map(d => String(d).toLowerCase());
