@@ -10430,7 +10430,9 @@
         window.getDoc = getDoc;
         window.getDocs = getDocs;
         window.collection = collection;
+        window.addDoc = addDoc;
         window.deleteDoc = deleteDoc;
+        window.onSnapshot = onSnapshot;
 
         // 🌟 KULLANICI TERCİHLERİNİ (TEMA & ARAYÜZ MODU) FİREBASE'E KAYDETME FONKSİYONU
         // 🔥 FİREBASE KOLEKSİYONUNU TAMAMEN SİLME YARDIMCISI (Kalıcı Sıfırlama)
@@ -18847,127 +18849,522 @@ window.marulApplyImgGen();
 })();
 </script>
 
-<!-- ======================= 🎓 SERTİFİKA DÜZENLEYİCİ (Belgeler sekmesi) ======================= -->
+<!-- ======================= 🎓 SERTİFİKA STÜDYOSU (Sıfırdan Gelişmiş Tasarım) ======================= -->
 <style id="ce-style">
-#cert-ov{position:fixed;inset:0;z-index:2147483100;display:none;flex-direction:column;background:#eef1f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2937;padding-top:env(safe-area-inset-top,0px)}
+#cert-ov{position:fixed;inset:0;z-index:2147483100;display:none;flex-direction:column;background:radial-gradient(circle at top left,#e1f5fe 0%,#81d4fa 40%,#29b6f6 75%,#0288d1 100%);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#01579b;padding-top:env(safe-area-inset-top,0px);user-select:none}
 #cert-ov *{box-sizing:border-box}
-#cert-ov .ce-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--ce-acc,#bd1402);color:#fff}
-#cert-ov .ce-top b{font-size:16px;margin-right:auto}
-#cert-ov button,#cert-ov select,#cert-ov input,#cert-ov textarea{font-family:inherit;font-size:13px}
-#cert-ov .ce-top button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:9px;padding:7px 11px;font-weight:700;cursor:pointer}
-#cert-ov .ce-top button:hover{background:rgba(255,255,255,.3)}
-#cert-ov .ce-main{flex:1;min-height:0;display:flex}
-#cert-ov .ce-stage{flex:1;min-width:0;overflow:auto;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
-#cert-ov .ce-nav{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px}
-#cert-ov .ce-nav button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:800}
-#cert-ov .ce-cvwrap{width:100%;max-width:1000px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.25);line-height:0}
-#cert-ov canvas{width:100%;height:auto;display:block;touch-action:pan-y;cursor:move}
-#cert-ov .ce-msg{font-size:13px;font-weight:700;min-height:18px;text-align:center;max-width:1000px}
-#cert-ov .ce-side{width:380px;max-width:100%;overflow:auto;background:#fff;border-left:1px solid #d5dbe3;padding:8px 10px 30px}
-#cert-ov details{border:1px solid #e2e8f0;border-radius:10px;margin:8px 0;background:#fafbfc}
-#cert-ov summary{cursor:pointer;font-weight:800;padding:9px 11px;font-size:13.5px}
-#cert-ov .ce-sec{padding:4px 11px 12px;display:flex;flex-direction:column;gap:8px}
-#cert-ov label{font-size:12px;font-weight:700;color:#475569;display:block;margin-bottom:2px}
-#cert-ov .ce-in{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;background:#fff;color:#111}
-#cert-ov textarea.ce-in{resize:vertical;min-height:60px}
+#cert-ov .ce-top{position:relative;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 14px 0;padding:10px 16px;background:linear-gradient(135deg,rgba(255,255,255,.92) 0%,rgba(240,249,255,.84) 100%);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.95);border-radius:18px;box-shadow:0 10px 28px rgba(1,87,155,.12),inset 0 1px 0 rgba(255,255,255,.95);color:#014f86;overflow:hidden}
+#cert-ov .ce-top::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0288d1 0%,#29b6f6 35%,#43a047 70%,#0288d1 100%)}
+#cert-ov .ce-brand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:850;margin-right:auto;color:#014f86;text-shadow:0 1px 2px rgba(255,255,255,.9)}
+#cert-ov .ce-brand span{background:linear-gradient(180deg,#4caf50,#2e7d32);color:#fff;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:800;letter-spacing:.4px;box-shadow:0 2px 6px rgba(46,125,50,.28)}
+#cert-ov button,#cert-ov select,#cert-ov input,#cert-ov textarea{font-family:inherit;font-size:12.5px}
+#cert-ov .ce-tbtn{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(225,245,254,.85) 55%,rgba(179,229,252,.85) 100%);color:#01579b;border:1px solid rgba(255,255,255,.95);border-radius:99px;padding:7px 13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 3px 10px rgba(1,87,155,.12),inset 0 1px 1px #fff;transition:.15s}
+#cert-ov .ce-tbtn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 14px rgba(1,87,155,.2)}
+#cert-ov .ce-tbtn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#cert-ov .ce-tbtn.pri{background:linear-gradient(180deg,#66bb6a 0%,#43a047 52%,#2e7d32 100%);border-color:rgba(255,255,255,.75);color:#fff;box-shadow:0 4px 12px rgba(46,125,50,.28),inset 0 1px 1px rgba(255,255,255,.6)}
+#cert-ov .ce-tbtn.cloud{background:linear-gradient(180deg,#4fc3f7 0%,#039be5 52%,#0277bd 100%);border-color:rgba(255,255,255,.75);color:#fff;box-shadow:0 4px 12px rgba(2,136,209,.28),inset 0 1px 1px rgba(255,255,255,.6)}
+#cert-ov .ce-tbtn.danger{background:linear-gradient(180deg,#ef5350 0%,#e53935 52%,#c62828 100%);border-color:rgba(255,255,255,.75);color:#fff;box-shadow:0 4px 12px rgba(198,40,40,.25),inset 0 1px 1px rgba(255,255,255,.55)}
+
+#cert-ov .ce-main{flex:1;min-height:0;display:flex;gap:12px;padding:12px 14px 14px;overflow:hidden}
+#cert-ov .ce-left{width:335px;min-width:295px;background:linear-gradient(135deg,rgba(255,255,255,.82) 0%,rgba(240,249,255,.62) 100%);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#01579b;border:1px solid rgba(255,255,255,.92);border-radius:18px;box-shadow:0 10px 30px rgba(1,87,155,.1),inset 0 2px 10px rgba(255,255,255,.85);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#cert-ov .ce-tabs{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(225,245,254,.65);border-bottom:1px solid rgba(255,255,255,.9);padding:6px;gap:5px}
+#cert-ov .ce-tab{border:1px solid transparent;background:transparent;padding:7px 4px;border-radius:11px;font-weight:700;font-size:11.5px;color:#0277bd;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.15s}
+#cert-ov .ce-tab:hover{background:rgba(255,255,255,.65);color:#014f86}
+#cert-ov .ce-tab.on{background:linear-gradient(180deg,#ffffff 0%,#e1f5fe 100%);color:#014f86;border-color:rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(1,87,155,.12)}
+#cert-ov .ce-pane{display:none;flex:1;overflow-y:auto;padding:11px;flex-direction:column;gap:10px}
+#cert-ov .ce-pane.on{display:flex}
+
+#cert-ov .ce-stage{flex:1;min-width:0;overflow:auto;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;background:linear-gradient(135deg,rgba(255,255,255,.45) 0%,rgba(225,245,254,.28) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.78);border-radius:18px;box-shadow:inset 0 2px 12px rgba(255,255,255,.5)}
+#cert-ov .ce-stage-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(225,245,254,.82) 100%);border:1px solid rgba(255,255,255,.95);box-shadow:0 4px 12px rgba(1,87,155,.12);padding:5px 14px;border-radius:99px;font-size:12.5px;font-weight:700;color:#014f86}
+#cert-ov .ce-stage-bar button{border:1px solid rgba(2,136,209,.25);background:#fff;color:#01579b;border-radius:99px;padding:3px 10px;cursor:pointer;font-weight:800}
+#cert-ov .ce-stage-bar button:hover{background:#e1f5fe}
+#cert-ov .ce-cvwrap{width:100%;max-width:980px;background:#fff;box-shadow:0 16px 42px rgba(1,87,155,.26),0 0 0 1px rgba(255,255,255,.9);border-radius:6px;line-height:0;position:relative}
+#cert-ov canvas#ce-cv{width:100%;height:auto;display:block;touch-action:none;cursor:default}
+#cert-ov .ce-msg{font-size:12.5px;font-weight:700;min-height:18px;text-align:center;max-width:980px;padding:5px 14px;border-radius:99px}
+
+#cert-ov .ce-right{width:330px;min-width:290px;background:linear-gradient(135deg,rgba(255,255,255,.82) 0%,rgba(240,249,255,.62) 100%);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#01579b;border:1px solid rgba(255,255,255,.92);border-radius:18px;box-shadow:0 10px 30px rgba(1,87,155,.1),inset 0 2px 10px rgba(255,255,255,.85);overflow-y:auto;padding:11px;display:flex;flex-direction:column;gap:10px}
+#cert-ov .ce-card{border:1px solid rgba(255,255,255,.95);border-radius:14px;padding:10px 11px;background:rgba(255,255,255,.72);box-shadow:0 3px 10px rgba(1,87,155,.06);display:flex;flex-direction:column;gap:8px}
+#cert-ov .ce-card-t{font-size:12.5px;font-weight:800;color:#014f86;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(2,136,209,.14);padding-bottom:6px;margin-bottom:2px}
+#cert-ov label{font-size:11.5px;font-weight:700;color:#0277bd;display:block;margin-bottom:3px}
+#cert-ov .ce-in{width:100%;border:1px solid rgba(2,136,209,.28);border-radius:9px;padding:6px 9px;background:rgba(255,255,255,.92);color:#014f86;user-select:text;box-shadow:inset 0 1px 3px rgba(1,87,155,.06)}
+#cert-ov .ce-in:focus{outline:2px solid #29b6f6;border-color:transparent;background:#fff}
+#cert-ov textarea.ce-in{resize:vertical;min-height:54px}
 #cert-ov .ce-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #cert-ov .ce-row>*{flex:1 1 auto}
-#cert-ov .ce-btn{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:7px 10px;font-weight:700;cursor:pointer;color:#1f2937}
-#cert-ov .ce-btn:hover{background:#f1f5f9}
-#cert-ov .ce-btn.pri{background:var(--ce-acc,#bd1402);border-color:var(--ce-acc,#bd1402);color:#fff}
-#cert-ov .ce-btn.on{background:#1f2937;color:#fff;border-color:#1f2937}
-#cert-ov .ce-btn.red{color:#b91c1c;border-color:#fecaca}
-#cert-ov input[type=range]{width:100%}
-#cert-ov input[type=color]{width:44px;height:34px;padding:0;border:1px solid #cbd5e1;border-radius:8px;flex:0 0 auto}
-#cert-ov .ce-hint{font-size:12px;color:#64748b;line-height:1.4}
-#cert-ov .ce-lbl-v{float:right;font-weight:800;color:#111}
-@media (max-width:860px){
+#cert-ov .ce-btn{border:1px solid rgba(2,136,209,.25);background:linear-gradient(180deg,#ffffff 0%,#e1f5fe 100%);border-radius:10px;padding:6px 10px;font-weight:700;cursor:pointer;color:#01579b;display:inline-flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 2px 5px rgba(1,87,155,.08);transition:.12s}
+#cert-ov .ce-btn:hover{background:linear-gradient(180deg,#ffffff 0%,#b3e5fc 100%)}
+#cert-ov .ce-btn.pri{background:linear-gradient(180deg,#66bb6a 0%,#43a047 55%,#2e7d32 100%);border-color:rgba(255,255,255,.7);color:#fff;box-shadow:0 3px 9px rgba(46,125,50,.22)}
+#cert-ov .ce-btn.pri:hover{filter:brightness(1.07)}
+#cert-ov .ce-btn.cloud{background:linear-gradient(180deg,#4fc3f7 0%,#039be5 55%,#0277bd 100%);border-color:rgba(255,255,255,.7);color:#fff;box-shadow:0 3px 9px rgba(2,136,209,.22)}
+#cert-ov .ce-btn.on{background:linear-gradient(180deg,#0288d1,#01579b);color:#fff;border-color:#01579b}
+#cert-ov .ce-btn.red{color:#c62828;border-color:rgba(229,57,53,.3);background:linear-gradient(180deg,#fff5f5,#ffebee)}
+#cert-ov .ce-btn.red:hover{background:#ffcdd2}
+#cert-ov .ce-btn.sm{padding:4px 8px;font-size:11.5px;border-radius:8px}
+#cert-ov input[type=range]{width:100%;accent-color:#0288d1}
+#cert-ov input[type=color]{width:38px;height:32px;padding:1px;border:1px solid rgba(2,136,209,.3);border-radius:8px;flex:0 0 auto;cursor:pointer;background:#fff}
+#cert-ov .ce-hint{font-size:11.5px;color:#0277bd;opacity:.85;line-height:1.4}
+#cert-ov .ce-lbl-v{float:right;font-weight:800;color:#014f86}
+#cert-ov .ce-chips{display:flex;gap:4px;flex-wrap:wrap}
+#cert-ov .ce-chip{border:1px solid rgba(2,136,209,.25);background:#e1f5fe;color:#01579b;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700;cursor:pointer}
+#cert-ov .ce-chip:hover{background:#b3e5fc}
+#cert-ov .ce-swatches{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+#cert-ov .ce-sw{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(1,87,155,.35);cursor:pointer;padding:0;flex:0 0 20px}
+#cert-ov .ce-tpl-card{border:1px solid rgba(2,136,209,.18);background:rgba(255,255,255,.9);border-radius:11px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;box-shadow:0 2px 6px rgba(1,87,155,.06)}
+#cert-ov .ce-tpl-card .t-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+#cert-ov .ce-tpl-card .t-name{font-weight:800;font-size:12.5px;color:#014f86;word-break:break-word}
+#cert-ov .ce-tpl-card .t-meta{font-size:11px;color:#0277bd}
+#cert-ov .ce-tpl-card .t-badge{font-size:10px;padding:2px 7px;border-radius:99px;background:#e1f5fe;color:#0277bd;font-weight:700;white-space:nowrap}
+#cert-ov .ce-layer{display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid rgba(2,136,209,.16);background:rgba(255,255,255,.88);border-radius:9px;cursor:pointer;font-size:12px;color:#01579b}
+#cert-ov .ce-layer.on{border-color:#2e7d32;background:#e8f5e9;font-weight:700;color:#1b5e20}
+#cert-ov .ce-layer .l-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cert-ov .ce-layer button{border:0;background:transparent;cursor:pointer;padding:2px 4px;font-size:12px;opacity:.75}
+#cert-ov .ce-layer button:hover{opacity:1}
+
+/* İmza Modalı */
+#ce-sig-modal{position:fixed;inset:0;z-index:2147483200;display:none;align-items:center;justify-content:center;background:rgba(1,87,155,.45);backdrop-filter:blur(6px);padding:14px}
+#ce-sig-box{width:100%;max-width:560px;background:linear-gradient(135deg,rgba(255,255,255,.96) 0%,rgba(240,249,255,.94) 100%);color:#01579b;border:1px solid #fff;border-radius:20px;box-shadow:0 24px 60px rgba(1,87,155,.32);overflow:hidden;display:flex;flex-direction:column}
+#ce-sig-head{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:linear-gradient(90deg,#0288d1,#29b6f6,#43a047);color:#fff;font-weight:800;font-size:14.5px}
+#ce-sig-body{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+#ce-sig-tabs{display:flex;gap:6px}
+#ce-sig-tabs button{flex:1;padding:8px;border:1px solid rgba(2,136,209,.25);background:rgba(255,255,255,.85);border-radius:10px;font-weight:700;cursor:pointer;color:#0277bd}
+#ce-sig-tabs button.on{background:linear-gradient(180deg,#4fc3f7,#0288d1);color:#fff;border-color:#0288d1}
+#ce-sig-pad{width:100%;height:200px;border:2px dashed #81d4fa;border-radius:12px;background:repeating-conic-gradient(#f0f9ff 0% 25%,#fff 0% 50%) 50%/16px 16px;cursor:crosshair;touch-action:none;display:block}
+#ce-sig-type-pv{width:100%;height:130px;border:1px dashed #81d4fa;border-radius:12px;background:repeating-conic-gradient(#f0f9ff 0% 25%,#fff 0% 50%) 50%/16px 16px;display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden;padding:10px}
+
+/* 🎨 KLASİK & AVİVA TEMA RENKLERİ */
+body.theme-orange #cert-ov{background:radial-gradient(circle at top left,#fffaf0 0%,#ffedd5 35%,#fed7aa 65%,#fb923c 90%,#d97706 100%);color:#78350f}
+body.theme-orange #cert-ov .ce-top::before{background:linear-gradient(90deg,#ea580c,#fb923c,#f59e0b,#ea580c)}
+body.theme-orange #cert-ov .ce-brand,body.theme-orange #cert-ov .ce-card-t,body.theme-orange #cert-ov .ce-lbl-v,body.theme-orange #cert-ov .ce-stage-bar,body.theme-orange #cert-ov .ce-tpl-card .t-name{color:#9a3412}
+body.theme-orange #cert-ov label,body.theme-orange #cert-ov .ce-hint,body.theme-orange #cert-ov .ce-tab,body.theme-orange #cert-ov .ce-tpl-card .t-meta{color:#c2410c}
+body.theme-orange #cert-ov .ce-tab.on{color:#9a3412;background:linear-gradient(180deg,#fff,#ffedd5)}
+body.theme-orange #cert-ov .ce-tabs{background:rgba(255,237,213,.7)}
+body.theme-orange #cert-ov .ce-tbtn:not(.pri):not(.cloud):not(.danger),
+body.theme-orange #cert-ov .ce-btn:not(.pri):not(.cloud):not(.red):not(.on){background:linear-gradient(180deg,#fff 0%,#fff7ed 50%,#fed7aa 100%);border-color:#fb923c;color:#78350f}
+body.theme-orange #cert-ov .ce-in{border-color:#fdba74;color:#78350f}
+body.theme-orange #cert-ov .ce-in:focus{outline-color:#ea580c}
+body.theme-orange #cert-ov input[type=range]{accent-color:#ea580c}
+body.theme-orange #cert-ov .ce-chip,body.theme-orange #cert-ov .ce-tpl-card .t-badge{background:#ffedd5;color:#9a3412;border-color:#fdba74}
+body.theme-orange #ce-sig-head{background:linear-gradient(90deg,#c2410c,#fb923c)}
+
+body.theme-green #cert-ov{background:radial-gradient(circle at top left,#ecfdf5 0%,#a7f3d0 35%,#6ee7b7 65%,#34d399 90%,#059669 100%);color:#064e3b}
+body.theme-green #cert-ov .ce-top::before{background:linear-gradient(90deg,#059669,#34d399,#10b981,#059669)}
+body.theme-green #cert-ov .ce-brand,body.theme-green #cert-ov .ce-card-t,body.theme-green #cert-ov .ce-lbl-v,body.theme-green #cert-ov .ce-stage-bar,body.theme-green #cert-ov .ce-tpl-card .t-name{color:#065f46}
+body.theme-green #cert-ov label,body.theme-green #cert-ov .ce-hint,body.theme-green #cert-ov .ce-tab,body.theme-green #cert-ov .ce-tpl-card .t-meta{color:#047857}
+body.theme-green #cert-ov .ce-tab.on{color:#065f46;background:linear-gradient(180deg,#fff,#d1fae5)}
+body.theme-green #cert-ov .ce-tabs{background:rgba(209,250,229,.7)}
+body.theme-green #cert-ov .ce-tbtn:not(.pri):not(.cloud):not(.danger),
+body.theme-green #cert-ov .ce-btn:not(.pri):not(.cloud):not(.red):not(.on){background:linear-gradient(180deg,#fff 0%,#ecfdf5 50%,#a7f3d0 100%);border-color:#34d399;color:#064e3b}
+body.theme-green #cert-ov .ce-in{border-color:#6ee7b7;color:#064e3b}
+body.theme-green #cert-ov .ce-in:focus{outline-color:#059669}
+body.theme-green #cert-ov input[type=range]{accent-color:#059669}
+body.theme-green #cert-ov .ce-chip,body.theme-green #cert-ov .ce-tpl-card .t-badge{background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+body.theme-green #ce-sig-head{background:linear-gradient(90deg,#047857,#34d399)}
+
+body.theme-red #cert-ov{background:radial-gradient(circle at top left,#fff1f2 0%,#ffe4e6 35%,#fecdd3 65%,#f43f5e 90%,#9f1239 100%);color:#4c0519}
+body.theme-red #cert-ov .ce-top::before{background:linear-gradient(90deg,#be123c,#fb7185,#f43f5e,#be123c)}
+body.theme-red #cert-ov .ce-brand,body.theme-red #cert-ov .ce-card-t,body.theme-red #cert-ov .ce-lbl-v,body.theme-red #cert-ov .ce-stage-bar,body.theme-red #cert-ov .ce-tpl-card .t-name{color:#9f1239}
+body.theme-red #cert-ov label,body.theme-red #cert-ov .ce-hint,body.theme-red #cert-ov .ce-tab,body.theme-red #cert-ov .ce-tpl-card .t-meta{color:#be123c}
+body.theme-red #cert-ov .ce-tab.on{color:#9f1239;background:linear-gradient(180deg,#fff,#ffe4e6)}
+body.theme-red #cert-ov .ce-tabs{background:rgba(255,228,230,.75)}
+body.theme-red #cert-ov .ce-tbtn:not(.pri):not(.cloud):not(.danger),
+body.theme-red #cert-ov .ce-btn:not(.pri):not(.cloud):not(.red):not(.on){background:linear-gradient(180deg,#fff 0%,#fff1f2 50%,#fecdd3 100%);border-color:#fb7185;color:#881337}
+body.theme-red #cert-ov .ce-in{border-color:#fda4af;color:#881337}
+body.theme-red #cert-ov .ce-in:focus{outline-color:#be123c}
+body.theme-red #cert-ov input[type=range]{accent-color:#be123c}
+body.theme-red #cert-ov .ce-chip,body.theme-red #cert-ov .ce-tpl-card .t-badge{background:#ffe4e6;color:#9f1239;border-color:#fda4af}
+body.theme-red #ce-sig-head{background:linear-gradient(90deg,#9f1239,#fb7185)}
+
+body.theme-pink #cert-ov{background:radial-gradient(circle at top left,#fff1f5 0%,#fce7f0 35%,#f7c5d9 65%,#f19cb8 90%,#d87093 100%);color:#6b2144}
+body.theme-pink #cert-ov .ce-top::before{background:linear-gradient(90deg,#db2777,#f472b6,#f9a8d4,#db2777)}
+body.theme-pink #cert-ov .ce-brand,body.theme-pink #cert-ov .ce-card-t,body.theme-pink #cert-ov .ce-lbl-v,body.theme-pink #cert-ov .ce-stage-bar,body.theme-pink #cert-ov .ce-tpl-card .t-name{color:#831843}
+body.theme-pink #cert-ov label,body.theme-pink #cert-ov .ce-hint,body.theme-pink #cert-ov .ce-tab,body.theme-pink #cert-ov .ce-tpl-card .t-meta{color:#9d174d}
+body.theme-pink #cert-ov .ce-tab.on{color:#831843;background:linear-gradient(180deg,#fff,#fce7f0)}
+body.theme-pink #cert-ov .ce-tabs{background:rgba(252,231,240,.75)}
+body.theme-pink #cert-ov .ce-tbtn:not(.pri):not(.cloud):not(.danger),
+body.theme-pink #cert-ov .ce-btn:not(.pri):not(.cloud):not(.red):not(.on){background:linear-gradient(180deg,#fff 0%,#fff1f5 50%,#f7c5d9 100%);border-color:#f472b6;color:#6b2144}
+body.theme-pink #cert-ov .ce-in{border-color:#f4b6cb;color:#6b2144}
+body.theme-pink #cert-ov .ce-in:focus{outline-color:#db2777}
+body.theme-pink #cert-ov input[type=range]{accent-color:#db2777}
+body.theme-pink #cert-ov .ce-chip,body.theme-pink #cert-ov .ce-tpl-card .t-badge{background:#fce7f0;color:#831843;border-color:#f4b6cb}
+body.theme-pink #ce-sig-head{background:linear-gradient(90deg,#9d174d,#f472b6)}
+
+/* 🌿 NOVA ARAYÜZÜ (body.ui-fresh) UYUMU */
+body.ui-fresh #cert-ov{background:var(--fr-bg,#f3f9fd);color:var(--fr-ink,#0b2a3d)}
+body.ui-fresh #cert-ov .ce-top{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--fr-line,#d6e6f0);box-shadow:var(--fr-shadow);color:var(--fr-ink,#0b2a3d)}
+body.ui-fresh #cert-ov .ce-top::before{background:linear-gradient(90deg,var(--fr-d,#063a5a),var(--fr-m,#0288d1),var(--fr-l,#4fc3f7))}
+body.ui-fresh #cert-ov .ce-brand{color:var(--fr-ink,#0b2a3d);text-shadow:none}
+body.ui-fresh #cert-ov .ce-brand span{background:var(--fr-m,#0288d1);box-shadow:none}
+body.ui-fresh #cert-ov .ce-tbtn{background:#fff;color:var(--fr-ink,#0b2a3d);border:1.5px solid var(--fr-line,#d6e6f0);border-radius:12px;box-shadow:none}
+body.ui-fresh #cert-ov .ce-tbtn:hover:not(:disabled){border-color:var(--fr-m,#0288d1);color:var(--fr-m,#0288d1);transform:translateY(-1px);box-shadow:none}
+body.ui-fresh #cert-ov .ce-tbtn.pri{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:0;box-shadow:0 6px 14px -6px rgba(22,163,74,.55)}
+body.ui-fresh #cert-ov .ce-tbtn.cloud{background:linear-gradient(135deg,var(--fr-m,#0288d1),var(--fr-d,#063a5a));color:#fff;border:0;box-shadow:0 6px 14px -6px rgba(2,136,209,.45)}
+body.ui-fresh #cert-ov .ce-tbtn.danger{background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;border:0;box-shadow:0 6px 14px -6px rgba(225,29,72,.45)}
+body.ui-fresh #cert-ov .ce-left,
+body.ui-fresh #cert-ov .ce-right{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--fr-line,#d6e6f0);box-shadow:var(--fr-shadow);color:var(--fr-ink,#0b2a3d)}
+body.ui-fresh #cert-ov .ce-tabs{background:color-mix(in srgb,var(--fr-m,#0288d1) 7%,#fff);border-bottom:1px solid var(--fr-line,#d6e6f0)}
+body.ui-fresh #cert-ov .ce-tab{color:var(--fr-mute,#5b7a8e);border-radius:10px}
+body.ui-fresh #cert-ov .ce-tab:hover{background:#fff;color:var(--fr-ink,#0b2a3d)}
+body.ui-fresh #cert-ov .ce-tab.on{background:#fff;color:var(--fr-m,#0288d1);border-color:var(--fr-line,#d6e6f0);box-shadow:0 2px 6px rgba(11,42,61,.08)}
+body.ui-fresh #cert-ov .ce-stage{background:color-mix(in srgb,var(--fr-m,#0288d1) 4%,var(--fr-bg,#f3f9fd));backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--fr-line,#d6e6f0);box-shadow:inset 0 2px 8px rgba(11,42,61,.04)}
+body.ui-fresh #cert-ov .ce-stage-bar{background:#fff;border:1px solid var(--fr-line,#d6e6f0);box-shadow:var(--fr-shadow);color:var(--fr-ink,#0b2a3d)}
+body.ui-fresh #cert-ov .ce-stage-bar button{border-color:var(--fr-line,#d6e6f0);color:var(--fr-ink,#0b2a3d)}
+body.ui-fresh #cert-ov .ce-stage-bar button:hover{border-color:var(--fr-m,#0288d1);color:var(--fr-m,#0288d1);background:#fff}
+body.ui-fresh #cert-ov .ce-card{background:color-mix(in srgb,var(--fr-m,#0288d1) 3%,#fff);border:1px solid var(--fr-line,#d6e6f0);box-shadow:none;border-radius:14px}
+body.ui-fresh #cert-ov .ce-card-t{color:var(--fr-ink,#0b2a3d);border-bottom-color:var(--fr-line,#d6e6f0)}
+body.ui-fresh #cert-ov label,
+body.ui-fresh #cert-ov .ce-hint{color:var(--fr-mute,#5b7a8e)}
+body.ui-fresh #cert-ov .ce-lbl-v{color:var(--fr-ink,#0b2a3d)}
+body.ui-fresh #cert-ov .ce-in{background:#fff;color:var(--fr-ink,#0b2a3d);border:1.5px solid var(--fr-line,#d6e6f0);border-radius:10px;box-shadow:none}
+body.ui-fresh #cert-ov .ce-in:focus{outline:none;border-color:var(--fr-m,#0288d1);box-shadow:0 0 0 3px color-mix(in srgb,var(--fr-m,#0288d1) 18%,transparent)}
+body.ui-fresh #cert-ov .ce-btn{background:#fff;color:var(--fr-ink,#0b2a3d);border:1.5px solid var(--fr-line,#d6e6f0);border-radius:10px;box-shadow:none}
+body.ui-fresh #cert-ov .ce-btn:hover{border-color:var(--fr-m,#0288d1);color:var(--fr-m,#0288d1);background:#fff}
+body.ui-fresh #cert-ov .ce-btn.pri{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:0;box-shadow:0 4px 10px -4px rgba(22,163,74,.55)}
+body.ui-fresh #cert-ov .ce-btn.cloud{background:linear-gradient(135deg,var(--fr-m,#0288d1),var(--fr-d,#063a5a));color:#fff;border:0}
+body.ui-fresh #cert-ov .ce-btn.on{background:var(--fr-m,#0288d1);color:#fff;border-color:var(--fr-m,#0288d1)}
+body.ui-fresh #cert-ov .ce-btn.red{background:#fff5f5;color:#be123c;border-color:#fecdd3}
+body.ui-fresh #cert-ov .ce-chip{background:color-mix(in srgb,var(--fr-m,#0288d1) 10%,#fff);border-color:var(--fr-line,#d6e6f0);color:var(--fr-d,#063a5a)}
+body.ui-fresh #cert-ov .ce-tpl-card{background:#fff;border-color:var(--fr-line,#d6e6f0);box-shadow:none}
+body.ui-fresh #cert-ov .ce-tpl-card .t-name{color:var(--fr-ink,#0b2a3d)}
+body.ui-fresh #cert-ov .ce-tpl-card .t-meta{color:var(--fr-mute,#5b7a8e)}
+body.ui-fresh #cert-ov .ce-tpl-card .t-badge{background:color-mix(in srgb,var(--fr-m,#0288d1) 12%,#fff);color:var(--fr-m,#0288d1)}
+body.ui-fresh #cert-ov .ce-layer{background:#fff;border-color:var(--fr-line,#d6e6f0);color:var(--fr-ink,#0b2a3d)}
+body.ui-fresh #cert-ov .ce-layer.on{border-color:var(--fr-m,#0288d1);background:color-mix(in srgb,var(--fr-m,#0288d1) 9%,#fff);color:var(--fr-d,#063a5a)}
+body.ui-fresh #cert-ov input[type=range]{accent-color:var(--fr-m,#0288d1)}
+body.ui-fresh #ce-sig-modal{background:rgba(11,42,61,.45)}
+body.ui-fresh #ce-sig-box{background:#fff;color:var(--fr-ink,#0b2a3d);border:1px solid var(--fr-line,#d6e6f0)}
+body.ui-fresh #ce-sig-head{background:linear-gradient(135deg,var(--fr-d,#063a5a),var(--fr-m,#0288d1))}
+body.ui-fresh #ce-sig-tabs button{border-color:var(--fr-line,#d6e6f0);color:var(--fr-mute,#5b7a8e);background:#fff}
+body.ui-fresh #ce-sig-tabs button.on{background:var(--fr-m,#0288d1);color:#fff;border-color:var(--fr-m,#0288d1)}
+body.ui-fresh #ce-sig-pad,
+body.ui-fresh #ce-sig-type-pv{border-color:var(--fr-line,#d6e6f0)}
+
+@media (max-width:1020px){
   #cert-ov{overflow:auto}
-  #cert-ov .ce-main{flex-direction:column;flex:none}
+  #cert-ov .ce-main{flex-direction:column;flex:none;overflow:visible;padding:10px}
+  #cert-ov .ce-left,#cert-ov .ce-right{width:100%;min-width:0}
+  #cert-ov .ce-pane{max-height:none}
   #cert-ov .ce-stage{overflow:visible;padding:10px}
-  #cert-ov .ce-side{width:100%;overflow:visible;border-left:0;border-top:1px solid #d5dbe3}
 }
 </style>
 
-<div id="cert-ov" role="dialog" aria-modal="true" aria-label="Sertifika Düzenleyici">
+<div id="cert-ov" role="dialog" aria-modal="true" aria-label="Sertifika Stüdyosu">
   <div class="ce-top">
-    <b>🎓 Sertifika Düzenleyici</b>
-    <button type="button" id="ce-b-docs">📁 Belgelere Kaydet</button>
-    <button type="button" id="ce-b-png">⬇ PNG (görünen)</button>
-    <button type="button" id="ce-b-pdf">⬇ PDF (tüm isimler)</button>
-    <button type="button" id="ce-b-zip">📦 PNG ZIP (tüm isimler)</button>
-    <button type="button" id="ce-b-x">✖ Kapat</button>
+    <div class="ce-brand">🎓 Sertifika Stüdyosu <span>PRO</span></div>
+    <button type="button" class="ce-tbtn" id="ce-undo" title="Geri Al (Ctrl+Z)" disabled>↩ Geri Al</button>
+    <button type="button" class="ce-tbtn" id="ce-redo" title="İleri Al (Ctrl+Y)" disabled>↪ İleri</button>
+    <button type="button" class="ce-tbtn cloud" id="ce-b-cloud-save" title="Mevcut tasarımı Firebase'e kaydet, herkes kullansın">☁️ Şablonu Kaydet (Firebase)</button>
+    <button type="button" class="ce-tbtn" id="ce-b-docs">📁 Belgelere Kaydet</button>
+    <button type="button" class="ce-tbtn" id="ce-b-png">⬇ PNG</button>
+    <button type="button" class="ce-tbtn pri" id="ce-b-pdf">⬇ PDF (Toplu)</button>
+    <button type="button" class="ce-tbtn" id="ce-b-zip">📦 ZIP</button>
+    <button type="button" class="ce-tbtn danger" id="ce-b-x">✖ Kapat</button>
   </div>
-  <div class="ce-main">
-    <div class="ce-stage">
-      <div class="ce-nav"><button type="button" id="ce-prev">◀</button><span id="ce-pv"></span><button type="button" id="ce-next">▶</button></div>
-      <div class="ce-cvwrap"><canvas id="ce-cv" width="1754" height="1240"></canvas></div>
-      <div class="ce-msg" id="ce-msg"></div>
-      <div class="ce-hint" style="max-width:1000px;text-align:center">Yazıları sürükleyerek yerleştirin; seçmek için üzerine dokunun. Telefonda konumu sağdaki X/Y çubuklarıyla da ayarlayabilirsiniz.</div>
-    </div>
-    <div class="ce-side">
-      <details open><summary>🎨 Şablon ve Tasarım</summary><div class="ce-sec">
-        <div><label>Sertifika türü</label>
-          <select id="ce-preset" class="ce-in">
-            <option value="katilim">📜 Katılım Sertifikası</option>
-            <option value="basari">🏆 Başarı Sertifikası</option>
-            <option value="tesekkur">💐 Teşekkür Belgesi</option>
-            <option value="derece">🥇 Derece / Ödül Belgesi</option>
-            <option value="onur">🎖️ Onur / Üstün Başarı Belgesi</option>
-            <option value="bos">▫️ Sadece alanlar (ad, tarih, imza) – kendi şablonum için</option>
-          </select></div>
-        <div><label>Hazır tasarım teması</label><select id="ce-theme" class="ce-in"></select></div>
-        <div class="ce-row">
-          <div><label>Sayfa yönü</label><select id="ce-orient" class="ce-in"><option value="land">Yatay (A4)</option><option value="port">Dikey (A4)</option><option value="custom">Yüklenen şablonun oranı</option></select></div>
-          <label style="display:flex;align-items:center;gap:6px;margin:16px 0 0;flex:0 0 auto"><input type="checkbox" id="ce-seal"> Rozet / mühür</label>
-        </div>
-        <hr style="border:0;border-top:1px dashed #cbd5e1;width:100%">
-        <label>🖼️ Kendi sertifika şablonunuzu kullanın</label>
-        <div class="ce-row"><button type="button" class="ce-btn pri" id="ce-up-bg">📤 Şablon yükle (PNG / JPG / PDF)</button><button type="button" class="ce-btn red" id="ce-rm-bg" style="display:none">✖ Şablonu kaldır</button></div>
-        <input type="file" id="ce-f-bg" accept="image/*,application/pdf,.pdf" style="display:none">
-        <div class="ce-hint">Yüklediğiniz şablonun üzerine ad, tarih, imza gibi yazılar eklenir. Şablonda ad yazılacak alan boş olmalı.</div>
-        <hr style="border:0;border-top:1px dashed #cbd5e1;width:100%">
-        <label>💾 Kayıtlı şablonlarım (bu cihazda)</label>
-        <select id="ce-saved" class="ce-in"></select>
-        <div class="ce-row"><button type="button" class="ce-btn" id="ce-tpl-load">📂 Yükle</button><button type="button" class="ce-btn" id="ce-tpl-save">💾 Mevcut tasarımı kaydet</button><button type="button" class="ce-btn red" id="ce-tpl-del">🗑 Sil</button></div>
-      </div></details>
 
-      <details open><summary>📝 Bilgiler ve İsim Listesi</summary><div class="ce-sec">
-        <div><label>Etkinlik / Eğitim adı <span class="ce-hint">{ETKINLIK}</span></label><input class="ce-in" id="ce-event" maxlength="120"></div>
-        <div><label>Kulüp adı <span class="ce-hint">{KULUP}</span></label><input class="ce-in" id="ce-club" maxlength="120"></div>
-        <div class="ce-row">
-          <div><label>Derece / Ünvan <span class="ce-hint">{DERECE}</span></label><input class="ce-in" id="ce-rank" maxlength="80" placeholder="örn. Birincilik"></div>
+  <div class="ce-main">
+    <!-- SOL PANEL -->
+    <div class="ce-left">
+      <div class="ce-tabs">
+        <button type="button" class="ce-tab on" data-tab="design"><span>🎨</span>Tasarım</button>
+        <button type="button" class="ce-tab" data-tab="cloud"><span>☁️</span>Şablonlar</button>
+        <button type="button" class="ce-tab" data-tab="elements"><span>➕</span>Öğe/İmza</button>
+        <button type="button" class="ce-tab" data-tab="info"><span>📝</span>İsimler</button>
+      </div>
+
+      <!-- SEKME 1: TASARIM -->
+      <div class="ce-pane on" id="ce-p-design">
+        <div class="ce-card">
+          <div class="ce-card-t">📜 Hazır Düzen & Tema</div>
+          <div><label>Sertifika Türü</label>
+            <select id="ce-preset" class="ce-in">
+              <option value="katilim">📜 Katılım Sertifikası</option>
+              <option value="basari">🏆 Başarı Sertifikası</option>
+              <option value="tesekkur">💐 Teşekkür Belgesi</option>
+              <option value="derece">🥇 Derece / Ödül Belgesi</option>
+              <option value="onur">🎖️ Onur / Üstün Başarı Belgesi</option>
+              <option value="gonullu">🌱 Gönüllülük & Doğa Belgesi</option>
+              <option value="bos">▫️ Boş Tuval (Kendi Şablonum İçin)</option>
+            </select>
+          </div>
+          <div><label>Renk Teması</label><select id="ce-theme" class="ce-in"></select></div>
+          <div class="ce-row">
+            <div><label>Çerçeve Stili</label>
+              <select id="ce-frame" class="ce-in">
+                <option value="auto">Temaya Göre</option>
+                <option value="klasik">Klasik Çift Çerçeve</option>
+                <option value="kose">Köşe Süslemeli Altın</option>
+                <option value="modern">Modern Geometrik</option>
+                <option value="minimal">İnce Minimal</option>
+                <option value="yok">Çerçevesiz</option>
+              </select>
+            </div>
+            <div><label>Sayfa Yönü</label>
+              <select id="ce-orient" class="ce-in">
+                <option value="land">Yatay A4</option>
+                <option value="port">Dikey A4</option>
+                <option value="kare">Kare (1:1)</option>
+                <option value="custom">Şablon Oranı</option>
+              </select>
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;margin:2px 0 0;cursor:pointer"><input type="checkbox" id="ce-seal"> Altın/Tema Rozet Mührü Göster</label>
+        </div>
+
+        <div class="ce-card">
+          <div class="ce-card-t">🖼️ Özel Şablon Arka Planı</div>
+          <div class="ce-row">
+            <button type="button" class="ce-btn pri" id="ce-up-bg">📤 Şablon Yükle (PNG/JPG/PDF)</button>
+            <button type="button" class="ce-btn red" id="ce-rm-bg" style="display:none">✖ Kaldır</button>
+          </div>
+          <input type="file" id="ce-f-bg" accept="image/*,application/pdf,.pdf" style="display:none">
+          <div id="ce-bg-opts" style="display:none">
+            <label>Arka Plan Opaklığı <span class="ce-lbl-v" id="ce-v-bgop">100%</span></label>
+            <input type="range" id="ce-bg-op" min="15" max="100" value="100">
+          </div>
+          <div class="ce-hint">Yüklediğiniz şablonu üstteki <b>☁️ Şablonu Kaydet (Firebase)</b> butonuyla buluta kaydederseniz tüm kulüp üyeleri de kullanabilir.</div>
+        </div>
+      </div>
+
+      <!-- SEKME 2: PAYLAŞILAN ŞABLONLAR (FIREBASE) -->
+      <div class="ce-pane" id="ce-p-cloud">
+        <div class="ce-card">
+          <div class="ce-card-t">☁️ Ortak Kulüp Şablonları <span id="ce-cloud-cnt" class="ce-hint">0</span></div>
+          <button type="button" class="ce-btn cloud" id="ce-tpl-save-cloud">☁️ Mevcut Tasarımı Firebase'e Kaydet</button>
+          <div class="ce-hint">Buraya kaydedilen şablonlar (arka plan, logolar, imzalar, yazı stilleri) Firebase'de saklanır ve tüm kullanıcılar tarafından kullanılabilir.</div>
+          <div id="ce-cloud-list" style="display:flex;flex-direction:column;gap:7px;margin-top:4px">
+            <div class="ce-hint">Şablonlar yükleniyor…</div>
+          </div>
+        </div>
+        <div class="ce-card" id="ce-local-box" style="display:none">
+          <div class="ce-card-t">💾 Eski Yerel Şablonlar (Bu Cihaz)</div>
+          <select id="ce-saved" class="ce-in"></select>
+          <div class="ce-row">
+            <button type="button" class="ce-btn sm" id="ce-tpl-load">📂 Yükle</button>
+            <button type="button" class="ce-btn sm red" id="ce-tpl-del">🗑 Sil</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEKME 3: ÖĞE, LOGO & İMZA EKLE -->
+      <div class="ce-pane" id="ce-p-elements">
+        <div class="ce-card">
+          <div class="ce-card-t">🏷️ Kulüp Logosu & Görseller</div>
+          <button type="button" class="ce-btn pri" id="ce-add-logo">🌱 Kulüp Logosu Ekle (Logo.jpg)</button>
+          <div class="ce-row">
+            <button type="button" class="ce-btn" id="ce-add-i">🖼️ Resim / Logo Yükle</button>
+            <button type="button" class="ce-btn" id="ce-add-line">➖ Dekoratif Çizgi</button>
+          </div>
+          <input type="file" id="ce-f-img" accept="image/*" style="display:none">
+        </div>
+
+        <div class="ce-card">
+          <div class="ce-card-t">✍️ İmza Stüdyosu</div>
+          <button type="button" class="ce-btn pri" id="ce-open-sig">✍️ Ekranda İmza Çiz / Oluştur</button>
+          <button type="button" class="ce-btn" id="ce-up-sig">📤 Şeffaf İmza Görseli Yükle (PNG)</button>
+          <input type="file" id="ce-f-sig" accept="image/*" style="display:none">
+          <div class="ce-hint">Parmağınızla veya fareyle imza çizebilir ya da el yazısı fontuyla otomatik imza üretebilirsiniz.</div>
+        </div>
+
+        <div class="ce-card">
+          <div class="ce-card-t">🔤 Metin & Değişken Alanları</div>
+          <div class="ce-row">
+            <button type="button" class="ce-btn" id="ce-add-h">🏆 Başlık</button>
+            <button type="button" class="ce-btn" id="ce-add-t">🔤 Metin</button>
+          </div>
+          <div class="ce-row">
+            <button type="button" class="ce-btn sm" id="ce-add-no">🆔 Belge No ({BELGE_NO})</button>
+            <button type="button" class="ce-btn sm" id="ce-add-sigtxt">✒️ İmza Satırı</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEKME 4: BİLGİLER & İSİMLER -->
+      <div class="ce-pane" id="ce-p-info">
+        <div class="ce-card">
+          <div class="ce-card-t">📝 Sertifika Bilgileri</div>
+          <div><label>Etkinlik / Eğitim Adı <span class="ce-hint">{ETKINLIK}</span></label><input class="ce-in" id="ce-event" maxlength="120"></div>
+          <div><label>Kulüp / Kurum Adı <span class="ce-hint">{KULUP}</span></label><input class="ce-in" id="ce-club" maxlength="120"></div>
+          <div class="ce-row">
+            <div><label>Derece / Ünvan <span class="ce-hint">{DERECE}</span></label><input class="ce-in" id="ce-rank" maxlength="80" placeholder="örn. Birincilik"></div>
+            <div><label>Belge No Öneki <span class="ce-hint">{BELGE_NO}</span></label><input class="ce-in" id="ce-noprefix" maxlength="24" placeholder="BKV-2026"></div>
+          </div>
           <div><label>Tarih <span class="ce-hint">{TARIH}</span></label><input class="ce-in" type="date" id="ce-date"></div>
         </div>
-        <div><label>Katılımcı adları <span class="ce-hint">{AD} — her satıra bir kişi</span></label>
-          <textarea class="ce-in" id="ce-names" rows="5" placeholder="Ayşe Yılmaz&#10;Mehmet Demir&#10;..."></textarea></div>
-        <div class="ce-hint">Birden fazla isim yazarsanız PDF ve ZIP seçenekleri hepsi için ayrı sertifika üretir. Üstteki ◀ ▶ ile önizlemede gezebilirsiniz.</div>
-      </div></details>
-
-      <details open><summary>✏️ Seçili Öğe</summary><div class="ce-sec" id="ce-sel">
-        <div class="ce-hint" id="ce-sel-none">Düzenlemek için sertifika üzerinde bir yazıya veya resme dokunun.</div>
-        <div id="ce-sel-box" style="display:none;flex-direction:column;gap:8px">
-          <div class="ce-txt"><label>Metin <span class="ce-hint">({AD} {ETKINLIK} {TARIH} {KULUP} {DERECE})</span></label><textarea class="ce-in" id="ce-s-text" rows="3"></textarea></div>
-          <div class="ce-txt ce-row"><div><label>Yazı tipi</label><select class="ce-in" id="ce-s-font"></select></div></div>
-          <div class="ce-txt"><label>Yazı boyutu <span class="ce-lbl-v" id="ce-v-size"></span></label><input type="range" id="ce-s-size" min="10" max="300"></div>
-          <div class="ce-txt ce-row">
-            <input type="color" id="ce-s-color" title="Renk"><button type="button" class="ce-btn" id="ce-s-theme" title="Temanın rengini kullan">↺ Tema rengi</button>
-            <button type="button" class="ce-btn" id="ce-s-b"><b>K</b></button><button type="button" class="ce-btn" id="ce-s-i"><i>İ</i></button>
-            <select class="ce-in" id="ce-s-al" style="flex:1 1 90px"><option value="left">Sola</option><option value="center">Ortaya</option><option value="right">Sağa</option></select>
-          </div>
-          <div class="ce-txt"><label>Harf aralığı <span class="ce-lbl-v" id="ce-v-sp"></span></label><input type="range" id="ce-s-sp" min="0" max="20"></div>
-          <div><label><span id="ce-w-lbl">Kutu genişliği</span> <span class="ce-lbl-v" id="ce-v-w"></span></label><input type="range" id="ce-s-w" min="4" max="100"></div>
-          <div><label>Yatay konum (X) <span class="ce-lbl-v" id="ce-v-x"></span></label><input type="range" id="ce-s-x" min="0" max="100" step="0.5"></div>
-          <div><label>Dikey konum (Y) <span class="ce-lbl-v" id="ce-v-y"></span></label><input type="range" id="ce-s-y" min="0" max="100" step="0.5"></div>
-          <div class="ce-row"><button type="button" class="ce-btn" id="ce-s-dup">⧉ Çoğalt</button><button type="button" class="ce-btn red" id="ce-s-del">🗑 Sil</button></div>
+        <div class="ce-card">
+          <div class="ce-card-t">👥 Katılımcı Listesi <span class="ce-hint">{AD}</span></div>
+          <textarea class="ce-in" id="ce-names" rows="7" placeholder="Ayşe Yılmaz&#10;Mehmet Demir&#10;Zeynep Kaya&#10;..."></textarea>
+          <div class="ce-hint">Her satıra bir isim yazın. PDF ve ZIP butonları listedeki herkes için ayrı sertifika üretir.</div>
         </div>
-      </div></details>
+      </div>
+    </div>
 
-      <details><summary>➕ Öğe Ekle</summary><div class="ce-sec">
-        <div class="ce-row"><button type="button" class="ce-btn" id="ce-add-t">🔤 Metin ekle</button><button type="button" class="ce-btn" id="ce-add-i">🖼️ Resim / imza / logo yükle</button><button type="button" class="ce-btn" id="ce-add-logo">🏷️ Panel logosu</button></div>
-        <input type="file" id="ce-f-img" accept="image/*" style="display:none">
-        <div class="ce-hint">İmza veya mühür için şeffaf arka planlı PNG kullanmanız önerilir.</div>
-      </div></details>
+    <!-- ORTA SAHNE -->
+    <div class="ce-stage">
+      <div class="ce-stage-bar">
+        <button type="button" id="ce-prev">◀</button>
+        <span id="ce-pv">Önizleme</span>
+        <button type="button" id="ce-next">▶</button>
+      </div>
+      <div class="ce-cvwrap"><canvas id="ce-cv" width="1754" height="1240"></canvas></div>
+      <div class="ce-msg" id="ce-msg"></div>
+      <div class="ce-hint" style="color:#014f86;background:rgba(255,255,255,.55);padding:5px 14px;border-radius:99px;text-align:center;max-width:980px">
+        Öğeleri sürükleyip bırakın, sağ alt köşedeki mavi noktadan boyutlandırın. Ortaya yaklaşınca hizalama çizgileri görünür. Ok tuşlarıyla ince ayar, <b>Delete</b> ile silme, <b>Ctrl+Z</b> ile geri alma yapabilirsiniz.
+      </div>
+    </div>
+
+    <!-- SAĞ PANEL: SEÇİLİ ÖĞE & KATMANLAR -->
+    <div class="ce-right">
+      <div class="ce-card" id="ce-sel">
+        <div class="ce-card-t">✏️ Seçili Öğe <span id="ce-sel-type" class="ce-hint"></span></div>
+        <div class="ce-hint" id="ce-sel-none">Düzenlemek için sertifika üzerinde bir yazıya, logoya veya imzaya tıklayın.</div>
+
+        <div id="ce-sel-box" style="display:none;flex-direction:column;gap:8px">
+          <!-- METİN ÖZELLİKLERİ -->
+          <div class="ce-txt">
+            <label>Metin İçeriği</label>
+            <textarea class="ce-in" id="ce-s-text" rows="2"></textarea>
+            <div class="ce-chips" style="margin-top:4px">
+              <button type="button" class="ce-chip" data-var="{AD}">+{AD}</button>
+              <button type="button" class="ce-chip" data-var="{ETKINLIK}">+{ETKINLIK}</button>
+              <button type="button" class="ce-chip" data-var="{TARIH}">+{TARIH}</button>
+              <button type="button" class="ce-chip" data-var="{KULUP}">+{KULUP}</button>
+              <button type="button" class="ce-chip" data-var="{DERECE}">+{DERECE}</button>
+              <button type="button" class="ce-chip" data-var="{BELGE_NO}">+{BELGE_NO}</button>
+            </div>
+          </div>
+
+          <div class="ce-txt">
+            <label>Yazı Tipi (Font)</label>
+            <select class="ce-in" id="ce-s-font"></select>
+          </div>
+
+          <div class="ce-txt">
+            <label>Yazı Boyutu <span class="ce-lbl-v" id="ce-v-size"></span></label>
+            <input type="range" id="ce-s-size" min="10" max="320">
+          </div>
+
+          <div class="ce-txt ce-row">
+            <input type="color" id="ce-s-color" title="Özel Renk">
+            <button type="button" class="ce-btn sm" id="ce-s-b" title="Kalın"><b>K</b></button>
+            <button type="button" class="ce-btn sm" id="ce-s-i" title="İtalik"><i>İ</i></button>
+            <button type="button" class="ce-btn sm" id="ce-s-u" title="Altı Çizili"><u>A</u></button>
+            <button type="button" class="ce-btn sm" id="ce-s-up" title="Tümü Büyük Harf">AA</button>
+            <select class="ce-in" id="ce-s-al" style="flex:1 1 75px"><option value="left">Sola</option><option value="center">Ortaya</option><option value="right">Sağa</option></select>
+          </div>
+
+          <div class="ce-txt ce-swatches">
+            <button type="button" class="ce-btn sm" id="ce-s-theme" title="Tema Mürekkep Rengi">↺ Tema</button>
+            <button type="button" class="ce-sw" data-col="@primary" style="background:#12305c" title="Tema Ana Renk"></button>
+            <button type="button" class="ce-sw" data-col="@accent" style="background:#c9a227" title="Tema Vurgu"></button>
+            <button type="button" class="ce-sw" data-col="#111111" style="background:#111111" title="Siyah"></button>
+            <button type="button" class="ce-sw" data-col="#ffffff" style="background:#ffffff" title="Beyaz"></button>
+            <button type="button" class="ce-sw" data-col="#b8860b" style="background:#b8860b" title="Altın"></button>
+            <button type="button" class="ce-sw" data-col="#1b5e20" style="background:#1b5e20" title="Tarım Yeşili"></button>
+          </div>
+
+          <div class="ce-txt ce-row">
+            <div><label>Harf Aralığı <span class="ce-lbl-v" id="ce-v-sp"></span></label><input type="range" id="ce-s-sp" min="-2" max="30"></div>
+            <div><label>Satır Aralığı <span class="ce-lbl-v" id="ce-v-lh"></span></label><input type="range" id="ce-s-lh" min="0.8" max="2.4" step="0.05"></div>
+          </div>
+
+          <!-- RESİM / LOGO ÖZELLİKLERİ -->
+          <div class="ce-img">
+            <div class="ce-row">
+              <button type="button" class="ce-btn sm" id="ce-s-circle">⭕ Yuvarlak Kırp</button>
+              <button type="button" class="ce-btn sm" id="ce-s-border">🖼️ Çerçeve</button>
+              <input type="color" id="ce-s-bcol" title="Çerçeve Rengi" value="#c9a227">
+            </div>
+          </div>
+
+          <!-- ÇİZGİ ÖZELLİKLERİ -->
+          <div class="ce-line ce-row">
+            <input type="color" id="ce-s-lcol" title="Çizgi Rengi">
+            <div><label>Kalınlık <span class="ce-lbl-v" id="ce-v-lw"></span></label><input type="range" id="ce-s-lw" min="1" max="24"></div>
+          </div>
+
+          <!-- ORTAK STİL & KONUM -->
+          <div class="ce-row">
+            <div><label>Opaklık <span class="ce-lbl-v" id="ce-v-op"></span></label><input type="range" id="ce-s-op" min="10" max="100"></div>
+            <div><label>Döndür <span class="ce-lbl-v" id="ce-v-rot"></span></label><input type="range" id="ce-s-rot" min="-180" max="180"></div>
+          </div>
+
+          <div>
+            <label><span id="ce-w-lbl">Genişlik</span> <span class="ce-lbl-v" id="ce-v-w"></span></label>
+            <input type="range" id="ce-s-w" min="4" max="100">
+          </div>
+
+          <div class="ce-row">
+            <div><label>X <span class="ce-lbl-v" id="ce-v-x"></span></label><input type="range" id="ce-s-x" min="0" max="100" step="0.5"></div>
+            <div><label>Y <span class="ce-lbl-v" id="ce-v-y"></span></label><input type="range" id="ce-s-y" min="0" max="100" step="0.5"></div>
+          </div>
+
+          <div class="ce-row">
+            <button type="button" class="ce-btn sm" id="ce-s-sh">🌑 Gölge</button>
+            <button type="button" class="ce-btn sm" id="ce-s-cx" title="Yatay Ortala">⬌ Ortala</button>
+            <button type="button" class="ce-btn sm" id="ce-s-cy" title="Dikey Ortala">⬍ Ortala</button>
+          </div>
+          <div class="ce-row">
+            <button type="button" class="ce-btn sm" id="ce-s-upz">⬆ Öne</button>
+            <button type="button" class="ce-btn sm" id="ce-s-dnz">⬇ Arkaya</button>
+            <button type="button" class="ce-btn sm" id="ce-s-dup">⧉ Çoğalt</button>
+            <button type="button" class="ce-btn sm red" id="ce-s-del">🗑 Sil</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KATMANLAR -->
+      <div class="ce-card">
+        <div class="ce-card-t">📚 Katmanlar <span class="ce-hint" id="ce-lay-cnt">0</span></div>
+        <div id="ce-layers" style="display:flex;flex-direction:column;gap:4px;max-height:220px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✍️ İMZA STÜDYOSU MODALI -->
+<div id="ce-sig-modal" role="dialog" aria-modal="true" aria-label="İmza Oluştur">
+  <div id="ce-sig-box">
+    <div id="ce-sig-head">
+      <span>✍️ İmza Oluşturucu</span>
+      <button type="button" id="ce-sig-x" style="background:transparent;border:0;color:#fff;font-size:18px;cursor:pointer">✖</button>
+    </div>
+    <div id="ce-sig-body">
+      <div id="ce-sig-tabs">
+        <button type="button" class="on" data-mode="draw">✍️ Ekrana Çiz</button>
+        <button type="button" data-mode="type">🖋️ El Yazısı ile Oluştur</button>
+      </div>
+      <div class="ce-row" style="display:flex;gap:8px;align-items:center">
+        <label style="margin:0;font-size:12px;font-weight:700">Mürekkep:</label>
+        <input type="color" id="ce-sig-col" value="#0f172a" style="width:36px;height:30px;padding:0;border:1px solid #cbd5e1;border-radius:6px">
+        <button type="button" class="ce-btn sm ce-sig-ink" data-c="#0f172a">Siyah</button>
+        <button type="button" class="ce-btn sm ce-sig-ink" data-c="#1e3a8a">Lacivert</button>
+        <button type="button" class="ce-btn sm ce-sig-ink" data-c="#b45309">Altın</button>
+        <div id="ce-sig-sz-wrap" style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700">
+          Kalınlık: <input type="range" id="ce-sig-sz" min="2" max="10" value="4" style="width:80px">
+        </div>
+      </div>
+
+      <div id="ce-sig-draw-area">
+        <canvas id="ce-sig-pad" width="520" height="200"></canvas>
+      </div>
+
+      <div id="ce-sig-type-area" style="display:none;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:6px">
+          <input type="text" id="ce-sig-name" class="ce-in" placeholder="İmza sahibinin adı (örn. Ahmet Utku Avcı)" style="flex:2;padding:7px;border:1px solid #cbd5e1;border-radius:7px">
+          <select id="ce-sig-font" class="ce-in" style="flex:1;padding:7px;border:1px solid #cbd5e1;border-radius:7px">
+            <option value="Great Vibes">Great Vibes</option>
+            <option value="Alex Brush">Alex Brush</option>
+            <option value="Allura">Allura</option>
+            <option value="Sacramento">Sacramento</option>
+            <option value="Dancing Script">Dancing Script</option>
+          </select>
+        </div>
+        <div id="ce-sig-type-pv">İmza Önizleme</div>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+        <button type="button" id="ce-sig-clear" style="padding:8px 14px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;font-weight:700;cursor:pointer">🗑 Temizle</button>
+        <button type="button" id="ce-sig-add" style="padding:8px 16px;border:0;background:#2e7d32;color:#fff;border-radius:8px;font-weight:700;cursor:pointer">✅ Sertifikaya Ekle</button>
+      </div>
     </div>
   </div>
 </div>
@@ -18976,57 +19373,92 @@ window.marulApplyImgGen();
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+  var ov = $('cert-ov'); if (!ov) return;
   var IS_FORUM = !!$('bd-new-btn');
   var ORG = IS_FORUM ? 'BKV Forum / Münazara Kulübü' : 'BKV Sürdürülebilir Tarım Kulübü';
   var DEF_EVENT = IS_FORUM ? 'MUN Konferansı' : 'Sürdürülebilir Tarım Eğitimi';
-  var ov = $('cert-ov'); if (!ov) return;
   ov.style.setProperty('--ce-acc', IS_FORUM ? '#bd1402' : '#2e7d32');
 
   var FONTS = {
-    'Playfair Display': 'Georgia,serif', 'Great Vibes': 'cursive', 'Dancing Script': 'cursive',
-    'Montserrat': 'Arial,sans-serif', 'Merriweather': 'Georgia,serif', 'Lora': 'Georgia,serif',
-    'Georgia': 'serif', 'Arial': 'sans-serif', 'Courier New': 'monospace'
+    'Playfair Display': 'Georgia,serif',
+    'Cormorant Garamond': 'Georgia,serif',
+    'Cinzel': 'Georgia,serif',
+    'EB Garamond': 'Georgia,serif',
+    'Libre Baskerville': 'Georgia,serif',
+    'Merriweather': 'Georgia,serif',
+    'Lora': 'Georgia,serif',
+    'PT Serif': 'Georgia,serif',
+    'Great Vibes': 'cursive',
+    'Alex Brush': 'cursive',
+    'Allura': 'cursive',
+    'Sacramento': 'cursive',
+    'Dancing Script': 'cursive',
+    'Pacifico': 'cursive',
+    'Caveat': 'cursive',
+    'Montserrat': 'Arial,sans-serif',
+    'Poppins': 'Arial,sans-serif',
+    'Raleway': 'Arial,sans-serif',
+    'Outfit': 'Arial,sans-serif',
+    'Inter': 'Arial,sans-serif',
+    'Open Sans': 'Arial,sans-serif',
+    'Roboto': 'Arial,sans-serif',
+    'Georgia': 'serif',
+    'Arial': 'sans-serif',
+    'Courier New': 'monospace',
+    'JetBrains Mono': 'monospace'
   };
-  var GF = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Dancing+Script:wght@500;700&family=Montserrat:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&display=swap';
+  var GF = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Alex+Brush&family=Allura&family=Sacramento&family=Dancing+Script:wght@500;700&family=Pacifico&family=Caveat:wght@500;700&family=Montserrat:wght@400;600;700&family=Poppins:wght@400;600;700&family=Raleway:wght@400;600;700&family=Outfit:wght@400;600;700&family=Inter:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap';
+
   var THEMES = [
-    { n: 'Lacivert & Altın (Resmî)', fr: 'klasik', bg: '#ffffff', p: '#12305c', a: '#c9a227', ink: '#12305c', mu: '#5b6b86' },
-    { n: 'Altın Klasik', fr: 'klasik', bg: '#fffbef', p: '#b8860b', a: '#8a6d1d', ink: '#2b2b2b', mu: '#7a6a3a' },
-    { n: 'Bordo Zarif', fr: 'klasik', bg: '#fff8f1', p: '#7c1219', a: '#b8860b', ink: '#4a0d11', mu: '#8a5a50' },
-    { n: 'Doğa Yeşili', fr: 'klasik', bg: '#f7fbf1', p: '#2e7d32', a: '#9bbf2e', ink: '#1b4d1f', mu: '#5d7d52' },
+    { n: 'Doğa Yeşili (Tarım)', fr: 'klasik', bg: '#f7fbf1', p: '#1b5e20', a: '#9bbf2e', ink: '#143d18', mu: '#52734d' },
+    { n: 'Altın Klasik', fr: 'kose', bg: '#fffdf4', p: '#9a6e09', a: '#c9a227', ink: '#2b2412', mu: '#7a6a3a' },
+    { n: 'Lacivert & Altın (Resmî)', fr: 'kose', bg: '#ffffff', p: '#12305c', a: '#c9a227', ink: '#12305c', mu: '#5b6b86' },
+    { n: 'Bordo Akademik', fr: 'klasik', bg: '#fff9f5', p: '#7c1219', a: '#c9a227', ink: '#4a0d11', mu: '#8a5a50' },
+    { n: 'Modern Zümrüt', fr: 'modern', bg: '#ffffff', p: '#1b5e20', a: '#8bc34a', ink: '#1b4d1f', mu: '#64748b' },
     { n: 'Modern Mavi', fr: 'modern', bg: '#ffffff', p: '#0d47a1', a: '#29b6f6', ink: '#12305c', mu: '#64748b' },
-    { n: 'Modern Yeşil', fr: 'modern', bg: '#ffffff', p: '#1b5e20', a: '#8bc34a', ink: '#1b4d1f', mu: '#64748b' },
-    { n: 'Koyu Altın', fr: 'koyu', bg: '#10213f', p: '#c9a227', a: '#e6c75a', ink: '#f4e9c1', mu: '#c8c0a0' },
-    { n: 'Sade Siyah-Beyaz', fr: 'sade', bg: '#ffffff', p: '#222222', a: '#888888', ink: '#111111', mu: '#666666' }
+    { n: 'Koyu Gece Altın', fr: 'koyu', bg: '#0f1f3d', p: '#d4af37', a: '#f1d77a', ink: '#f8eed0', mu: '#c5bc9e' },
+    { n: 'Koyu Zümrüt Gold', fr: 'koyu', bg: '#0b2919', p: '#d4af37', a: '#8bc34a', ink: '#f2f7f0', mu: '#a7c4a0' },
+    { n: 'Krem Vintage', fr: 'klasik', bg: '#f9f3e5', p: '#5c4033', a: '#b08968', ink: '#3d2b1f', mu: '#7f5539' },
+    { n: 'Minimal Siyah-Beyaz', fr: 'minimal', bg: '#ffffff', p: '#111827', a: '#9ca3af', ink: '#111827', mu: '#6b7280' }
   ];
-  var PRESET_NAMES = { katilim: 'Katılım Sertifikası', basari: 'Başarı Sertifikası', tesekkur: 'Teşekkür Belgesi', derece: 'Derece Belgesi', onur: 'Onur Belgesi', bos: 'Sertifika' };
+  var PRESET_NAMES = { katilim: 'Katılım Sertifikası', basari: 'Başarı Sertifikası', tesekkur: 'Teşekkür Belgesi', derece: 'Derece Belgesi', onur: 'Onur Belgesi', gonullu: 'Gönüllülük Belgesi', bos: 'Sertifika' };
 
   var uid = 0;
-  var S = { W: 1754, H: 1240, theme: IS_FORUM ? 0 : 3, preset: 'katilim', seal: true, items: [], bgImg: null, bgSrc: '', sel: null, pv: 0, dirty: false, drag: null };
+  var S = { W: 1754, H: 1240, theme: IS_FORUM ? 2 : 0, frame: 'auto', preset: 'katilim', seal: true, items: [], bgImg: null, bgSrc: '', bgOp: 1, sel: null, pv: 0, dirty: false, drag: null, resize: null, snapX: false, snapY: false };
+  var undoStack = [], redoStack = [], cloudTemplates = [], cloudUnsub = null;
 
-  function T(o) { return Object.assign({ id: ++uid, type: 'text', text: '', x: .5, y: .5, w: .7, size: 32, font: 'Montserrat', color: '@ink', bold: false, italic: false, align: 'center', sp: 0, fit: false }, o); }
+  function T(o) {
+    return Object.assign({
+      id: ++uid, type: 'text', text: '', x: .5, y: .5, w: .7,
+      size: 32, font: 'Montserrat', color: '@ink', bold: false, italic: false,
+      underline: false, upper: false, align: 'center', sp: 0, lh: 1.3,
+      op: 1, rot: 0, shadow: false, fit: false, hidden: false,
+      circle: false, border: false, borderCol: '#c9a227', lw: 4
+    }, o);
+  }
 
   function buildItems(key) {
     var P = {
-      katilim: { title: 'KATILIM SERTİFİKASI', sub: 'Bu belge', body: '{ETKINLIK} etkinliğine katılarak gösterdiği ilgi ve emek için verilmiştir.' },
+      katilim: { title: 'KATILIM SERTİFİKASI', sub: 'Bu belge', body: '{ETKINLIK} etkinliğine katılarak gösterdiği ilgi, özveri ve değerli katkılar için takdim edilmiştir.' },
       basari: { title: 'BAŞARI SERTİFİKASI', sub: 'Bu belge', body: '{ETKINLIK} kapsamında sergilediği üstün başarı ve örnek performans nedeniyle bu sertifikaya layık görülmüştür.' },
       tesekkur: { title: 'TEŞEKKÜR BELGESİ', sub: 'Değerli katkılarından dolayı', body: 'Kulübümüze sağladığı değerli destek ve özverili çalışmaları için teşekkür eder, başarılarının devamını dileriz.' },
       derece: { title: 'DERECE BELGESİ', sub: 'Bu belge', body: '{ETKINLIK} etkinliğinde {DERECE} elde ederek kulübümüzü başarıyla temsil ettiği için verilmiştir.' },
-      onur: { title: 'ONUR BELGESİ', sub: 'Üstün gayret ve başarısından dolayı', body: '{ETKINLIK} süresince gösterdiği üstün başarı, liderlik ve örnek davranışları nedeniyle Onur Belgesi ile ödüllendirilmiştir.' }
+      onur: { title: 'ONUR BELGESİ', sub: 'Üstün gayret ve başarısından dolayı', body: '{ETKINLIK} süresince gösterdiği üstün başarı, liderlik ve örnek davranışları nedeniyle Onur Belgesi ile ödüllendirilmiştir.' },
+      gonullu: { title: 'GÖNÜLLÜLÜK BELGESİ', sub: 'Doğaya ve sürdürülebilir yaşama katkılarından ötürü', body: '{ETKINLIK} çalışmalarında gösterdiği gönüllü emek ve çevre duyarlılığı için teşekkür ederiz.' }
     };
-    var sig = function (x, lbl) { return T({ text: '______________________\n' + lbl, x: x, y: .865, w: .28, size: 24, font: 'Montserrat' }); };
-    var name = T({ text: '{AD}', y: .495, w: .8, size: 118, font: 'Great Vibes', color: '@primary', fit: true });
-    var date = T({ text: '{TARIH}', x: .5, y: .915, w: .26, size: 26, font: 'Montserrat' });
-    if (key === 'bos') {
-      return [name, date, sig(.22, 'Kulüp Başkanı'), sig(.78, 'Danışman Öğretmen')];
-    }
+    var sig = function (x, lbl) { return T({ text: '______________________\n' + lbl, x: x, y: .86, w: .28, size: 24, font: 'Montserrat' }); };
+    var name = T({ text: '{AD}', y: .50, w: .82, size: 116, font: 'Great Vibes', color: '@primary', fit: true });
+    var date = T({ text: '{TARIH}', x: .5, y: .91, w: .26, size: 24, font: 'Montserrat', color: '@muted' });
+    if (key === 'bos') return [name, date, sig(.22, 'Kulüp Başkanı'), sig(.78, 'Danışman Öğretmen')];
     var p = P[key] || P.katilim;
     return [
-      T({ text: '{KULUP}', y: .15, w: .8, size: 26, font: 'Montserrat', bold: true, color: '@muted', sp: 4 }),
-      T({ text: p.title, y: .265, w: .86, size: 74, font: 'Playfair Display', bold: true, color: '@primary', sp: 5, fit: true }),
-      T({ text: p.sub, y: .385, w: .6, size: 30, font: 'Lora', italic: true, color: '@muted' }),
+      T({ text: '{KULUP}', y: .15, w: .8, size: 25, font: 'Montserrat', bold: true, color: '@muted', sp: 4, upper: true }),
+      T({ text: p.title, y: .265, w: .86, size: 72, font: 'Cinzel', bold: true, color: '@primary', sp: 4, fit: true }),
+      T({ text: p.sub, y: .385, w: .62, size: 29, font: 'Lora', italic: true, color: '@muted' }),
       name,
-      T({ text: p.body, y: .64, w: .64, size: 32, font: 'Lora' }),
-      sig(.22, 'Kulüp Başkanı'), date, sig(.78, 'Danışman Öğretmen')
+      T({ text: p.body, y: .645, w: .68, size: 30, font: 'Lora' }),
+      sig(.22, 'Kulüp Başkanı'), date, sig(.78, 'Danışman Öğretmen'),
+      T({ text: 'Belge No: {BELGE_NO}', x: .14, y: .935, w: .22, size: 16, font: 'JetBrains Mono', color: '@muted', align: 'left' })
     ];
   }
 
@@ -19034,20 +19466,76 @@ window.marulApplyImgGen();
   function col(c) { if (!c || c.charAt(0) !== '@') return c || '#000'; var t = th(); return ({ ink: t.ink, primary: t.p, accent: t.a, muted: t.mu })[c.slice(1)] || t.ink; }
   function famStr(f) { return '"' + f + '",' + (FONTS[f] || 'serif'); }
 
+  /* ---------- geçmiş (Undo/Redo) ---------- */
+  function pushUndo() {
+    undoStack.push(JSON.stringify(snapshot(true)));
+    if (undoStack.length > 40) undoStack.shift();
+    redoStack = [];
+    syncUndoBtns();
+  }
+  function syncUndoBtns() {
+    $('ce-undo').disabled = !undoStack.length;
+    $('ce-redo').disabled = !redoStack.length;
+  }
+  function doUndo() {
+    if (!undoStack.length) return;
+    redoStack.push(JSON.stringify(snapshot(true)));
+    restore(JSON.parse(undoStack.pop()), true);
+    syncUndoBtns();
+  }
+  function doRedo() {
+    if (!redoStack.length) return;
+    undoStack.push(JSON.stringify(snapshot(true)));
+    restore(JSON.parse(redoStack.pop()), true);
+    syncUndoBtns();
+  }
+
   /* ---------- değişkenler ---------- */
   function trDate(v) { try { var d = v ? new Date(v + 'T12:00:00') : new Date(); return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return v || ''; } }
   function names() { return ($('ce-names').value || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean); }
   function curName() { var n = names(); if (!n.length) return 'Ad Soyad'; if (S.pv >= n.length) S.pv = n.length - 1; if (S.pv < 0) S.pv = 0; return n[S.pv]; }
-  function vars(nm) { return { AD: nm, ETKINLIK: $('ce-event').value || '', KULUP: $('ce-club').value || '', DERECE: $('ce-rank').value || '', TARIH: trDate($('ce-date').value) }; }
-  function subst(s, v) { return String(s || '').replace(/\{(AD|ETKINLIK|KULUP|DERECE|TARIH)\}/g, function (_, k) { return v[k]; }); }
+  function docNo(idx) { var p = ($('ce-noprefix').value || 'BKV-2026').trim(); return p + '-' + String((idx || 0) + 1).padStart(3, '0'); }
+  function vars(nm, idx) {
+    return {
+      AD: nm,
+      ETKINLIK: $('ce-event').value || '',
+      KULUP: $('ce-club').value || '',
+      DERECE: $('ce-rank').value || '',
+      TARIH: trDate($('ce-date').value),
+      BELGE_NO: docNo(idx)
+    };
+  }
+  function subst(s, v) { return String(s || '').replace(/\{(AD|ETKINLIK|KULUP|DERECE|TARIH|BELGE_NO)\}/g, function (_, k) { return v[k] != null ? v[k] : ''; }); }
 
   /* ---------- çizim ---------- */
   function diamond(c, x, y, r) { c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.closePath(); c.fill(); }
+  function cornerOrn(c, x, y, sx, sy, u, t) {
+    c.save(); c.translate(x, y); c.scale(sx, sy);
+    c.strokeStyle = t.a; c.lineWidth = 4 * u;
+    c.beginPath(); c.moveTo(0, 90 * u); c.lineTo(0, 0); c.lineTo(90 * u, 0); c.stroke();
+    c.beginPath(); c.moveTo(14 * u, 65 * u); c.lineTo(14 * u, 14 * u); c.lineTo(65 * u, 14 * u); c.stroke();
+    c.fillStyle = t.p; diamond(c, 14 * u, 14 * u, 8 * u);
+    c.restore();
+  }
   function frame(c, W, H, t) {
     var u = Math.min(W, H) / 1240;
+    var fr = S.frame === 'auto' ? t.fr : S.frame;
     c.fillStyle = t.bg; c.fillRect(0, 0, W, H);
-    if (t.fr === 'klasik' || t.fr === 'koyu') {
-      if (t.fr === 'koyu') { var g = c.createRadialGradient(W / 2, H / 2, 60 * u, W / 2, H / 2, Math.max(W, H) * .62); g.addColorStop(0, 'rgba(255,255,255,.08)'); g.addColorStop(1, 'rgba(0,0,0,.22)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+    if (fr === 'yok') return;
+    if (fr === 'koyu') {
+      var g = c.createRadialGradient(W / 2, H / 2, 60 * u, W / 2, H / 2, Math.max(W, H) * .65);
+      g.addColorStop(0, 'rgba(255,255,255,.09)'); g.addColorStop(1, 'rgba(0,0,0,.28)');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.strokeStyle = t.p; c.lineWidth = 10 * u; c.strokeRect(36 * u, 36 * u, W - 72 * u, H - 72 * u);
+      c.strokeStyle = t.a; c.lineWidth = 2.5 * u; c.strokeRect(58 * u, 58 * u, W - 116 * u, H - 116 * u);
+    } else if (fr === 'kose') {
+      c.strokeStyle = t.p; c.lineWidth = 14 * u; c.strokeRect(32 * u, 32 * u, W - 64 * u, H - 64 * u);
+      c.strokeStyle = t.a; c.lineWidth = 2 * u; c.strokeRect(64 * u, 64 * u, W - 128 * u, H - 128 * u);
+      cornerOrn(c, 52 * u, 52 * u, 1, 1, u, t);
+      cornerOrn(c, W - 52 * u, 52 * u, -1, 1, u, t);
+      cornerOrn(c, 52 * u, H - 52 * u, 1, -1, u, t);
+      cornerOrn(c, W - 52 * u, H - 52 * u, -1, -1, u, t);
+    } else if (fr === 'klasik') {
       c.strokeStyle = t.p; c.lineWidth = 12 * u; c.strokeRect(34 * u, 34 * u, W - 68 * u, H - 68 * u);
       c.strokeStyle = t.a; c.lineWidth = 3 * u; c.strokeRect(60 * u, 60 * u, W - 120 * u, H - 120 * u);
       c.strokeStyle = t.p; c.lineWidth = 1.5 * u; c.strokeRect(72 * u, 72 * u, W - 144 * u, H - 144 * u);
@@ -19055,18 +19543,19 @@ window.marulApplyImgGen();
       [[60, 60], [W / u - 60, 60], [60, H / u - 60], [W / u - 60, H / u - 60]].forEach(function (p) { diamond(c, p[0] * u, p[1] * u, 15 * u); });
       c.fillStyle = t.p;
       [[60, 60], [W / u - 60, 60], [60, H / u - 60], [W / u - 60, H / u - 60]].forEach(function (p) { diamond(c, p[0] * u, p[1] * u, 7 * u); });
-    } else if (t.fr === 'modern') {
-      c.fillStyle = t.p; c.fillRect(0, 0, W, 56 * u); c.fillRect(0, H - 56 * u, W, 56 * u);
-      c.fillStyle = t.a; c.fillRect(0, 56 * u, W, 9 * u); c.fillRect(0, H - 65 * u, W, 9 * u);
-      c.beginPath(); c.moveTo(0, 65 * u); c.lineTo(190 * u, 65 * u); c.lineTo(0, 255 * u); c.closePath(); c.fillStyle = t.a; c.globalAlpha = .25; c.fill(); c.globalAlpha = 1;
-      c.beginPath(); c.moveTo(W, H - 65 * u); c.lineTo(W - 190 * u, H - 65 * u); c.lineTo(W, H - 255 * u); c.closePath(); c.fillStyle = t.p; c.globalAlpha = .18; c.fill(); c.globalAlpha = 1;
-      c.strokeStyle = t.p; c.globalAlpha = .55; c.lineWidth = 2 * u; c.strokeRect(80 * u, 105 * u, W - 160 * u, H - 210 * u); c.globalAlpha = 1;
+    } else if (fr === 'modern') {
+      c.fillStyle = t.p; c.fillRect(0, 0, W, 54 * u); c.fillRect(0, H - 54 * u, W, 54 * u);
+      c.fillStyle = t.a; c.fillRect(0, 54 * u, W, 9 * u); c.fillRect(0, H - 63 * u, W, 9 * u);
+      c.beginPath(); c.moveTo(0, 63 * u); c.lineTo(190 * u, 63 * u); c.lineTo(0, 253 * u); c.closePath(); c.fillStyle = t.a; c.globalAlpha = .25; c.fill(); c.globalAlpha = 1;
+      c.beginPath(); c.moveTo(W, H - 63 * u); c.lineTo(W - 190 * u, H - 63 * u); c.lineTo(W, H - 253 * u); c.closePath(); c.fillStyle = t.p; c.globalAlpha = .18; c.fill(); c.globalAlpha = 1;
+      c.strokeStyle = t.p; c.globalAlpha = .5; c.lineWidth = 2 * u; c.strokeRect(80 * u, 102 * u, W - 160 * u, H - 204 * u); c.globalAlpha = 1;
     } else {
-      c.strokeStyle = t.p; c.lineWidth = 7 * u; c.strokeRect(40 * u, 40 * u, W - 80 * u, H - 80 * u);
-      c.strokeStyle = t.a; c.lineWidth = 1.5 * u; c.strokeRect(58 * u, 58 * u, W - 116 * u, H - 116 * u);
+      c.strokeStyle = t.p; c.lineWidth = 6 * u; c.strokeRect(42 * u, 42 * u, W - 84 * u, H - 84 * u);
+      c.strokeStyle = t.a; c.lineWidth = 1.5 * u; c.strokeRect(56 * u, 56 * u, W - 112 * u, H - 112 * u);
     }
   }
   function sealDraw(c, cx, cy, r, t) {
+    c.save();
     c.fillStyle = t.p;
     [-1, 1].forEach(function (s) {
       c.beginPath(); c.moveTo(cx + s * .62 * r, cy + .5 * r); c.lineTo(cx + s * .15 * r, cy + .5 * r); c.lineTo(cx + s * .05 * r, cy + 1.75 * r); c.lineTo(cx + s * .38 * r, cy + 1.45 * r); c.lineTo(cx + s * .72 * r, cy + 1.75 * r); c.closePath(); c.fill();
@@ -19079,6 +19568,7 @@ window.marulApplyImgGen();
     c.fillStyle = t.bg; c.beginPath();
     for (var k = 0; k < 10; k++) { var ang = -Math.PI / 2 + k * Math.PI / 5, rad = (k % 2 ? .2 : .46) * r; c[k ? 'lineTo' : 'moveTo'](cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)); }
     c.closePath(); c.fill();
+    c.restore();
   }
   function wrapLines(c, txt, bw) {
     var out = [];
@@ -19092,51 +19582,117 @@ window.marulApplyImgGen();
     });
     return out;
   }
+
   function drawItem(c, it, W, H, u, v) {
+    if (it.hidden) { it._bb = null; return; }
     var cx = it.x * W, cy = it.y * H;
+    c.save();
+    c.globalAlpha = it.op != null ? it.op : 1;
+    c.translate(cx, cy);
+    if (it.rot) c.rotate(it.rot * Math.PI / 180);
+    if (it.shadow) { c.shadowColor = 'rgba(0,0,0,.32)'; c.shadowBlur = 12 * u; c.shadowOffsetX = 3 * u; c.shadowOffsetY = 4 * u; }
+
     if (it.type === 'image') {
-      if (!it.img || !it.img.complete || !it.img.naturalWidth) { it._bb = { x: cx - 40, y: cy - 40, w: 80, h: 80 }; return; }
+      if (!it.img || !it.img.complete || !it.img.naturalWidth) {
+        c.restore(); it._bb = { x: cx - 40, y: cy - 40, w: 80, h: 80 }; return;
+      }
       var w = it.w * W, h = w * it.img.naturalHeight / it.img.naturalWidth;
-      c.drawImage(it.img, cx - w / 2, cy - h / 2, w, h);
-      it._bb = { x: cx - w / 2, y: cy - h / 2, w: w, h: h }; return;
+      if (it.circle) {
+        var rad = Math.min(w, h) / 2;
+        c.save(); c.beginPath(); c.arc(0, 0, rad, 0, Math.PI * 2); c.closePath(); c.clip();
+        c.drawImage(it.img, -w / 2, -h / 2, w, h);
+        c.restore();
+        if (it.border) { c.beginPath(); c.arc(0, 0, rad, 0, Math.PI * 2); c.strokeStyle = col(it.borderCol || '@accent'); c.lineWidth = (it.lw || 4) * u; c.stroke(); }
+      } else {
+        c.drawImage(it.img, -w / 2, -h / 2, w, h);
+        if (it.border) { c.strokeStyle = col(it.borderCol || '@accent'); c.lineWidth = (it.lw || 4) * u; c.strokeRect(-w / 2, -h / 2, w, h); }
+      }
+      c.restore();
+      it._bb = { x: cx - w / 2, y: cy - h / 2, w: w, h: h };
+      return;
     }
+
+    if (it.type === 'line') {
+      var lwPx = it.w * W;
+      c.strokeStyle = col(it.color || '@accent');
+      c.lineWidth = (it.lw || 4) * u;
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-lwPx / 2, 0); c.lineTo(lwPx / 2, 0); c.stroke();
+      c.restore();
+      it._bb = { x: cx - lwPx / 2, y: cy - 16 * u, w: lwPx, h: 32 * u };
+      return;
+    }
+
     var size = it.size * u, bw = it.w * W, txt = subst(it.text, v);
+    if (it.upper) txt = txt.toLocaleUpperCase('tr-TR');
     var setF = function (s) { c.font = (it.italic ? 'italic ' : '') + (it.bold ? '700 ' : '400 ') + s + 'px ' + famStr(it.font); };
-    c.textBaseline = 'middle'; c.textAlign = it.align;
-    if ('letterSpacing' in c) c.letterSpacing = (it.sp * u) + 'px';
+    c.textBaseline = 'middle'; c.textAlign = it.align || 'center';
+    if ('letterSpacing' in c) c.letterSpacing = ((it.sp || 0) * u) + 'px';
     setF(size);
     var lines;
     if (it.fit) {
       lines = txt.split('\n'); var g = 0, mx = function () { return Math.max.apply(null, lines.map(function (l) { return c.measureText(l).width; })); };
       while (g++ < 60 && mx() > bw && size > it.size * u * .35) { size *= .96; setF(size); }
     } else lines = wrapLines(c, txt, bw);
-    var lh = size * 1.3, total = lh * lines.length, y0 = cy - total / 2 + lh / 2;
-    var ax = it.align === 'left' ? cx - bw / 2 : it.align === 'right' ? cx + bw / 2 : cx;
+    var lh = size * (it.lh || 1.3), total = lh * lines.length, y0 = -total / 2 + lh / 2;
+    var ax = it.align === 'left' ? -bw / 2 : it.align === 'right' ? bw / 2 : 0;
     c.fillStyle = col(it.color);
     var mw = 40;
-    lines.forEach(function (l, i) { c.fillText(l, ax, y0 + i * lh); mw = Math.max(mw, c.measureText(l).width); });
+    lines.forEach(function (l, i) {
+      var ly = y0 + i * lh;
+      c.fillText(l, ax, ly);
+      var tw = c.measureText(l).width;
+      mw = Math.max(mw, tw);
+      if (it.underline && tw > 2) {
+        var ux = it.align === 'left' ? ax : it.align === 'right' ? ax - tw : ax - tw / 2;
+        c.fillRect(ux, ly + size * .52, tw, Math.max(1.5, size * .06));
+      }
+    });
     if ('letterSpacing' in c) c.letterSpacing = '0px';
+    c.restore();
     var bx = it.align === 'left' ? cx - bw / 2 : it.align === 'right' ? cx + bw / 2 - mw : cx - mw / 2;
-    it._bb = { x: bx - 8, y: cy - total / 2 - 6, w: mw + 16, h: total + 12 };
+    it._bb = { x: bx - 10, y: cy - total / 2 - 8, w: mw + 20, h: total + 16 };
   }
+
   function paint(c, W, H, exp, v) {
     var t = th(), u = Math.min(W, H) / 1240;
     c.clearRect(0, 0, W, H);
-    if (S.bgImg && S.bgImg.complete && S.bgImg.naturalWidth) { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.drawImage(S.bgImg, 0, 0, W, H); } else frame(c, W, H, t);
+    if (S.bgImg && S.bgImg.complete && S.bgImg.naturalWidth) {
+      c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+      c.save(); c.globalAlpha = S.bgOp != null ? S.bgOp : 1;
+      c.drawImage(S.bgImg, 0, 0, W, H);
+      c.restore();
+    } else frame(c, W, H, t);
     if (S.seal) sealDraw(c, W / 2, H * .775, 62 * u, t);
     S.items.forEach(function (it) { drawItem(c, it, W, H, u, v); });
+
     if (!exp) {
-      var s = S.items.filter(function (i) { return i.id === S.sel; })[0];
-      if (s && s._bb) { c.save(); c.setLineDash([10 * u, 7 * u]); c.lineWidth = 3 * u; c.strokeStyle = IS_FORUM ? '#bd1402' : '#1565c0'; c.strokeRect(s._bb.x, s._bb.y, s._bb.w, s._bb.h); c.restore(); }
+      if (S.snapX) { c.save(); c.strokeStyle = '#38bdf8'; c.lineWidth = 2 * u; c.setLineDash([8 * u, 6 * u]); c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, H); c.stroke(); c.restore(); }
+      if (S.snapY) { c.save(); c.strokeStyle = '#38bdf8'; c.lineWidth = 2 * u; c.setLineDash([8 * u, 6 * u]); c.beginPath(); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke(); c.restore(); }
+      var s = selItem();
+      if (s && s._bb) {
+        c.save();
+        c.setLineDash([10 * u, 6 * u]); c.lineWidth = 3 * u; c.strokeStyle = '#0284c7';
+        c.strokeRect(s._bb.x, s._bb.y, s._bb.w, s._bb.h);
+        c.setLineDash([]);
+        var hr = 11 * u, hx = s._bb.x + s._bb.w, hy = s._bb.y + s._bb.h;
+        c.fillStyle = '#0284c7'; c.strokeStyle = '#fff'; c.lineWidth = 2.5 * u;
+        c.beginPath(); c.arc(hx, hy, hr, 0, Math.PI * 2); c.fill(); c.stroke();
+        s._rh = { x: hx, y: hy, r: hr * 1.8 };
+        c.restore();
+      }
     }
   }
+
   var cv = $('ce-cv'), cx0 = cv.getContext('2d');
   function render() {
-    if (cv.width !== S.W) cv.width = S.W; if (cv.height !== S.H) cv.height = S.H;
-    paint(cx0, S.W, S.H, false, vars(curName()));
+    if (cv.width !== S.W) cv.width = S.W;
+    if (cv.height !== S.H) cv.height = S.H;
+    paint(cx0, S.W, S.H, false, vars(curName(), S.pv));
     var n = names();
     $('ce-pv').textContent = n.length ? ('Önizleme: ' + curName() + ' (' + (S.pv + 1) + '/' + n.length + ')') : 'Önizleme: örnek ad';
     $('ce-prev').style.visibility = $('ce-next').style.visibility = n.length > 1 ? 'visible' : 'hidden';
+    renderLayers();
   }
 
   /* ---------- yazı tipleri ---------- */
@@ -19144,21 +19700,32 @@ window.marulApplyImgGen();
   function ensureFonts() {
     if (fontsP) return fontsP;
     try {
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = GF; document.head.appendChild(l);
+      if (!document.querySelector('link[data-ce-fonts]')) {
+        var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = GF; l.setAttribute('data-ce-fonts', '1');
+        document.head.appendChild(l);
+      }
       var loads = [];
-      Object.keys(FONTS).forEach(function (f) { ['400', '700'].forEach(function (w) { loads.push(document.fonts.load(w + ' 40px "' + f + '"', 'AğüşıİöçĞÜŞÖÇ')); }); loads.push(document.fonts.load('italic 400 40px "' + f + '"', 'AğüşıİöçĞÜŞÖÇ')); });
-      fontsP = Promise.race([Promise.all(loads.map(function (p) { return p.catch(function () { }); })), new Promise(function (r) { setTimeout(r, 6000); })]);
+      Object.keys(FONTS).forEach(function (f) {
+        if (/^(Georgia|Arial|Courier New)$/.test(f)) return;
+        loads.push(document.fonts.load('400 40px "' + f + '"', 'AğüşıİöçĞÜŞÖÇ').catch(function () {}));
+        loads.push(document.fonts.load('700 40px "' + f + '"', 'AğüşıİöçĞÜŞÖÇ').catch(function () {}));
+      });
+      fontsP = Promise.race([Promise.all(loads), new Promise(function (r) { setTimeout(r, 5000); })]);
     } catch (e) { fontsP = Promise.resolve(); }
     return fontsP;
   }
 
-  /* ---------- görsel yükleme ---------- */
+  /* ---------- görsel yardımcıları ---------- */
   function readDataURL(f) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = function () { rej(new Error('Dosya okunamadı')); }; r.readAsDataURL(f); }); }
-  function loadImage(src) { return new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { rej(new Error('Resim açılamadı')); }; i.src = src; }); }
+  function loadImage(src) { return new Promise(function (res, rej) { var i = new Image(); i.crossOrigin = 'anonymous'; i.onload = function () { res(i); }; i.onerror = function () { rej(new Error('Resim açılamadı')); }; i.src = src; }); }
+  function urlToDataURL(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error('Bulunamadı'); return r.blob(); }).then(readDataURL);
+  }
   function downscale(img, maxSide, type, q) {
     var k = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
-    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
-    var x = c.getContext('2d'); x.fillStyle = '#fff'; if (type === 'image/jpeg') x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    var x = c.getContext('2d'); if (type === 'image/jpeg') { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
+    x.drawImage(img, 0, 0, c.width, c.height);
     return c.toDataURL(type, q);
   }
   function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('Kütüphane yüklenemedi')); }; document.head.appendChild(s); }); }
@@ -19169,49 +19736,85 @@ window.marulApplyImgGen();
     }).then(function (buf) { return window.pdfjsLib.getDocument({ data: buf }).promise; })
       .then(function (pdf) { return pdf.getPage(1); })
       .then(function (page) {
-        var v0 = page.getViewport({ scale: 1 }), sc = 2000 / Math.max(v0.width, v0.height), vp = page.getViewport({ scale: sc });
+        var v0 = page.getViewport({ scale: 1 }), sc = 1800 / Math.max(v0.width, v0.height), vp = page.getViewport({ scale: sc });
         var c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
         var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-        return page.render({ canvasContext: x, viewport: vp }).promise.then(function () { return c.toDataURL('image/jpeg', .9); });
+        return page.render({ canvasContext: x, viewport: vp }).promise.then(function () { return c.toDataURL('image/jpeg', .85); });
       });
   }
 
-  function msg(t, bad) { var m = $('ce-msg'); m.textContent = t || ''; m.style.color = bad ? '#b91c1c' : '#166534'; if (t) { clearTimeout(msg._t); msg._t = setTimeout(function () { if (m.textContent === t) m.textContent = ''; }, 9000); } }
+  function msg(t, bad) {
+    var m = $('ce-msg'); m.textContent = t || '';
+    m.style.background = t ? (bad ? 'rgba(255,235,238,.92)' : 'rgba(232,245,233,.92)') : 'transparent';
+    m.style.color = bad ? '#b71c1c' : '#1b5e20';
+    m.style.boxShadow = t ? '0 2px 8px rgba(0,0,0,.08)' : 'none';
+    if (t) { clearTimeout(msg._t); msg._t = setTimeout(function () { if (m.textContent === t) { m.textContent = ''; m.style.background = 'transparent'; m.style.boxShadow = 'none'; } }, 8000); }
+  }
 
   function setBg(dataUrl) {
     return loadImage(dataUrl).then(function (img) {
       S.bgImg = img; S.bgSrc = dataUrl;
       var long = 1754, r = img.naturalWidth / img.naturalHeight;
       if (r >= 1) { S.W = long; S.H = Math.round(long / r); } else { S.H = long; S.W = Math.round(long * r); }
-      $('ce-orient').value = 'custom'; $('ce-rm-bg').style.display = '';
+      $('ce-orient').value = 'custom'; $('ce-rm-bg').style.display = ''; $('ce-bg-opts').style.display = '';
       render();
     });
   }
-  function clearBg() { S.bgImg = null; S.bgSrc = ''; $('ce-rm-bg').style.display = 'none'; if ($('ce-orient').value === 'custom') { $('ce-orient').value = 'land'; S.W = 1754; S.H = 1240; } render(); }
+  function clearBg() {
+    pushUndo();
+    S.bgImg = null; S.bgSrc = ''; $('ce-rm-bg').style.display = 'none'; $('ce-bg-opts').style.display = 'none';
+    if ($('ce-orient').value === 'custom') { $('ce-orient').value = 'land'; S.W = 1754; S.H = 1240; }
+    render();
+  }
 
-  function addImageItem(src, w) {
+  function addImageItem(src, w, extra) {
     return loadImage(src).then(function (img) {
-      var it = T({ type: 'image', src: src, x: .5, y: .5, w: w || .16 }); it.img = img; S.items.push(it); S.sel = it.id; S.dirty = true; refreshSel(); render();
+      pushUndo();
+      var it = T(Object.assign({ type: 'image', src: src, x: .5, y: .5, w: w || .15 }, extra || {}));
+      it.img = img; S.items.push(it); S.sel = it.id; S.dirty = true; refreshSel(); render();
     });
   }
-  function rehydrate(it) { if (it.type === 'image' && it.src) { it.img = new Image(); it.img.onload = render; it.img.src = it.src; } }
+  function rehydrate(it) { if (it.type === 'image' && it.src) { it.img = new Image(); it.img.crossOrigin = 'anonymous'; it.img.onload = render; it.img.src = it.src; } }
 
-  /* ---------- seçili öğe paneli ---------- */
-  function selItem() { return S.items.filter(function (i) { return i.id === S.sel; })[0]; }
+  /* ---------- seçili öğe & katmanlar ---------- */
+  function selItem() { return S.items.filter(function (i) { return i.id === S.sel; })[0] || null; }
   function hex(c) { c = col(c); if (/^#[0-9a-f]{6}$/i.test(c)) return c; return '#000000'; }
   function refreshSel() {
     var it = selItem(), box = $('ce-sel-box');
-    $('ce-sel-none').style.display = it ? 'none' : ''; box.style.display = it ? 'flex' : 'none';
-    if (!it) return;
-    var isT = it.type === 'text';
+    $('ce-sel-none').style.display = it ? 'none' : '';
+    box.style.display = it ? 'flex' : 'none';
+    $('ce-sel-type').textContent = it ? (it.type === 'text' ? 'Metin' : it.type === 'line' ? 'Çizgi' : 'Görsel') : '';
+    if (!it) { renderLayers(); return; }
+    var isT = it.type === 'text', isI = it.type === 'image', isL = it.type === 'line';
     Array.prototype.forEach.call(box.querySelectorAll('.ce-txt'), function (e) { e.style.display = isT ? '' : 'none'; });
-    $('ce-w-lbl').textContent = isT ? 'Kutu genişliği' : 'Resim genişliği';
+    Array.prototype.forEach.call(box.querySelectorAll('.ce-img'), function (e) { e.style.display = isI ? '' : 'none'; });
+    Array.prototype.forEach.call(box.querySelectorAll('.ce-line'), function (e) { e.style.display = isL ? '' : 'none'; });
+    $('ce-w-lbl').textContent = isT ? 'Kutu Genişliği' : isL ? 'Çizgi Uzunluğu' : 'Görsel Genişliği';
     if (isT) {
-      $('ce-s-text').value = it.text; $('ce-s-font').value = it.font; $('ce-s-size').value = it.size; $('ce-v-size').textContent = it.size;
-      $('ce-s-color').value = hex(it.color); $('ce-s-sp').value = it.sp; $('ce-v-sp').textContent = it.sp; $('ce-s-al').value = it.align;
-      $('ce-s-b').className = 'ce-btn' + (it.bold ? ' on' : ''); $('ce-s-i').className = 'ce-btn' + (it.italic ? ' on' : '');
+      $('ce-s-text').value = it.text;
+      $('ce-s-font').value = FONTS[it.font] ? it.font : 'Montserrat';
+      $('ce-s-size').value = it.size; $('ce-v-size').textContent = it.size;
+      $('ce-s-color').value = hex(it.color);
+      $('ce-s-sp').value = it.sp || 0; $('ce-v-sp').textContent = it.sp || 0;
+      $('ce-s-lh').value = it.lh || 1.3; $('ce-v-lh').textContent = (it.lh || 1.3).toFixed(2);
+      $('ce-s-al').value = it.align || 'center';
+      $('ce-s-b').className = 'ce-btn sm' + (it.bold ? ' on' : '');
+      $('ce-s-i').className = 'ce-btn sm' + (it.italic ? ' on' : '');
+      $('ce-s-u').className = 'ce-btn sm' + (it.underline ? ' on' : '');
+      $('ce-s-up').className = 'ce-btn sm' + (it.upper ? ' on' : '');
+    } else if (isI) {
+      $('ce-s-circle').className = 'ce-btn sm' + (it.circle ? ' on' : '');
+      $('ce-s-border').className = 'ce-btn sm' + (it.border ? ' on' : '');
+      $('ce-s-bcol').value = hex(it.borderCol || '@accent');
+    } else if (isL) {
+      $('ce-s-lcol').value = hex(it.color || '@accent');
+      $('ce-s-lw').value = it.lw || 4; $('ce-v-lw').textContent = (it.lw || 4) + 'px';
     }
+    $('ce-s-op').value = Math.round((it.op != null ? it.op : 1) * 100); $('ce-v-op').textContent = Math.round((it.op != null ? it.op : 1) * 100) + '%';
+    $('ce-s-rot').value = it.rot || 0; $('ce-v-rot').textContent = (it.rot || 0) + '°';
+    $('ce-s-sh').className = 'ce-btn sm' + (it.shadow ? ' on' : '');
     syncPos();
+    renderLayers();
   }
   function syncPos() {
     var it = selItem(); if (!it) return;
@@ -19219,32 +19822,74 @@ window.marulApplyImgGen();
     $('ce-s-x').value = (it.x * 100).toFixed(1); $('ce-v-x').textContent = Math.round(it.x * 100) + '%';
     $('ce-s-y').value = (it.y * 100).toFixed(1); $('ce-v-y').textContent = Math.round(it.y * 100) + '%';
   }
-  function upd(fn) { var it = selItem(); if (!it) return; fn(it); S.dirty = true; render(); }
+  function upd(fn, noUndo) { var it = selItem(); if (!it) return; if (!noUndo) pushUndo(); fn(it); S.dirty = true; render(); }
 
-  /* ---------- sürükleme ---------- */
+  function renderLayers() {
+    var box = $('ce-layers'); if (!box) return;
+    $('ce-lay-cnt').textContent = S.items.length;
+    box.innerHTML = '';
+    for (var i = S.items.length - 1; i >= 0; i--) {
+      (function (it) {
+        var row = document.createElement('div');
+        row.className = 'ce-layer' + (it.id === S.sel ? ' on' : '');
+        var ico = it.type === 'image' ? '🖼️' : it.type === 'line' ? '➖' : '🔤';
+        var lbl = it.type === 'text' ? (it.text || 'Metin').replace(/\n/g, ' ') : (it.type === 'line' ? 'Dekoratif Çizgi' : 'Görsel / İmza');
+        row.innerHTML = '<span>' + ico + '</span><span class="l-txt"></span><button type="button" title="Gizle/Göster">' + (it.hidden ? '🙈' : '👁️') + '</button>';
+        row.querySelector('.l-txt').textContent = lbl.slice(0, 28);
+        row.onclick = function () { S.sel = it.id; refreshSel(); render(); };
+        row.querySelector('button').onclick = function (ev) { ev.stopPropagation(); pushUndo(); it.hidden = !it.hidden; render(); };
+        box.appendChild(row);
+      })(S.items[i]);
+    }
+  }
+
+  /* ---------- sürükleme & köşe boyutlandırma ---------- */
   function pos(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * S.W / r.width, y: (e.clientY - r.top) * S.H / r.height }; }
   function hit(p) { for (var i = S.items.length - 1; i >= 0; i--) { var b = S.items[i]._bb; if (b && p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h) return S.items[i]; } return null; }
   cv.addEventListener('pointerdown', function (e) {
-    var p = pos(e), it = hit(p);
-    S.sel = it ? it.id : null; S.drag = it ? { dx: p.x - it.x * S.W, dy: p.y - it.y * S.H } : null;
-    if (it) { try { cv.setPointerCapture(e.pointerId); } catch (x) { } }
+    var p = pos(e), cur = selItem();
+    if (cur && cur._rh && Math.hypot(p.x - cur._rh.x, p.y - cur._rh.y) <= cur._rh.r) {
+      pushUndo();
+      S.resize = { startX: p.x, startW: cur.w, startSize: cur.size };
+      try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+      return;
+    }
+    var it = hit(p);
+    S.sel = it ? it.id : null;
+    if (it) { pushUndo(); S.drag = { dx: p.x - it.x * S.W, dy: p.y - it.y * S.H }; try { cv.setPointerCapture(e.pointerId); } catch (x) {} }
+    else S.drag = null;
     refreshSel(); render();
   });
   cv.addEventListener('pointermove', function (e) {
-    if (!S.drag) return; var it = selItem(); if (!it) return; var p = pos(e);
+    var p = pos(e), it = selItem();
+    if (S.resize && it) {
+      var dx = (p.x - S.resize.startX) / S.W;
+      it.w = Math.max(0.04, Math.min(1, S.resize.startW + dx * 2));
+      if (it.type === 'text' && !it.fit) it.size = Math.max(10, Math.min(320, Math.round(S.resize.startSize * (it.w / S.resize.startW))));
+      S.dirty = true; refreshSel(); render(); return;
+    }
+    if (!S.drag || !it) {
+      if (it && it._rh && Math.hypot(p.x - it._rh.x, p.y - it._rh.y) <= it._rh.r) cv.style.cursor = 'nwse-resize';
+      else cv.style.cursor = hit(p) ? 'move' : 'default';
+      return;
+    }
     var nx = (p.x - S.drag.dx) / S.W, ny = (p.y - S.drag.dy) / S.H;
-    if (Math.abs(nx - .5) * S.W < 10) nx = .5;
-    it.x = Math.max(0, Math.min(1, nx)); it.y = Math.max(0, Math.min(1, ny)); S.dirty = true; syncPos(); render();
+    S.snapX = Math.abs(nx - .5) * S.W < 14;
+    S.snapY = Math.abs(ny - .5) * S.H < 14;
+    if (S.snapX) nx = .5;
+    if (S.snapY) ny = .5;
+    it.x = Math.max(0, Math.min(1, nx)); it.y = Math.max(0, Math.min(1, ny));
+    S.dirty = true; syncPos(); render();
   });
-  var endDrag = function () { S.drag = null; };
+  var endDrag = function () { S.drag = null; S.resize = null; S.snapX = false; S.snapY = false; render(); };
   cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
 
   /* ---------- dışa aktarma ---------- */
-  function makeCanvas(nm) { var c = document.createElement('canvas'); c.width = S.W; c.height = S.H; paint(c.getContext('2d'), S.W, S.H, true, vars(nm)); return c; }
+  function makeCanvas(nm, idx) { var c = document.createElement('canvas'); c.width = S.W; c.height = S.H; paint(c.getContext('2d'), S.W, S.H, true, vars(nm, idx)); return c; }
   function toBlob(c, type, q) {
     return new Promise(function (res) {
       try { c.toBlob(function (b) { res(b); }, type, q); }
-      catch (e) { msg('⚠️ Tarayıcı güvenliği nedeniyle görsel dışa aktarılamadı (panel logosu gibi dış kaynaklı bir resim olabilir). Logoyu kaldırıp kendi bilgisayarınızdan yükleyin.', true); res(null); }
+      catch (e) { msg('⚠️ Tarayıcı güvenliği nedeniyle dışa aktarılamadı; görseli dosya olarak yükleyip tekrar deneyin.', true); res(null); }
     });
   }
   function dl(blob, fname) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
@@ -19275,11 +19920,11 @@ window.marulApplyImgGen();
     return new Blob(parts, { type: 'application/pdf' });
   }
 
-  function busy(on) { ['ce-b-docs', 'ce-b-png', 'ce-b-pdf', 'ce-b-zip'].forEach(function (id) { $(id).disabled = on; $(id).style.opacity = on ? .55 : 1; }); }
+  function busy(on) { ['ce-b-docs', 'ce-b-png', 'ce-b-pdf', 'ce-b-zip', 'ce-b-cloud-save'].forEach(function (id) { if ($(id)) $(id).disabled = on; }); }
   function kindName() { return PRESET_NAMES[S.preset] || 'Sertifika'; }
 
   async function exPNG() {
-    busy(true); try { await ensureFonts(); var nm = curName(), b = await toBlob(makeCanvas(nm), 'image/png'); if (b) { dl(b, safe(kindName() + '_' + nm) + '.png'); msg('✅ PNG indirildi.'); } } finally { busy(false); }
+    busy(true); try { await ensureFonts(); var nm = curName(), b = await toBlob(makeCanvas(nm, S.pv), 'image/png'); if (b) { dl(b, safe(kindName() + '_' + nm) + '.png'); msg('✅ PNG indirildi.'); } } finally { busy(false); }
   }
   async function exPDF() {
     busy(true);
@@ -19287,7 +19932,7 @@ window.marulApplyImgGen();
       await ensureFonts(); var ns = allNames(), pages = [];
       for (var i = 0; i < ns.length; i++) {
         msg('PDF hazırlanıyor… ' + (i + 1) + '/' + ns.length); await tick();
-        var b = await toBlob(makeCanvas(ns[i]), 'image/jpeg', .93); if (!b) return;
+        var b = await toBlob(makeCanvas(ns[i], i), 'image/jpeg', .93); if (!b) return;
         pages.push(new Uint8Array(await b.arrayBuffer()));
       }
       dl(buildPDF(pages, S.W, S.H), safe(kindName() + (ns.length > 1 ? '_toplu' : '_' + ns[0])) + '.pdf'); msg('✅ PDF indirildi (' + ns.length + ' sayfa).');
@@ -19300,7 +19945,7 @@ window.marulApplyImgGen();
       await ensureFonts(); var ns = allNames(), z = new window.JSZip();
       for (var i = 0; i < ns.length; i++) {
         msg('ZIP hazırlanıyor… ' + (i + 1) + '/' + ns.length); await tick();
-        var b = await toBlob(makeCanvas(ns[i]), 'image/png'); if (!b) return;
+        var b = await toBlob(makeCanvas(ns[i], i), 'image/png'); if (!b) return;
         z.file((i + 1) + '_' + safe(ns[i]) + '.png', b);
       }
       dl(await z.generateAsync({ type: 'blob' }), safe(kindName()) + '_toplu.zip'); msg('✅ ZIP indirildi (' + ns.length + ' sertifika).');
@@ -19309,12 +19954,11 @@ window.marulApplyImgGen();
   async function toDocs() {
     busy(true);
     try {
-      await ensureFonts(); var nm = curName(), b = await toBlob(makeCanvas(nm), 'image/jpeg', .92); if (!b) return;
+      await ensureFonts(); var nm = curName(), b = await toBlob(makeCanvas(nm, S.pv), 'image/jpeg', .92); if (!b) return;
       var file = new File([b], 'Sertifika - ' + nm + '.jpg', { type: 'image/jpeg' }), title = kindName() + ' – ' + nm;
-      var ok = false;
-      closeOv();
+      var ok = false; closeOv();
       if (IS_FORUM) {
-        var nb = $('bd-new-btn'); if (nb) { nb.click(); }
+        var nb = $('bd-new-btn'); if (nb) nb.click();
         await new Promise(function (r) { setTimeout(r, 80); });
         var form = $('bd-form');
         if (form && form.style.display !== 'none') {
@@ -19329,23 +19973,186 @@ window.marulApplyImgGen();
         var dt2 = new DataTransfer(); dt2.items.add(file); $('bg-dosya').files = dt2.files; $('bg-dosya').dispatchEvent(new Event('change', { bubbles: true }));
         $('bg-ad').scrollIntoView({ behavior: 'smooth', block: 'center' }); ok = true;
       }
-      if (!ok) { dl(b, safe(title) + '.jpg'); alert('Belge formu açılamadı; sertifika bilgisayarınıza indirildi. Belgeler sekmesinden yükleyebilirsiniz.'); }
+      if (!ok) { dl(b, safe(title) + '.jpg'); alert('Belge formu açılamadı; sertifika bilgisayarınıza indirildi.'); }
       else alert('Sertifika Belgeler formuna eklendi. Bilgileri kontrol edip "Kaydet" butonuna basın.');
     } finally { busy(false); }
   }
 
-  /* ---------- kayıtlı şablonlar ---------- */
+  /* ---------- şablon snapshot & Firebase senkronizasyonu ---------- */
+  function snapshot(keepUndo) {
+    return {
+      W: S.W, H: S.H, theme: S.theme, frame: S.frame, preset: S.preset, seal: S.seal,
+      bgSrc: S.bgSrc, bgOp: S.bgOp, orient: $('ce-orient').value,
+      items: S.items.map(function (i) { var o = Object.assign({}, i); delete o.img; delete o._bb; delete o._rh; return o; })
+    };
+  }
+  function restore(d, fromUndo) {
+    if (!fromUndo) pushUndo();
+    S.W = d.W || 1754; S.H = d.H || 1240; S.theme = d.theme != null ? d.theme : 0; S.frame = d.frame || 'auto';
+    S.preset = d.preset || 'katilim'; S.seal = !!d.seal; S.bgOp = d.bgOp != null ? d.bgOp : 1; S.sel = null;
+    S.items = (d.items || []).map(function (i) { var c = Object.assign({}, i, { id: ++uid }); rehydrate(c); return c; });
+    $('ce-theme').value = S.theme; $('ce-frame').value = S.frame; $('ce-preset').value = S.preset; $('ce-seal').checked = S.seal;
+    $('ce-bg-op').value = Math.round(S.bgOp * 100); $('ce-v-bgop').textContent = Math.round(S.bgOp * 100) + '%';
+    if (d.bgSrc) {
+      loadImage(d.bgSrc).then(function (img) { S.bgImg = img; S.bgSrc = d.bgSrc; $('ce-rm-bg').style.display = ''; $('ce-bg-opts').style.display = ''; $('ce-orient').value = d.orient || 'custom'; render(); });
+    } else {
+      S.bgImg = null; S.bgSrc = ''; $('ce-rm-bg').style.display = 'none'; $('ce-bg-opts').style.display = 'none';
+      $('ce-orient').value = d.orient === 'port' ? 'port' : d.orient === 'kare' ? 'kare' : 'land';
+    }
+    S.dirty = false; refreshSel(); render();
+  }
+
+  async function saveTemplateToFirebase() {
+    if (!window.db || !window.addDoc || !window.collection) {
+      return msg('❌ Firebase bağlantısı henüz hazır değil.', true);
+    }
+    var defName = kindName() + ' – ' + (S.bgSrc ? 'Özel Şablon' : THEMES[S.theme].n);
+    var name = prompt('Tüm kulüp üyelerinin göreceği şablon adı:', defName);
+    if (!name || !name.trim()) return;
+    busy(true);
+    try {
+      msg('☁️ Şablon Firebase\'e kaydediliyor…');
+      var data = snapshot();
+      var testSize = JSON.stringify(data).length;
+      if (testSize > 850000 && data.bgSrc && S.bgImg) {
+        data.bgSrc = downscale(S.bgImg, 1350, 'image/jpeg', .72);
+        testSize = JSON.stringify(data).length;
+      }
+      if (testSize > 950000) {
+        msg('❌ Şablon görselleri 1 MB Firestore sınırını aşıyor. Daha küçük görsel kullanın.', true);
+        return;
+      }
+      var author = sessionStorage.getItem('currentUser') || 'Kullanıcı';
+      var authorEmail = (sessionStorage.getItem('currentEmail') || '').toLowerCase();
+      await window.addDoc(window.collection(window.db, 'cert_templates'), {
+        name: name.trim().slice(0, 70),
+        author: author,
+        authorEmail: authorEmail,
+        hasBg: !!data.bgSrc,
+        themeName: data.bgSrc ? 'Özel Arka Plan' : THEMES[S.theme].n,
+        createdAt: Date.now(),
+        data: data
+      });
+      msg('✅ Şablon Firebase\'e kaydedildi! Artık herkes kullanabilir.');
+    } catch (e) {
+      msg('❌ Firebase kayıt hatası: ' + (e.message || e), true);
+    } finally { busy(false); }
+  }
+
+  function renderCloudList() {
+    var box = $('ce-cloud-list'); if (!box) return;
+    $('ce-cloud-cnt').textContent = cloudTemplates.length + ' şablon';
+    if (!cloudTemplates.length) {
+      box.innerHTML = '<div class="ce-hint">Henüz Firebase\'e kaydedilmiş ortak şablon yok. İlk şablonu yukarıdaki butonla kaydedebilirsiniz.</div>';
+      return;
+    }
+    var isAdmin = sessionStorage.getItem('currentRole') === 'admin';
+    var myEmail = (sessionStorage.getItem('currentEmail') || '').toLowerCase();
+    box.innerHTML = '';
+    cloudTemplates.forEach(function (tpl) {
+      var card = document.createElement('div'); card.className = 'ce-tpl-card';
+      var dt = tpl.createdAt ? new Date(tpl.createdAt).toLocaleDateString('tr-TR') : '';
+      var canDel = isAdmin || (myEmail && tpl.authorEmail === myEmail);
+      card.innerHTML =
+        '<div class="t-head"><span class="t-name"></span><span class="t-badge"></span></div>' +
+        '<div class="t-meta"></div>' +
+        '<div class="ce-row"><button type="button" class="ce-btn sm pri">📂 Şablonu Yükle</button>' + (canDel ? '<button type="button" class="ce-btn sm red">🗑 Sil</button>' : '') + '</div>';
+      card.querySelector('.t-name').textContent = tpl.name || 'Şablon';
+      card.querySelector('.t-badge').textContent = tpl.hasBg ? '🖼️ Özel' : '🎨 Tema';
+      card.querySelector('.t-meta').textContent = '👤 ' + (tpl.author || 'Üye') + (dt ? ' · ' + dt : '');
+      card.querySelector('.pri').onclick = function () { if (tpl.data) { restore(JSON.parse(JSON.stringify(tpl.data))); msg('✅ "' + tpl.name + '" yüklendi.'); } };
+      var delBtn = card.querySelector('.red');
+      if (delBtn) {
+        delBtn.onclick = async function () {
+          if (!confirm('"' + tpl.name + '" ortak şablonunu Firebase\'den silmek istiyor musunuz?')) return;
+          try { await window.deleteDoc(window.doc(window.db, 'cert_templates', tpl.id)); msg('🗑️ Şablon silindi.'); }
+          catch (e) { msg('❌ Silinemedi: ' + (e.message || e), true); }
+        };
+      }
+      box.appendChild(card);
+    });
+  }
+
+  function startCloudSync() {
+    if (cloudUnsub || !window.db || !window.onSnapshot || !window.collection) return;
+    try {
+      cloudUnsub = window.onSnapshot(window.collection(window.db, 'cert_templates'), function (snap) {
+        var list = [];
+        snap.forEach(function (d) { list.push(Object.assign({ id: d.id }, d.data())); });
+        list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+        cloudTemplates = list;
+        renderCloudList();
+      }, function (err) {
+        var box = $('ce-cloud-list');
+        if (box) box.innerHTML = '<div class="ce-hint" style="color:#b91c1c">Şablonlar okunamadı: ' + (err.message || err) + '</div>';
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- yerel eski şablonlar (geriye dönük) ---------- */
   var TK = 'bkvCertTplV1';
   function tplList() { try { return JSON.parse(localStorage.getItem(TK) || '[]'); } catch (e) { return []; } }
-  function fillSaved() { var l = tplList(), s = $('ce-saved'); s.innerHTML = l.length ? l.map(function (t, i) { return '<option value="' + i + '">' + String(t.n).replace(/</g, '&lt;') + '</option>'; }).join('') : '<option value="">(kayıtlı şablon yok)</option>'; }
-  function snapshot() { return { W: S.W, H: S.H, theme: S.theme, preset: S.preset, seal: S.seal, bgSrc: S.bgSrc, orient: $('ce-orient').value, items: S.items.map(function (i) { var o = Object.assign({}, i); delete o.img; delete o._bb; return o; }) }; }
-  function restore(d) {
-    S.W = d.W; S.H = d.H; S.theme = d.theme; S.preset = d.preset || 'katilim'; S.seal = !!d.seal; S.sel = null;
-    S.items = d.items.map(function (i) { i.id = ++uid; rehydrate(i); return i; });
-    $('ce-theme').value = S.theme; $('ce-preset').value = S.preset; $('ce-seal').checked = S.seal;
-    if (d.bgSrc) { loadImage(d.bgSrc).then(function (img) { S.bgImg = img; S.bgSrc = d.bgSrc; $('ce-rm-bg').style.display = ''; $('ce-orient').value = d.orient || 'custom'; render(); }); }
-    else { S.bgImg = null; S.bgSrc = ''; $('ce-rm-bg').style.display = 'none'; $('ce-orient').value = d.orient === 'port' ? 'port' : 'land'; }
-    S.dirty = false; refreshSel(); render();
+  function fillSaved() {
+    var l = tplList(), box = $('ce-local-box'), s = $('ce-saved');
+    if (!l.length) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    s.innerHTML = l.map(function (t, i) { return '<option value="' + i + '">' + String(t.n).replace(/</g, '&lt;') + '</option>'; }).join('');
+  }
+
+  /* ---------- İMZA STÜDYOSU MODALI ---------- */
+  var sigMode = 'draw', sigStrokes = [], sigCur = null, sigDrawing = false;
+  var sigPad = $('ce-sig-pad'), sigCtx = sigPad ? sigPad.getContext('2d') : null;
+  function redrawSigPad() {
+    if (!sigCtx) return;
+    sigCtx.clearRect(0, 0, sigPad.width, sigPad.height);
+    sigStrokes.forEach(function (st) {
+      if (st.pts.length < 2) return;
+      sigCtx.strokeStyle = st.col; sigCtx.lineWidth = st.sz; sigCtx.lineCap = 'round'; sigCtx.lineJoin = 'round';
+      sigCtx.beginPath(); sigCtx.moveTo(st.pts[0].x, st.pts[0].y);
+      for (var i = 1; i < st.pts.length - 1; i++) {
+        var mx = (st.pts[i].x + st.pts[i + 1].x) / 2, my = (st.pts[i].y + st.pts[i + 1].y) / 2;
+        sigCtx.quadraticCurveTo(st.pts[i].x, st.pts[i].y, mx, my);
+      }
+      sigCtx.lineTo(st.pts[st.pts.length - 1].x, st.pts[st.pts.length - 1].y);
+      sigCtx.stroke();
+    });
+  }
+  function sigPos(e) { var r = sigPad.getBoundingClientRect(); return { x: (e.clientX - r.left) * sigPad.width / r.width, y: (e.clientY - r.top) * sigPad.height / r.height }; }
+  if (sigPad) {
+    sigPad.addEventListener('pointerdown', function (e) {
+      sigDrawing = true;
+      sigCur = { col: $('ce-sig-col').value, sz: +$('ce-sig-sz').value, pts: [sigPos(e)] };
+      sigStrokes.push(sigCur);
+      try { sigPad.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    sigPad.addEventListener('pointermove', function (e) {
+      if (!sigDrawing || !sigCur) return;
+      sigCur.pts.push(sigPos(e)); redrawSigPad();
+    });
+    var sigStop = function () { sigDrawing = false; sigCur = null; };
+    sigPad.addEventListener('pointerup', sigStop); sigPad.addEventListener('pointercancel', sigStop);
+  }
+  function updateSigTypePv() {
+    var pv = $('ce-sig-type-pv'), nm = ($('ce-sig-name').value || '').trim() || 'İmza Önizleme', fn = $('ce-sig-font').value;
+    pv.textContent = nm; pv.style.fontFamily = '"' + fn + '",cursive'; pv.style.color = $('ce-sig-col').value;
+  }
+  function trimCanvasToDataURL(srcCanvas) {
+    var w = srcCanvas.width, h = srcCanvas.height, ctx = srcCanvas.getContext('2d');
+    var imgData = ctx.getImageData(0, 0, w, h).data;
+    var minX = w, minY = h, maxX = -1, maxY = -1;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        if (imgData[(y * w + x) * 4 + 3] > 5) {
+          if (x < minX) minX = x; if (x > maxX) maxX = x;
+          if (y < minY) minY = y; if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < minX) return null;
+    var pad = 12, cw = maxX - minX + 1 + pad * 2, ch = maxY - minY + 1 + pad * 2;
+    var out = document.createElement('canvas'); out.width = cw; out.height = ch;
+    out.getContext('2d').drawImage(srcCanvas, minX, minY, maxX - minX + 1, maxY - minY + 1, pad, pad, maxX - minX + 1, maxY - minY + 1);
+    return out.toDataURL('image/png');
   }
 
   /* ---------- kurulum ---------- */
@@ -19354,29 +20161,50 @@ window.marulApplyImgGen();
     if (inited) return; inited = true;
     $('ce-theme').innerHTML = THEMES.map(function (t, i) { return '<option value="' + i + '">' + t.n + '</option>'; }).join('');
     $('ce-theme').value = S.theme;
-    $('ce-s-font').innerHTML = Object.keys(FONTS).map(function (f) { return '<option>' + f + '</option>'; }).join('');
-    var meta = {}; try { meta = JSON.parse(localStorage.getItem('bkvCertMeta') || '{}'); } catch (e) { }
-    $('ce-event').value = meta.event || DEF_EVENT; $('ce-club').value = meta.club || ORG; $('ce-rank').value = meta.rank || '';
+    $('ce-s-font').innerHTML = Object.keys(FONTS).map(function (f) { return '<option value="' + f + '" style="font-family:\'' + f + '\'">' + f + '</option>'; }).join('');
+    var meta = {}; try { meta = JSON.parse(localStorage.getItem('bkvCertMeta') || '{}'); } catch (e) {}
+    $('ce-event').value = meta.event || DEF_EVENT;
+    $('ce-club').value = meta.club || ORG;
+    $('ce-rank').value = meta.rank || '';
+    $('ce-noprefix').value = meta.noprefix || 'BKV-2026';
     $('ce-date').value = new Date().toISOString().slice(0, 10);
-    $('ce-seal').checked = S.seal; S.items = buildItems('katilim'); fillSaved();
+    $('ce-seal').checked = S.seal;
+    S.items = buildItems('katilim');
+    fillSaved();
+    startCloudSync();
 
-    var saveMeta = function () { try { localStorage.setItem('bkvCertMeta', JSON.stringify({ event: $('ce-event').value, club: $('ce-club').value, rank: $('ce-rank').value })); } catch (e) { } };
-    ['ce-event', 'ce-club', 'ce-rank', 'ce-date', 'ce-names'].forEach(function (id) { $(id).addEventListener('input', function () { S.pv = 0; if (id !== 'ce-names') saveMeta(); render(); }); });
-    $('ce-names').addEventListener('input', function () { S.pv = 0; render(); });
+    // Sol panel sekmeleri
+    Array.prototype.forEach.call(ov.querySelectorAll('.ce-tab'), function (tb) {
+      tb.onclick = function () {
+        Array.prototype.forEach.call(ov.querySelectorAll('.ce-tab'), function (x) { x.classList.remove('on'); });
+        Array.prototype.forEach.call(ov.querySelectorAll('.ce-pane'), function (x) { x.classList.remove('on'); });
+        tb.classList.add('on');
+        $('ce-p-' + tb.dataset.tab).classList.add('on');
+      };
+    });
+
+    var saveMeta = function () { try { localStorage.setItem('bkvCertMeta', JSON.stringify({ event: $('ce-event').value, club: $('ce-club').value, rank: $('ce-rank').value, noprefix: $('ce-noprefix').value })); } catch (e) {} };
+    ['ce-event', 'ce-club', 'ce-rank', 'ce-noprefix', 'ce-date', 'ce-names'].forEach(function (id) {
+      $(id).addEventListener('input', function () { S.pv = 0; if (id !== 'ce-names') saveMeta(); render(); });
+    });
     $('ce-prev').onclick = function () { var n = names().length; if (n) { S.pv = (S.pv - 1 + n) % n; render(); } };
     $('ce-next').onclick = function () { var n = names().length; if (n) { S.pv = (S.pv + 1) % n; render(); } };
 
     $('ce-preset').onchange = function () {
       if (S.dirty && !confirm('Yazı yerleşimi seçilen türe göre yeniden oluşturulacak. Yaptığınız değişiklikler kaybolur. Devam edilsin mi?')) { $('ce-preset').value = S.preset; return; }
+      pushUndo();
       S.preset = this.value; S.items = buildItems(S.preset); S.sel = null; S.dirty = false;
       if (S.preset === 'bos') { S.seal = false; $('ce-seal').checked = false; } else if (!S.bgImg) { S.seal = true; $('ce-seal').checked = true; }
       refreshSel(); render();
     };
-    $('ce-theme').onchange = function () { S.theme = +this.value; render(); refreshSel(); };
-    $('ce-seal').onchange = function () { S.seal = this.checked; render(); };
+    $('ce-theme').onchange = function () { pushUndo(); S.theme = +this.value; render(); refreshSel(); };
+    $('ce-frame').onchange = function () { pushUndo(); S.frame = this.value; render(); };
+    $('ce-seal').onchange = function () { pushUndo(); S.seal = this.checked; render(); };
     $('ce-orient').onchange = function () {
-      var v = this.value;
-      if (v === 'land') { S.W = 1754; S.H = 1240; } else if (v === 'port') { S.W = 1240; S.H = 1754; }
+      var v = this.value; pushUndo();
+      if (v === 'land') { S.W = 1754; S.H = 1240; }
+      else if (v === 'port') { S.W = 1240; S.H = 1754; }
+      else if (v === 'kare') { S.W = 1400; S.H = 1400; }
       else if (!S.bgImg) { this.value = 'land'; return; }
       render();
     };
@@ -19387,60 +20215,178 @@ window.marulApplyImgGen();
       try {
         msg('Şablon yükleniyor…');
         var isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name), url;
-        if (isPdf) url = await pdfToDataURL(f); else { var img = await loadImage(await readDataURL(f)); url = downscale(img, 2000, 'image/jpeg', .9); }
+        if (isPdf) url = await pdfToDataURL(f);
+        else { var img = await loadImage(await readDataURL(f)); url = downscale(img, 1800, 'image/jpeg', .85); }
+        pushUndo();
         await setBg(url);
         if (S.preset !== 'bos') { S.preset = 'bos'; $('ce-preset').value = 'bos'; S.items = buildItems('bos'); S.sel = null; }
         S.seal = false; $('ce-seal').checked = false; S.dirty = false; refreshSel(); render();
-        msg('✅ Şablon yüklendi. Ad, tarih ve imza alanlarını sürükleyip yerleştirin; ihtiyaç duyduğunuz diğer metinleri "Öğe Ekle" bölümünden ekleyin.');
-      } catch (e) { msg('❌ Şablon açılamadı: ' + (e.message || e) + (/PDF|pdf|Kütüphane/.test(String(e.message)) ? ' — PDF yerine PNG/JPG olarak yüklemeyi deneyin.' : ''), true); }
+        msg('✅ Şablon yüklendi! Üstteki "☁️ Şablonu Kaydet (Firebase)" ile tüm kulüp üyeleriyle paylaşabilirsiniz.');
+      } catch (e) { msg('❌ Şablon açılamadı: ' + (e.message || e), true); }
     };
     $('ce-rm-bg').onclick = clearBg;
+    $('ce-bg-op').oninput = function () { S.bgOp = +this.value / 100; $('ce-v-bgop').textContent = this.value + '%'; render(); };
 
-    $('ce-tpl-save').onclick = function () {
-      var n = prompt('Şablon adı:', kindName() + ' – ' + (S.bgSrc ? 'özel' : THEMES[S.theme].n)); if (!n) return;
-      var l = tplList(); l.push({ n: n.slice(0, 60), d: snapshot() });
-      try { localStorage.setItem(TK, JSON.stringify(l)); fillSaved(); $('ce-saved').value = l.length - 1; msg('✅ Şablon bu cihaza kaydedildi.'); }
-      catch (e) { msg('❌ Tarayıcı depolama alanı doldu; eski şablonları silin veya daha küçük bir şablon görseli kullanın.', true); }
-    };
-    $('ce-tpl-load').onclick = function () { var l = tplList(), t = l[+$('ce-saved').value]; if (!t) return; restore(JSON.parse(JSON.stringify(t.d))); msg('✅ Şablon yüklendi.'); };
-    $('ce-tpl-del').onclick = function () { var l = tplList(), i = +$('ce-saved').value; if (!l[i] || !confirm('"' + l[i].n + '" silinsin mi?')) return; l.splice(i, 1); try { localStorage.setItem(TK, JSON.stringify(l)); } catch (e) { } fillSaved(); };
+    // Firebase şablon kaydetme
+    $('ce-b-cloud-save').onclick = saveTemplateToFirebase;
+    $('ce-tpl-save-cloud').onclick = saveTemplateToFirebase;
+    $('ce-tpl-load').onclick = function () { var l = tplList(), t = l[+$('ce-saved').value]; if (!t) return; restore(JSON.parse(JSON.stringify(t.d))); msg('✅ Yerel şablon yüklendi.'); };
+    $('ce-tpl-del').onclick = function () { var l = tplList(), i = +$('ce-saved').value; if (!l[i] || !confirm('"' + l[i].n + '" silinsin mi?')) return; l.splice(i, 1); try { localStorage.setItem(TK, JSON.stringify(l)); } catch (e) {} fillSaved(); };
 
-    $('ce-add-t').onclick = function () { var it = T({ text: 'Yeni metin', x: .5, y: .55, w: .5, size: 34, font: 'Montserrat' }); S.items.push(it); S.sel = it.id; S.dirty = true; refreshSel(); render(); };
+    // Öğe ekleme
+    $('ce-add-h').onclick = function () { pushUndo(); var it = T({ text: 'BAŞLIK METNİ', x: .5, y: .25, w: .75, size: 58, font: 'Cinzel', bold: true, color: '@primary' }); S.items.push(it); S.sel = it.id; S.dirty = true; refreshSel(); render(); };
+    $('ce-add-t').onclick = function () { pushUndo(); var it = T({ text: 'Yeni metin', x: .5, y: .55, w: .55, size: 32, font: 'Montserrat' }); S.items.push(it); S.sel = it.id; S.dirty = true; refreshSel(); render(); };
+    $('ce-add-no').onclick = function () { pushUndo(); var it = T({ text: 'Belge No: {BELGE_NO}', x: .18, y: .93, w: .26, size: 18, font: 'JetBrains Mono', color: '@muted', align: 'left' }); S.items.push(it); S.sel = it.id; S.dirty = true; refreshSel(); render(); };
+    $('ce-add-sigtxt').onclick = function () { pushUndo(); var it = T({ text: '______________________\nAd Soyad / Ünvan', x: .5, y: .84, w: .28, size: 24, font: 'Montserrat' }); S.items.push(it); S.sel = it.id; S.dirty = true; refreshSel(); render(); };
+    $('ce-add-line').onclick = function () { pushUndo(); var it = T({ type: 'line', x: .5, y: .58, w: .45, color: '@accent', lw: 4 }); S.items.push(it); S.sel = it.id; S.dirty = true; refreshSel(); render(); };
     $('ce-add-i').onclick = function () { $('ce-f-img').click(); };
     $('ce-f-img').onchange = async function () {
       var f = this.files[0]; this.value = ''; if (!f) return;
-      try { var url = await readDataURL(f), img = await loadImage(url); if (Math.max(img.naturalWidth, img.naturalHeight) > 1200) url = downscale(img, 1200, 'image/png'); await addImageItem(url, .16); }
+      try { var url = await readDataURL(f), img = await loadImage(url); if (Math.max(img.naturalWidth, img.naturalHeight) > 900) url = downscale(img, 900, 'image/png'); await addImageItem(url, .16); }
       catch (e) { msg('❌ ' + (e.message || e), true); }
     };
-    $('ce-add-logo').onclick = function () { addImageItem('Logo.jpg', .12).catch(function () { msg('Logo.jpg bulunamadı; "Resim yükle" ile ekleyin.', true); }); };
+    $('ce-add-logo').onclick = async function () {
+      try {
+        var url = await urlToDataURL('Logo.jpg');
+        var img = await loadImage(url);
+        if (Math.max(img.naturalWidth, img.naturalHeight) > 600) url = downscale(img, 600, 'image/jpeg', .88);
+        await addImageItem(url, .11, { x: .5, y: .095, circle: true, border: true, borderCol: '@accent', lw: 4 });
+        msg('✅ Kulüp logosu eklendi.');
+      } catch (e) {
+        addImageItem('Logo.jpg', .11, { x: .5, y: .095 }).catch(function () { msg('❌ Logo.jpg yüklenemedi; "Resim / Logo Yükle" ile ekleyin.', true); });
+      }
+    };
 
-    $('ce-s-text').oninput = function () { var v = this.value; upd(function (i) { i.text = v; }); };
+    // İmza stüdyosu olayları
+    $('ce-up-sig').onclick = function () { $('ce-f-sig').click(); };
+    $('ce-f-sig').onchange = async function () {
+      var f = this.files[0]; this.value = ''; if (!f) return;
+      try { var url = await readDataURL(f), img = await loadImage(url); if (Math.max(img.naturalWidth, img.naturalHeight) > 700) url = downscale(img, 700, 'image/png'); await addImageItem(url, .18, { x: .22, y: .8 }); msg('✅ İmza eklendi.'); }
+      catch (e) { msg('❌ ' + (e.message || e), true); }
+    };
+    $('ce-open-sig').onclick = function () {
+      ensureFonts().then(updateSigTypePv);
+      sigStrokes = []; redrawSigPad();
+      $('ce-sig-modal').style.display = 'flex';
+    };
+    $('ce-sig-x').onclick = function () { $('ce-sig-modal').style.display = 'none'; };
+    Array.prototype.forEach.call(ov.parentNode.querySelectorAll('#ce-sig-tabs button'), function (b) {
+      b.onclick = function () {
+        Array.prototype.forEach.call(ov.parentNode.querySelectorAll('#ce-sig-tabs button'), function (x) { x.classList.remove('on'); });
+        b.classList.add('on'); sigMode = b.dataset.mode;
+        $('ce-sig-draw-area').style.display = sigMode === 'draw' ? '' : 'none';
+        $('ce-sig-sz-wrap').style.display = sigMode === 'draw' ? 'flex' : 'none';
+        $('ce-sig-type-area').style.display = sigMode === 'type' ? 'flex' : 'none';
+        if (sigMode === 'type') updateSigTypePv();
+      };
+    });
+    Array.prototype.forEach.call(ov.parentNode.querySelectorAll('.ce-sig-ink'), function (b) {
+      b.onclick = function () { $('ce-sig-col').value = b.dataset.c; updateSigTypePv(); };
+    });
+    $('ce-sig-col').oninput = updateSigTypePv;
+    $('ce-sig-name').oninput = updateSigTypePv;
+    $('ce-sig-font').onchange = updateSigTypePv;
+    $('ce-sig-clear').onclick = function () { sigStrokes = []; redrawSigPad(); $('ce-sig-name').value = ''; updateSigTypePv(); };
+    $('ce-sig-add').onclick = async function () {
+      var dataUrl = null;
+      if (sigMode === 'draw') {
+        dataUrl = trimCanvasToDataURL(sigPad);
+        if (!dataUrl) return alert('Lütfen önce ekrana bir imza çizin.');
+      } else {
+        var nm = ($('ce-sig-name').value || '').trim();
+        if (!nm) return alert('Lütfen imza sahibinin adını yazın.');
+        await ensureFonts();
+        var tc = document.createElement('canvas'); tc.width = 700; tc.height = 180;
+        var tx = tc.getContext('2d');
+        tx.font = '88px "' + $('ce-sig-font').value + '",cursive';
+        tx.fillStyle = $('ce-sig-col').value;
+        tx.textAlign = 'center'; tx.textBaseline = 'middle';
+        tx.fillText(nm, 350, 90);
+        dataUrl = trimCanvasToDataURL(tc) || tc.toDataURL('image/png');
+      }
+      $('ce-sig-modal').style.display = 'none';
+      await addImageItem(dataUrl, .18, { x: .22, y: .79 });
+      msg('✅ İmza sertifikaya eklendi. Sürükleyerek konumlandırabilirsiniz.');
+    };
+
+    // Sağ panel olayları
+    $('ce-s-text').oninput = function () { var v = this.value; upd(function (i) { i.text = v; }, true); };
+    Array.prototype.forEach.call(ov.querySelectorAll('.ce-chip'), function (ch) {
+      ch.onclick = function () { var ta = $('ce-s-text'); ta.value += ch.dataset.var; upd(function (i) { i.text = ta.value; }); };
+    });
     $('ce-s-font').onchange = function () { var v = this.value; upd(function (i) { i.font = v; }); };
-    $('ce-s-size').oninput = function () { var v = +this.value; $('ce-v-size').textContent = v; upd(function (i) { i.size = v; }); };
-    $('ce-s-sp').oninput = function () { var v = +this.value; $('ce-v-sp').textContent = v; upd(function (i) { i.sp = v; }); };
-    $('ce-s-color').oninput = function () { var v = this.value; upd(function (i) { i.color = v; }); };
+    $('ce-s-size').oninput = function () { var v = +this.value; $('ce-v-size').textContent = v; upd(function (i) { i.size = v; }, true); };
+    $('ce-s-sp').oninput = function () { var v = +this.value; $('ce-v-sp').textContent = v; upd(function (i) { i.sp = v; }, true); };
+    $('ce-s-lh').oninput = function () { var v = +this.value; $('ce-v-lh').textContent = v.toFixed(2); upd(function (i) { i.lh = v; }, true); };
+    $('ce-s-color').oninput = function () { var v = this.value; upd(function (i) { i.color = v; }, true); };
     $('ce-s-theme').onclick = function () { upd(function (i) { i.color = '@ink'; }); refreshSel(); };
+    Array.prototype.forEach.call(ov.querySelectorAll('.ce-sw'), function (sw) {
+      sw.onclick = function () { upd(function (i) { i.color = sw.dataset.col; }); refreshSel(); };
+    });
     $('ce-s-b').onclick = function () { upd(function (i) { i.bold = !i.bold; }); refreshSel(); };
     $('ce-s-i').onclick = function () { upd(function (i) { i.italic = !i.italic; }); refreshSel(); };
+    $('ce-s-u').onclick = function () { upd(function (i) { i.underline = !i.underline; }); refreshSel(); };
+    $('ce-s-up').onclick = function () { upd(function (i) { i.upper = !i.upper; }); refreshSel(); };
     $('ce-s-al').onchange = function () { var v = this.value; upd(function (i) { i.align = v; }); };
-    $('ce-s-w').oninput = function () { var v = +this.value / 100; upd(function (i) { i.w = v; }); $('ce-v-w').textContent = this.value + '%'; };
-    $('ce-s-x').oninput = function () { var v = +this.value / 100; upd(function (i) { i.x = v; }); $('ce-v-x').textContent = Math.round(v * 100) + '%'; };
-    $('ce-s-y').oninput = function () { var v = +this.value / 100; upd(function (i) { i.y = v; }); $('ce-v-y').textContent = Math.round(v * 100) + '%'; };
-    $('ce-s-del').onclick = function () { S.items = S.items.filter(function (i) { return i.id !== S.sel; }); S.sel = null; S.dirty = true; refreshSel(); render(); };
+    $('ce-s-circle').onclick = function () { upd(function (i) { i.circle = !i.circle; }); refreshSel(); };
+    $('ce-s-border').onclick = function () { upd(function (i) { i.border = !i.border; }); refreshSel(); };
+    $('ce-s-bcol').oninput = function () { var v = this.value; upd(function (i) { i.borderCol = v; }, true); };
+    $('ce-s-lcol').oninput = function () { var v = this.value; upd(function (i) { i.color = v; }, true); };
+    $('ce-s-lw').oninput = function () { var v = +this.value; $('ce-v-lw').textContent = v + 'px'; upd(function (i) { i.lw = v; }, true); };
+    $('ce-s-op').oninput = function () { var v = +this.value / 100; $('ce-v-op').textContent = this.value + '%'; upd(function (i) { i.op = v; }, true); };
+    $('ce-s-rot').oninput = function () { var v = +this.value; $('ce-v-rot').textContent = v + '°'; upd(function (i) { i.rot = v; }, true); };
+    $('ce-s-sh').onclick = function () { upd(function (i) { i.shadow = !i.shadow; }); refreshSel(); };
+    $('ce-s-w').oninput = function () { var v = +this.value / 100; $('ce-v-w').textContent = this.value + '%'; upd(function (i) { i.w = v; }, true); };
+    $('ce-s-x').oninput = function () { var v = +this.value / 100; $('ce-v-x').textContent = Math.round(v * 100) + '%'; upd(function (i) { i.x = v; }, true); };
+    $('ce-s-y').oninput = function () { var v = +this.value / 100; $('ce-v-y').textContent = Math.round(v * 100) + '%'; upd(function (i) { i.y = v; }, true); };
+    $('ce-s-cx').onclick = function () { upd(function (i) { i.x = .5; }); syncPos(); };
+    $('ce-s-cy').onclick = function () { upd(function (i) { i.y = .5; }); syncPos(); };
+    $('ce-s-upz').onclick = function () {
+      var idx = S.items.findIndex(function (i) { return i.id === S.sel; });
+      if (idx > -1 && idx < S.items.length - 1) { pushUndo(); var tmp = S.items[idx]; S.items[idx] = S.items[idx + 1]; S.items[idx + 1] = tmp; render(); }
+    };
+    $('ce-s-dnz').onclick = function () {
+      var idx = S.items.findIndex(function (i) { return i.id === S.sel; });
+      if (idx > 0) { pushUndo(); var tmp = S.items[idx]; S.items[idx] = S.items[idx - 1]; S.items[idx - 1] = tmp; render(); }
+    };
+    $('ce-s-del').onclick = function () { pushUndo(); S.items = S.items.filter(function (i) { return i.id !== S.sel; }); S.sel = null; S.dirty = true; refreshSel(); render(); };
     $('ce-s-dup').onclick = function () {
-      var it = selItem(); if (!it) return; var c = Object.assign({}, it); c.id = ++uid; c.x = Math.min(1, it.x + .03); c.y = Math.min(1, it.y + .03); delete c._bb;
+      var it = selItem(); if (!it) return; pushUndo();
+      var c = Object.assign({}, it); c.id = ++uid; c.x = Math.min(1, it.x + .03); c.y = Math.min(1, it.y + .03); delete c._bb; delete c._rh;
       S.items.push(c); S.sel = c.id; S.dirty = true; refreshSel(); render();
     };
 
+    $('ce-undo').onclick = doUndo; $('ce-redo').onclick = doRedo;
     $('ce-b-png').onclick = exPNG; $('ce-b-pdf').onclick = exPDF; $('ce-b-zip').onclick = exZIP; $('ce-b-docs').onclick = toDocs; $('ce-b-x').onclick = closeOv;
   }
 
   function openOv() {
     init(); ov.style.display = 'flex'; document.body.style.overflow = 'hidden';
-    render(); ensureFonts().then(render); if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+    startCloudSync(); render(); ensureFonts().then(render);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
   }
   function closeOv() { ov.style.display = 'none'; document.body.style.overflow = ''; }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.style.display === 'flex' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) closeOv(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (ov.style.display !== 'flex') return;
+    var inField = /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '');
+    if (e.key === 'Escape' && !inField) {
+      if ($('ce-sig-modal').style.display === 'flex') $('ce-sig-modal').style.display = 'none';
+      else closeOv();
+      return;
+    }
+    if (inField) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); doUndo(); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); return; }
+    var it = selItem(); if (!it) return;
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); $('ce-s-del').click(); return; }
+    var step = e.shiftKey ? .015 : .003;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); it.x = Math.max(0, it.x - step); syncPos(); render(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); it.x = Math.min(1, it.x + step); syncPos(); render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); it.y = Math.max(0, it.y - step); syncPos(); render(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); it.y = Math.min(1, it.y + step); syncPos(); render(); }
+  });
+
   window.sertifikaDuzenleyiciAc = openOv;
   var eb = $('cert-open-btn'); if (eb) eb.onclick = openOv;
 })();
