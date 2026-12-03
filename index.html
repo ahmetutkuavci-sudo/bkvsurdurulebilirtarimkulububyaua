@@ -4557,7 +4557,7 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
             <button class="tab-btn active" id="tab-btn-dashboard" onclick="openTab('tab-dashboard', this)"><span class="tab-icon">📋</span> <span class="tab-text">Anasayfa</span></button>
             <button class="tab-btn" id="tab-btn-student-portal" onclick="openTab('tab-student-portal', this); loadStudentPortalData();"><span class="tab-icon" id="portal-tab-icon">👑</span> <span class="tab-text" id="portal-tab-text">Yönetim İşlemleri</span></button>
             <button class="tab-btn" id="tab-btn-bokashi" onclick="openTab('tab-bokashi', this)"><span class="tab-icon">♻️</span> <span class="tab-text">Bokashi Takip</span></button>
-            <button class="tab-btn" id="tab-btn-uretim" onclick="openTab('tab-uretim', this)"><span class="tab-icon">🌾</span> <span class="tab-text">Üretimlerim</span></button>
+            <button class="tab-btn" id="tab-btn-uretim" onclick="openTab('tab-uretim', this)"><span class="tab-icon">🌾</span> <span class="tab-text">Üretim &amp; Besleme</span></button>
             <button class="tab-btn" id="tab-btn-tohum" onclick="openTab('tab-tohum', this)"><span class="tab-icon">🌰</span> <span class="tab-text">Tohum Bankası</span></button>
             <button class="tab-btn" id="tab-btn-hava-durumu" onclick="openTab('tab-hava-durumu', this)"><span class="tab-icon">⛅</span> <span class="tab-text">Hava Durumu</span></button>
             <button class="tab-btn" id="tab-btn-barcode" onclick="openTab('tab-barcode', this)"><span class="tab-icon">🏷️</span> <span class="tab-text">Barkod/Satış</span></button>
@@ -4593,7 +4593,7 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
                         <span style="font-size: 17px;">♻️</span> <span class="sidebar-hide-on-collapse">Bokashi Takip</span>
                     </button>
                     <button onclick="openTab('tab-uretim', this)" class="nav-link" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; text-align: left; transition: all 0.2s;">
-                        <span style="font-size: 17px;">🌾</span> <span class="sidebar-hide-on-collapse">Üretimlerim</span>
+                        <span style="font-size: 17px;">🌾</span> <span class="sidebar-hide-on-collapse">Üretim &amp; Besleme</span>
                     </button>
                     <button onclick="openTab('tab-tohum', this)" class="nav-link" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; text-align: left; transition: all 0.2s;">
                         <span style="font-size: 17px;">🌰</span> <span class="sidebar-hide-on-collapse">Tohum Bankası</span>
@@ -4907,6 +4907,12 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
             <div id="tab-uretim" class="tab-content">
                 <div class="card glass">
                     <div class="ur-wrap">
+                        <div class="ur-tabs">
+                            <button class="portal-subtab-btn active" data-act="ana" data-ana="uretim"><b>🌾 Üretimlerim</b><small>Ürün, harcama, iş, hasat</small></button>
+                            <button class="portal-subtab-btn" data-act="ana" data-ana="besleme"><b>🍽️ Beslemeler</b><small>Neyi, ne ile besledim?</small></button>
+                        </div>
+
+                        <div id="ur-ana-uretim" class="ur-wrap">
                         <div class="ur-head">
                             <div class="pb-top"><div class="pb-text"><h2>🌾 Üretimlerim</h2>
                             <p>Sırayla ilerleyin: ürünü seçin, sonra ne yapmak istediğinize dokunun.</p></div><img class="pb-badge" src="poweredbyicon.png" alt="Powered by" draggable="false" onerror="this.style.display='none'"></div>
@@ -4941,6 +4947,19 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
                         <div id="ur-sec-surec" style="display:none;"></div>
                         <div id="ur-sec-cikti" style="display:none;"></div>
                         <div id="ur-sec-tum" style="display:none;"></div>
+                        </div>
+
+                        <div id="ur-ana-besleme" class="ur-wrap" style="display:none;">
+                            <div class="ur-head"><div class="pb-top"><div class="pb-text"><h2>🍽️ Beslemeler</h2><p>Neyi beslediğinizi bir kez ekleyin, sonra ona dokunup verdiklerinizi yazın.</p></div></div></div>
+                            <div class="ur-step">1️⃣ Neyi beslediniz?</div>
+                            <div class="ur-tabs" id="ur-canlilar"></div>
+                            <div class="ur-row">
+                                <input type="text" id="ur-canli-yeni" class="aero-input" maxlength="40" placeholder="Yeni ad yazın">
+                                <button class="aero-btn btn-green" data-act="canli-ekle">➕ Ekle</button>
+                                <button class="aero-btn btn-red" data-act="canli-sil" id="ur-canli-sil" style="display:none;">🗑️ Seçili adı sil</button>
+                            </div>
+                            <div id="ur-sec-besleme"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -14621,7 +14640,7 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
             $('ur-liste-' + kind).innerHTML = lst.length ? lst.map(recHtml).join('') : '<div class="ur-empty">Kayıt bulunamadı.</div>';
         }
         function renderTum() {
-            const kayit = oku(KR), don = oku(KD), harita = {};
+            const kayit = oku(KR).filter(r => r.kind !== 'besleme' && r.kind !== 'canli'), don = oku(KD), harita = {};
             kayit.forEach(r => { (harita[r.productKey] = harita[r.productKey] || { name: r.productName, recs: [] }).recs.push(r); });
             don.forEach(d => { (harita[d.productKey] = harita[d.productKey] || { name: d.productName, recs: [] }); });
             const keys = Object.keys(harita).sort((a,b) => String(harita[a].name).localeCompare(String(harita[b].name), 'tr'));
@@ -14633,10 +14652,103 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
                 (keys.length ? '<div class="ur-table-wrap"><table class="ur-table"><thead><tr><th>Ürün</th><th>Dönem</th><th>Kayıt</th><th>Toplam Girdi</th><th>Toplam Çıktı</th><th>Maliyet</th><th>Gelir</th></tr></thead><tbody>' + sat + '</tbody></table></div><div class="ur-row"><button class="aero-btn" data-act="csv-tum">⬇️ Tüm Üretimleri CSV İndir</button></div><div class="ur-item-meta" style="margin-top:6px;">Satıra dokunarak ürüne geçebilirsiniz.</div>' : '<div class="ur-empty">Henüz üretim kaydı yok.</div>') + '</div>';
         }
 
+        // ---------- Beslemeler (üründen bağımsız) ----------
+        let anaSekme = 'uretim', canli = '';   // canli = seçili adın kendisi
+        // Adları kullanıcı ekler; buluta üretim kayıtlarıyla birlikte 'canli' türünde gider
+        const canliTanim = () => oku(KR).filter(r => r.kind === 'canli').sort((a,b) => (a.createdAt||0)-(b.createdAt||0));
+        const canliListe = () => Array.from(new Set(canliTanim().map(r => r.title).concat(oku(KR).filter(r => r.kind === 'besleme').map(r => r.canliAd)).filter(Boolean)));
+        const YEMLER = [['bokashi','🪣 Bokashi atığı'],['caykahve','☕ Çay / kahve atığı'],['sebze','🥬 Sebze / meyve atığı'],['karton','📦 Karton / kâğıt'],['yem','🌾 Hazır yem'],['diger','➕ Diğer']];
+        const canliAdi = r => r.canliAd || '';
+        const solucanKayit = () => oku(KR).filter(r => r.kind === 'besleme').sort((a,b) => (b.date||'').localeCompare(a.date||'') || (b.createdAt||0)-(a.createdAt||0));
+        let solucanId = null;
+        function solucanFormSifirla() {
+            solucanId = null;
+            ['kap','not','digerad'].concat(YEMLER.map(y => y[0])).forEach(k => $('ur-s-' + k).value = '');
+            $('ur-s-date').value = bugun();
+            $('ur-s-baslik').textContent = '2️⃣ Yeni Besleme Kaydı'; $('ur-s-kaydet').textContent = '💾 Kaydet'; $('ur-s-iptal').style.display = 'none';
+        }
+        function renderSolucan() {
+            const kap = $('ur-sec-besleme');
+            const adlar = canliListe();
+            if (adlar.indexOf(canli) < 0) canli = adlar[0] || '';
+            $('ur-canlilar').innerHTML = adlar.map(c => '<button class="portal-subtab-btn' + (c === canli ? ' active' : '') + '" data-act="b-canli" data-id="' + esc(c) + '"><b>' + esc(c) + '</b></button>').join('');
+            if (!kap.dataset.hazir) {
+                const alan = (k, l, ek) => '<div><label class="ur-lbl">' + l + '</label><input id="ur-s-' + k + '" class="aero-input" ' + ek + '></div>';
+                kap.innerHTML = '<div class="ur-panel"><h3 id="ur-s-baslik"></h3><div class="ur-grid">' +
+                    alan('date', 'Tarih', 'type="date"') +
+                    '<div class="wide"><label class="ur-lbl">Hangi kap / kasa? (isteğe bağlı)</label><input id="ur-s-kap" class="aero-input" list="ur-s-kaplar" placeholder="örn. 1 numaralı"><datalist id="ur-s-kaplar"></datalist></div></div>' +
+                    '<div class="ur-sub">Ne kadar verdiniz? (kg olarak, yalnızca verdiklerinizi doldurun)</div><div class="ur-grid">' +
+                    YEMLER.map(y => alan(y[0], y[1] + ' (kg)', 'type="number" step="any" min="0" inputmode="decimal" placeholder="0"')).join('') +
+                    alan('digerad', 'Diğer ise nedir?', 'type="text"') +
+                    '<div class="wide"><label class="ur-lbl">Not (isteğe bağlı)</label><input id="ur-s-not" class="aero-input" placeholder="örn. hangi bokashi kovasından, gözlemleriniz"></div></div>' +
+                    '<div class="ur-row"><button class="aero-btn btn-green" style="flex:1 1 200px; padding:10px; font-weight:bold;" data-act="s-kaydet" id="ur-s-kaydet"></button><button class="aero-btn" data-act="s-iptal" id="ur-s-iptal">✖ Vazgeç</button></div></div>' +
+                    '<div id="ur-s-liste" style="margin-top:12px;"></div>';
+                kap.dataset.hazir = 1; solucanFormSifirla();
+            }
+            kap.style.display = canli ? '' : 'none';
+            const l = solucanKayit().filter(r => r.canliAd === canli);
+            const tanim = canliTanim().find(r => r.title === canli);
+            $('ur-canli-sil').style.display = tanim && !l.length && (yonetici() || tanim.author === kullanici()) ? '' : 'none';
+            $('ur-s-kaplar').innerHTML = Array.from(new Set(l.map(r => r.title).filter(Boolean))).map(k => '<option value="' + esc(k) + '">').join('');
+            const top = k => l.reduce((t, r) => t + (sayi(r[k]) || 0), 0);
+            const ozet = '<div class="ur-sum">' + YEMLER.filter(y => top(y[0]) > 0).map(y => '<div class="ur-sum-card"><div class="lb">' + y[1] + '</div><div class="vl">' + fmt(top(y[0])) + ' kg</div><div class="sb">toplam verilen</div></div>').join('') + '</div>';
+            const satir = r => '<div class="ur-item"><div class="ur-item-main"><div class="ur-item-title">' + esc(canliAdi(r)) + (r.title ? ' — ' + esc(r.title) : '') + '</div><div class="ur-item-meta">📅 ' + tarihTR(r.date) + (r.author ? ' · 👤 ' + esc(r.author) : '') + '</div><div class="ur-chips">' +
+                YEMLER.filter(y => sayi(r[y[0]]) > 0).map(y => '<span class="ur-chip big">' + esc(y[0] === 'diger' && r.digerad ? '➕ ' + r.digerad : y[1]) + ': ' + fmt(r[y[0]]) + ' kg</span>').join('') + '</div>' +
+                (r.note ? '<div class="ur-item-note">' + esc(r.note) + '</div>' : '') + '</div>' +
+                (yonetici() || (r.author && r.author === kullanici()) ? '<div class="ur-acts"><button class="ur-ibtn" title="Düzenle" data-act="s-duzenle" data-id="' + esc(r.id) + '">✏️</button><button class="ur-ibtn del" title="Sil" data-act="s-sil" data-id="' + esc(r.id) + '">🗑️</button></div>' : '') + '</div>';
+            $('ur-s-liste').innerHTML = l.length ? ozet + '<div class="ur-row" style="margin:12px 0;"><button class="aero-btn" data-act="s-csv">⬇️ CSV (Excel) İndir</button></div><div class="ur-list">' + l.map(satir).join('') + '</div>' : '<div class="ur-empty">Bu başlıkta henüz besleme kaydı yok.</div>';
+        }
+        function solucanKaydet() {
+            if (olmaz()) return;
+            const kasa = $('ur-s-kap').value.trim(); if (!canli) return showNotification('⚠️ Önce neyi beslediğinizi ekleyin!', 'warning');
+            const m = {}; YEMLER.forEach(y => { const v = sayi($('ur-s-' + y[0]).value); m[y[0]] = v > 0 ? v : ''; });
+            if (!YEMLER.some(y => m[y[0]] !== '')) return showNotification('⚠️ En az bir atık için kg yazın!', 'warning');
+            const eski = solucanId ? oku(KR).find(x => x.id === solucanId) : null;
+            const r = Object.assign({}, eski || { id: yeniId(), author: kullanici(), createdAt: Date.now() }, m, {
+                kind: 'besleme', productKey: 'besleme', productName: 'Beslemeler', canliAd: canli, cycleId: '',
+                date: $('ur-s-date').value || bugun(), title: kasa, digerad: $('ur-s-digerad').value.trim(), note: $('ur-s-not').value.trim()
+            });
+            yaz(KR, oku(KR).filter(x => x.id !== r.id).concat(r));
+            solucanFormSifirla(); renderSolucan();
+            showNotification('✅ Besleme kaydedildi.', 'success');
+            if (typeof window._firebaseUretimKaydet === 'function') window._firebaseUretimKaydet(r);
+        }
+        function solucanDuzenle(id) {
+            const r = oku(KR).find(x => x.id === id); if (!r) return;
+            solucanFormSifirla(); solucanId = id;
+            ['date','digerad'].concat(YEMLER.map(y => y[0])).forEach(k => $('ur-s-' + k).value = r[k] == null ? '' : r[k]);
+            $('ur-s-kap').value = r.title || ''; $('ur-s-not').value = r.note || '';
+            $('ur-s-baslik').textContent = '✏️ Beslemeyi Düzenle'; $('ur-s-kaydet').textContent = '💾 Değişiklikleri Kaydet'; $('ur-s-iptal').style.display = '';
+            $('ur-s-baslik').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function canliEkle() {
+            if (olmaz()) return;
+            const ad = $('ur-canli-yeni').value.trim(); if (!ad) return showNotification('⚠️ Bir ad yazın!', 'warning');
+            const varOlan = canliListe().find(c => c.toLocaleLowerCase('tr') === ad.toLocaleLowerCase('tr'));
+            if (!varOlan) {
+                const r = { id: yeniId(), kind: 'canli', productKey: 'besleme', productName: 'Beslemeler', cycleId: '', title: ad, date: bugun(), author: kullanici(), createdAt: Date.now() };
+                yaz(KR, oku(KR).concat(r));
+                if (typeof window._firebaseUretimKaydet === 'function') window._firebaseUretimKaydet(r);
+            }
+            canli = varOlan || ad; $('ur-canli-yeni').value = ''; render();
+        }
+        function canliSil() { const t = canliTanim().find(r => r.title === canli); if (t) sil(t.id); }
+        function solucanCsv() {
+            const q = v => { let t = String(v == null ? '' : v); if (/^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+            const bas = ['Tarih','Beslenen','Kap / Kasa'].concat(YEMLER.map(y => y[1].slice(y[1].indexOf(' ') + 1) + ' (kg)'), ['Diğer Adı','Not','Kaydeden']);
+            const sat = solucanKayit().map(r => [r.date, canliAdi(r), r.title].concat(YEMLER.map(y => r[y[0]]), [r.digerad, r.note, r.author]).map(q).join(';'));
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + bas.map(q).join(';') + '\n' + sat.join('\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'beslemeler_' + bugun() + '.csv';
+            document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        }
+
         function render() {
             const u = secUrun();
             ['ozet','girdi','surec','cikti','tum'].forEach(k => $('ur-sec-' + k).style.display = 'none');
-            document.querySelectorAll('#tab-uretim .portal-subtab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === sekme));
+            document.querySelectorAll('#tab-uretim .portal-subtab-btn[data-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === sekme));
+            document.querySelectorAll('#tab-uretim [data-ana]').forEach(b => b.classList.toggle('active', b.getAttribute('data-ana') === anaSekme));
+            $('ur-ana-uretim').style.display = anaSekme === 'uretim' ? '' : 'none';
+            $('ur-ana-besleme').style.display = anaSekme === 'besleme' ? '' : 'none';
+            if (anaSekme === 'besleme') { renderSolucan(); return; }
             if (sekme === 'tum') { $('ur-bos').style.display = 'none'; renderTum(); $('ur-sec-tum').style.display = ''; return; }
             if (!u) { $('ur-bos').style.display = ''; return; }
             $('ur-bos').style.display = 'none';
@@ -14737,7 +14849,7 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
         // ---------- CSV & Rapor ----------
         function csvIndir(hepsi) {
             const u = secUrun(); let recs, ad;
-            if (hepsi) { recs = oku(KR); ad = 'tum_uretimler'; } else { if (!u) return; recs = kapsamKayit(u); ad = u.name.replace(/[^\wçğıöşüÇĞİÖŞÜ-]+/g, '_'); }
+            if (hepsi) { recs = oku(KR).filter(r => r.kind !== 'besleme' && r.kind !== 'canli'); ad = 'tum_uretimler'; } else { if (!u) return; recs = kapsamKayit(u); ad = u.name.replace(/[^\wçğıöşüÇĞİÖŞÜ-]+/g, '_'); }
             if (!recs.length) return showNotification('İndirilecek kayıt yok.', 'warning');
             const dmap = {}; oku(KD).forEach(d => dmap[d.id] = d.name);
             const cols = ['Ürün','Dönem','Kayıt Türü','Tarih','Kategori','Ad','Miktar','Birim','Maliyet (TL)','Birim Fiyat (TL)','Kalite','Hedef','Köken','Süre (dk)','Yapanlar','Sıcaklık','Hava Nemi','Toprak Nemi','pH','EC','Not','Kaydeden'];
@@ -14766,7 +14878,16 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
                 const t = e.target.closest('[data-act],[data-tab]'); if (!t) return;
                 if (t.hasAttribute('data-tab')) { sekme = t.getAttribute('data-tab'); render(); return; }
                 const act = t.getAttribute('data-act'), id = t.getAttribute('data-id'), kind = t.getAttribute('data-kind');
-                if (act === 'kaydet') kaydet(kind);
+                if (act === 'ana') { anaSekme = t.getAttribute('data-ana'); render(); }
+                else if (act === 'b-canli') { canli = id; if ($('ur-sec-besleme').dataset.hazir) solucanFormSifirla(); render(); }
+                else if (act === 'canli-ekle') canliEkle();
+                else if (act === 'canli-sil') canliSil();
+                else if (act === 's-kaydet') solucanKaydet();
+                else if (act === 's-iptal') solucanFormSifirla();
+                else if (act === 's-duzenle') solucanDuzenle(id);
+                else if (act === 's-sil') sil(id);
+                else if (act === 's-csv') solucanCsv();
+                else if (act === 'kaydet') kaydet(kind);
                 else if (act === 'iptal') formSifirla(kind);
                 else if (act === 'duzenle') duzenleBaslat(id);
                 else if (act === 'sil') sil(id);
