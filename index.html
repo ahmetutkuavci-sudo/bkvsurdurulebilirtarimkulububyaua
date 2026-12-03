@@ -3601,6 +3601,8 @@ body.theme-ocean.ui-modern .nav-link.active {
             .pb-top .pb-text{flex:0 0 auto !important;width:100%}
             .pb-top .pb-badge, .pb-top.pb-edge .pb-badge, .bokashi-title-row .pb-badge, .pb-right .pb-badge{--pb-h:64px;margin:4px auto 0 !important;align-self:center;max-width:70% !important}
         }
+        /* Bilgisayar/tablet: rozet büyük, yazının sağında (Bokashi kendi ayarını kullanır) */
+        @media (min-width:701px){ body .pb-top .pb-badge, body .pb-top.pb-edge .pb-badge, body .pb-right .pb-badge{--pb-h:clamp(80px,7vw,104px)} }
         @media print{ .pb-badge{display:none} }
     
         /* =========================================================
@@ -4971,6 +4973,7 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
                         </div>
 
                         <div id="ur-ana-besleme" class="ur-wrap" style="display:none;">
+                            <div class="ur-head"><div class="pb-top"><div class="pb-text"><h2>🍽️ Beslemeler</h2><p>Neyi beslediğinizi seçin, sonra ne kadar verdiğinizi yazın.</p></div><img class="pb-badge" src="poweredbyicon.png" alt="Powered by" draggable="false" onerror="this.style.display='none'"></div></div>
                             <div class="bs-card">
                                 <h3>🍽️ Neyi beslediniz?</h3>
                                 <div class="bs-chips" id="ur-canlilar"></div>
