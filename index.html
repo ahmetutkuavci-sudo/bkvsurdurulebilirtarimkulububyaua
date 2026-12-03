@@ -3227,6 +3227,25 @@ body.theme-ocean.ui-modern .nav-link.active {
         .ur-head h2 { margin: 0; border: none; padding: 0; color: #01579b; font-size: 21px; }
         .ur-head p { margin: 4px 0 12px 0; color: #0277bd; font-size: 13px; }
         .ur-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+        .ur-step { font-size: 14px; font-weight: 800; color: #01579b; margin-top: 8px; }
+        .ur-step small { font-weight: 600; color: #78909c; }
+        .ur-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+        .ur-tabs .portal-subtab-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px 8px; text-align: center; white-space: normal; }
+        .ur-tabs .portal-subtab-btn small { font-size: 11px; font-weight: 600; color: #607d8b; }
+        #tab-uretim .ur-tabs .portal-subtab-btn.active { background: #0288d1; border-color: #01579b; color: #fff; }
+        #tab-uretim .ur-tabs .portal-subtab-btn.active small { color: #e1f5fe; }
+        @media (min-width: 900px) {
+            #tab-uretim .ur-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; align-content: start; }
+            #tab-uretim .ur-head > .pb-top { grid-column: 1 / -1; }
+            #tab-uretim .ur-head > .ur-step { grid-column: 1; grid-row: 2; }
+            #tab-uretim .ur-head > .ur-step + .ur-row { grid-column: 1; grid-row: 3; align-self: start; }
+            #tab-uretim #ur-donem-satir { grid-column: 2; grid-row: 2 / span 2; align-content: flex-start; }
+            #tab-uretim .ur-panel > .ur-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            #tab-uretim .ur-panel > .ur-grid > .wide { grid-column: span 2; }
+            #tab-uretim .ur-panel > .ur-grid > .wide:has(textarea) { grid-column: 1 / -1; }
+        }
+        .ur-more { margin-top: 10px; }
+        .ur-more summary { cursor: pointer; font-weight: 700; font-size: 13px; color: #0277bd; padding: 6px 0; }
         .ur-row > select, .ur-row > input { flex: 1 1 200px; min-width: 0; }
         .ur-row > .aero-btn { flex: 0 0 auto; padding: 8px 12px; font-size: 12.5px; }
         .ur-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
@@ -4890,12 +4909,14 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
                     <div class="ur-wrap">
                         <div class="ur-head">
                             <div class="pb-top"><div class="pb-text"><h2>🌾 Üretimlerim</h2>
-                            <p>Ürününüzü ve üretim dönemini seçin; girdileri, süreci ve çıktıları ölçüm verileriyle kaydedin, maliyet ve verim analizini izleyin.</p></div><img class="pb-badge" src="poweredbyicon.png" alt="Powered by" draggable="false" onerror="this.style.display='none'"></div>
+                            <p>Sırayla ilerleyin: ürünü seçin, sonra ne yapmak istediğinize dokunun.</p></div><img class="pb-badge" src="poweredbyicon.png" alt="Powered by" draggable="false" onerror="this.style.display='none'"></div>
+                            <div class="ur-step">1️⃣ Hangi ürün?</div>
                             <div class="ur-row">
                                 <select id="ur-urun-sec" class="aero-input" title="Ürün"></select>
                                 <input type="text" id="ur-urun-diger" class="aero-input" placeholder="Ürün adını yazın (örn. Domates)" style="display:none;">
                             </div>
                             <div class="ur-row" id="ur-donem-satir" style="display:none;">
+                                <div class="ur-step" style="flex:1 0 100%;">📅 Hangi dönem? <small>(isteğe bağlı)</small></div>
                                 <select id="ur-donem-sec" class="aero-input" title="Üretim dönemi"></select>
                                 <button class="aero-btn btn-green" data-act="donem-yeni">➕ Yeni Dönem</button>
                                 <button class="aero-btn" data-act="donem-duzenle" id="ur-btn-dduz">✏️ Düzenle</button>
@@ -4905,15 +4926,16 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
 
                         <div class="ur-panel" id="ur-donem-form" style="display:none;"></div>
 
-                        <div class="portal-subtabs" style="margin: 0;">
-                            <button class="portal-subtab-btn active" data-tab="ozet">📊 Genel Bakış</button>
-                            <button class="portal-subtab-btn" data-tab="girdi">📥 Girdiler</button>
-                            <button class="portal-subtab-btn" data-tab="surec">⚙️ Süreç</button>
-                            <button class="portal-subtab-btn" data-tab="cikti">📤 Çıktılar</button>
-                            <button class="portal-subtab-btn" data-tab="tum">🗂️ Tüm Ürünler</button>
+                        <div class="ur-step">2️⃣ Ne yapmak istiyorsunuz?</div>
+                        <div class="ur-tabs">
+                            <button class="portal-subtab-btn" data-tab="girdi"><b>📥 Harcama / Malzeme</b><small>Tohum, gübre, su… (Girdi)</small></button>
+                            <button class="portal-subtab-btn" data-tab="surec"><b>⚙️ Yaptığım İş</b><small>Ekim, sulama, bakım… (Süreç)</small></button>
+                            <button class="portal-subtab-btn" data-tab="cikti"><b>📤 Hasat</b><small>Ne kadar ürün aldım? (Çıktı)</small></button>
+                            <button class="portal-subtab-btn active" data-tab="ozet"><b>📊 Sonuçları Gör</b><small>Toplamlar ve kâr / zarar</small></button>
+                            <button class="portal-subtab-btn" data-tab="tum"><b>🗂️ Tüm Ürünler</b><small>Karşılaştırma</small></button>
                         </div>
 
-                        <div id="ur-bos" class="ur-empty">👆 Başlamak için yukarıdan bir ürün seçin.</div>
+                        <div id="ur-bos" class="ur-empty">👆 Önce 1. adımdan bir ürün seçin.</div>
                         <div id="ur-sec-ozet" style="display:none;"></div>
                         <div id="ur-sec-girdi" style="display:none;"></div>
                         <div id="ur-sec-surec" style="display:none;"></div>
@@ -14381,7 +14403,7 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
                 {k:'note',l:'Not (isteğe bağlı)',t:'text',w:1}
             ]
         };
-        let sekme = 'ozet', duzenle = null, filtre = { girdi:{q:'',t:''}, surec:{q:'',t:''}, cikti:{q:'',t:''} };
+        let sekme = 'ozet', ayrintiAcik = false, duzenle = null, filtre = { girdi:{q:'',t:''}, surec:{q:'',t:''}, cikti:{q:'',t:''} };
 
         const $ = id => document.getElementById(id);
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -14458,13 +14480,16 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
         }
         function formHTML(kind) {
             const bas = { girdi: '📥 Yeni Girdi Ekle', surec: '⚙️ Yeni Süreç Kaydı', cikti: '📤 Yeni Çıktı Ekle' }[kind];
-            let g = '';
+            let g = '', ek = '';
+            const temel = { girdi: ['date','type','title','cost'], surec: ['date','type','note'], cikti: ['date','type','title','price'] }[kind];
             FORM[kind].forEach(f => {
-                if (f.sub) g += '<div class="ur-sub">' + f.sub + '</div>';
+                if (f.sub) ek += '<div class="ur-sub">' + f.sub + '</div>';
                 else if (f.pair) g += '<div class="wide pair">' + f.pair.map(x => alanHTML(x, kind)).join('') + '</div>';
-                else g += alanHTML(f, kind);
+                else if (temel.indexOf(f.k) > -1) g += alanHTML(f, kind);
+                else ek += alanHTML(f, kind);
             });
             return '<div class="ur-panel"><h3 id="ur-ft-' + kind + '" data-baslik="' + bas + '">' + bas + '</h3><div class="ur-grid">' + g + '</div>' +
+                '<details class="ur-more"><summary>➕ Ayrıntı ekle (isteğe bağlı)</summary><div class="ur-grid">' + ek + '</div></details>' +
                 '<div class="ur-row"><button class="aero-btn btn-green" style="flex:1 1 200px; padding:10px; font-weight:bold;" data-act="kaydet" data-kind="' + kind + '" id="ur-kb-' + kind + '">💾 Kaydet</button>' +
                 '<button class="aero-btn" style="display:none;" data-act="iptal" data-kind="' + kind + '" id="ur-ib-' + kind + '">✖ Vazgeç</button></div></div>';
         }
@@ -14529,13 +14554,13 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
                 dBilgi += '</div>';
             }
             const kart = (cls, lb, vl, sb) => '<div class="ur-sum-card ' + cls + '"><div class="lb">' + lb + '</div><div class="vl">' + vl + '</div>' + (sb ? '<div class="sb">' + sb + '</div>' : '') + '</div>';
-            let k = kart('', '🌾 Ürün', esc(u.name), donem ? esc(donem.name) : (secDonemId() === '__yok__' ? 'Dönemsiz kayıtlar' : 'Tüm dönemler')) +
-                kart('in', '📥 Toplam Girdi', esc(a.birimMetin(a.gTop)), a.g.length + ' kayıt') +
-                kart('out', '📤 Toplam Çıktı', esc(a.birimMetin(a.cIyi)), a.c.length + ' kayıt' + (a.ana && a.fireT ? ' · fire ' + fmt(a.fireT) + ' ' + a.ana : '')) +
-                kart('', '⚙️ Süreç Kaydı', a.s.length, a.sure ? fmt(a.sure / 60) + ' saat çalışma' : '') +
-                kart('in', '💰 Toplam Maliyet', a.maliyet ? tl(a.maliyet) : '—', a.birimMaliyet != null ? 'Birim maliyet: ' + tl(a.birimMaliyet) + ' / ' + a.ana : '') +
+            const k = kart('out', '🧺 Hasat', esc(a.birimMetin(a.cIyi)), a.c.length + ' kayıt' + (a.ana && a.fireT ? ' · fire ' + fmt(a.fireT) + ' ' + a.ana : '')) +
+                kart('in', '💰 Maliyet', a.maliyet ? tl(a.maliyet) : '—', a.birimMaliyet != null ? 'Birim maliyet: ' + tl(a.birimMaliyet) + ' / ' + a.ana : '') +
                 kart('out', '💵 Tahmini Gelir', a.gelir ? tl(a.gelir) : '—', 'Birim fiyatı girilen çıktılardan') +
-                kart(net < 0 ? 'neg' : 'out', '📈 Net Sonuç', (a.gelir || a.maliyet) ? tl(net) : '—', 'Gelir − maliyet') +
+                kart(net < 0 ? 'neg' : 'out', '📈 Net Sonuç', (a.gelir || a.maliyet) ? tl(net) : '—', 'Gelir − maliyet');
+            const diger = kart('', '🌾 Ürün', esc(u.name), donem ? esc(donem.name) : (secDonemId() === '__yok__' ? 'Dönemsiz kayıtlar' : 'Tüm dönemler')) +
+                kart('in', '📥 Toplam Girdi', esc(a.birimMetin(a.gTop)), a.g.length + ' kayıt') +
+                kart('', '⚙️ Süreç Kaydı', a.s.length, a.sure ? fmt(a.sure / 60) + ' saat çalışma' : '') +
                 kart('', '🗑️ Fire Oranı', a.fireOran != null ? '%' + fmt(a.fireOran) : '—', '') +
                 (a.verim != null ? kart('out', '🌱 Verim', fmt(a.verim) + ' ' + a.ana + '/m²', 'Alan: ' + fmt(donem.area) + ' m²') : '');
             // grafikler
@@ -14550,10 +14575,13 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
             const sonHtml = son.length ? '<div class="ur-list">' + son.map(r => '<div class="ur-item ' + (r.kind==='girdi'?'in':r.kind==='cikti'?'out':'') + '"><div class="ur-item-main"><div class="ur-item-title">' + esc(r.type||'') + (r.title ? ' — ' + esc(r.title) : '') + '</div><div class="ur-item-meta">📅 ' + tarihTR(r.date) + ' · ' + ETIKET[r.kind] + (sayi(r.value) != null && r.kind !== 'surec' ? ' · 📏 ' + fmt(r.value) + ' ' + esc(r.unit) : '') + '</div></div></div>').join('') + '</div>' : '<div class="ur-empty">Henüz kayıt yok. Girdiler, Süreç ve Çıktılar sekmelerinden kayıt ekleyin.</div>';
             $('ur-sec-ozet').innerHTML = dBilgi + '<div class="ur-sum" style="margin-top:12px;">' + k + '</div>' +
                 '<div class="ur-row" style="margin:12px 0;"><button class="aero-btn" data-act="csv">⬇️ CSV (Excel) İndir</button><button class="aero-btn" data-act="rapor">🖨️ Rapor / Yazdır</button></div>' +
+                '<details class="ur-more"' + (ayrintiAcik ? ' open' : '') + '><summary>📋 Tüm ayrıntılar ve grafikler</summary><div class="ur-sum" style="margin-bottom:12px;">' + diger + '</div>' +
                 '<div class="ur-two"><div class="ur-panel"><h3>💰 Girdi Türüne Göre Maliyet</h3>' + barlar(turItems, 'in') + '</div>' +
                 '<div class="ur-panel"><h3>🧺 Tarihe Göre Çıktı' + (a.ana ? ' (' + esc(a.ana) + ')' : '') + '</h3>' + barlar(gunItems, 'out') + '</div></div>' +
                 '<div class="ur-panel" style="margin-top:12px;"><h3>🌡️ Ölçüm Ortalamaları</h3>' + ortHtml + '</div>' +
-                '<div class="ur-panel" style="margin-top:12px;"><h3>🕒 Son Hareketler</h3>' + sonHtml + '</div>';
+                '<div class="ur-panel" style="margin-top:12px;"><h3>🕒 Son Hareketler</h3>' + sonHtml + '</div></details>';
+            const det = $('ur-sec-ozet').querySelector('details');
+            det.addEventListener('toggle', () => { if (det.isConnected) ayrintiAcik = det.open; });
         }
 
         function recHtml(r) {
@@ -14695,7 +14723,7 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
             const r = oku(KR).find(x => x.id === id); if (!r) return;
             const kind = r.kind; renderKayit(kind, kapsamKayit(secUrun()));
             FORM[kind].forEach(f => (f.pair ? f.pair : [f]).forEach(x => { if (x.k && $('ur-f-' + kind + '-' + x.k)) $('ur-f-' + kind + '-' + x.k).value = r[x.k] == null ? '' : r[x.k]; }));
-            duzenle = { kind, id };
+            duzenle = { kind, id }; $('ur-sec-' + kind).querySelector('.ur-more').open = true;
             $('ur-ft-' + kind).textContent = '✏️ Kaydı Düzenle'; $('ur-kb-' + kind).textContent = '💾 Değişiklikleri Kaydet'; $('ur-ib-' + kind).style.display = '';
             $('ur-ft-' + kind).scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
