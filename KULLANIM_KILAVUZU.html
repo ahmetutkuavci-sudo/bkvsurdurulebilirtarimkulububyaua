@@ -575,7 +575,7 @@
                 <li><a href="#sec-dashboard" class="toc-link">4. Anasayfa, Görevler, Notlar & Sepet</a></li>
                 <li><a href="#sec-portal" class="toc-link">5. Yönetim & Öğrenci Portalı</a></li>
                 <li><a href="#sec-bokashi" class="toc-link">6. Bokashi Biyo-Kompost İstasyonu</a></li>
-                <li><a href="#sec-uretim" class="toc-link">7. Üretimlerim (Girdi, Süreç, Çıktı)</a></li>
+                <li><a href="#sec-uretim" class="toc-link">7. Üretim &amp; Besleme</a></li>
                 <li><a href="#sec-tohum" class="toc-link">8. Tohum Bankası & Ekim Takvimi</a></li>
                 <li><a href="#sec-meteoroloji" class="toc-link">9. Tarımsal Meteoroloji İstasyonu</a></li>
                 <li><a href="#sec-barkod" class="toc-link">10. Barkod, Satış Kasası & Stok</a></li>
@@ -622,8 +622,8 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>🌿 Üç Arayüz Modu: Aviva, Nova &amp; Fresh</strong> <span class="badge badge-purple">Yeni</span></td>
-                                <td><strong>Nova</strong> (Klasik Üst Menü) ve <strong>Aviva</strong> (Yan Menü / Aero 2.0) görünümlerine ek olarak üçüncü bir mod eklendi: <em>Fresh (Giriş Teması)</em>. Beş renk teması üç görünüme ve giriş ekranına da uygulanır; seçiminiz hesabınıza kaydedilir.</td>
+                                <td><strong>🌿 İki Arayüz Modu: Aviva &amp; Nova</strong> <span class="badge badge-purple">Yeni</span></td>
+                                <td>Eski üst menülü görünüm kaldırıldı; <strong>Aviva</strong> ve <strong>Nova</strong> kaldı. Eski görünümü kullananlar ve seçim yapmamış olanlar Nova ile açar.</td>
                                 <td><a href="#sec-tema-pwa">Bölüm 3</a></td>
                             </tr>
                             <tr>
@@ -648,12 +648,12 @@
                             </tr>
                             <tr>
                                 <td><strong>🔲 Tam Ekran &amp; 🎓 BKV Akademi</strong> <span class="badge badge-purple">Yeni</span></td>
-                                <td>Üst barda (Klasik arayüzde) ve yan menünün altında (Yan Menü arayüzünde) Tam Ekran, BKV Akademi ve Çıkış düğmeleri yer alır. Tam ekran için <code>F11</code> kısayolu da çalışır.</td>
+                                <td>Yan menünün altında Tam Ekran, BKV Akademi ve Çıkış düğmeleri yer alır. Tam ekran için <code>F11</code> kısayolu da çalışır.</td>
                                 <td><a href="#sec-tema-pwa">Bölüm 3</a></td>
                             </tr>
                             <tr>
-                                <td><strong>🌾 Üretimlerim: Tüm Ürünler</strong> <span class="badge badge-purple">Yeni</span></td>
-                                <td>Genel Bakış, Girdiler, Süreç ve Çıktılar sekmelerine ek olarak tüm ürünleri maliyet ve gelir açısından karşılaştıran "🗂️ Tüm Ürünler" sekmesi eklendi.</td>
+                                <td><strong>🌾 Üretim &amp; Besleme</strong> <span class="badge badge-purple">Yeni</span></td>
+                                <td>Menü adı değişti. Üretimlerim ekranı adım adım düzene geçti, yeni "🍽️ Beslemeler" sekmesi eklendi.</td>
                                 <td><a href="#sec-uretim">Bölüm 7</a></td>
                             </tr>
                             <tr>
@@ -716,8 +716,8 @@
                         <p>Organik atık fermantasyonu, olgunlaşma takibi, kova sayaçları, sıvı gübre seyreltme hesaplayıcısı ve atık rehberi.</p>
                     </div>
                     <div class="feature-card">
-                        <h4><span>🌾</span> Üretimlerim Modülü</h4>
-                        <p>Ürün bazlı üretim dönemleri (m², yer, hedef), girdiler, tarımsal süreçler (sensör/pH/EC/nem), çıktılar, verim, maliyet analizi ve tüm ürünlerin karşılaştırması.</p>
+                        <h4><span>🌾</span> Üretim &amp; Besleme Modülü</h4>
+                        <p>Ürün bazlı üretim dönemleri, harcama/malzeme, yapılan işler, hasat, kâr/zarar ve tüm ürünlerin karşılaştırması; ayrıca besleme kayıtları.</p>
                     </div>
                     <div class="feature-card">
                         <h4><span>🌰</span> Tohum Bankası & Ekim Takvimi</h4>
@@ -893,39 +893,34 @@
             <section id="sec-tema-pwa">
                 <h2><span>🎨</span> 3. Arayüz Mimarisi (Aero 2.0), Temalar, Profil & PWA</h2>
                 
-                <h3>Üç Arayüz Modu:</h3>
+                <h3>İki Arayüz Modu:</h3>
                 <p>
-                    Kullanıcılar paneli kendi kullanım alışkanlıklarına veya kullandıkları ekrana göre üç farklı arayüz modunda kullanabilirler:
+                    Kullanıcılar paneli iki farklı arayüz modunda kullanabilirler:
                 </p>
                 <ul>
                     <li><strong>🚀 Aviva — Modern Yan Menü (Aero 2.0):</strong> Sol tarafta yer alan katlanabilir (collapsible) simgeli kenar çubuğu ve üstteki akıllı başlık barı. Masaüstü ekranlarda, akıllı tahtalarda, tabletlerde ve artık <strong>telefonlarda</strong> hızlı ve ergonomik geçiş sağlar.</li>
-                    <li><strong>💎 Nova — Klasik Üst Menü Modu:</strong> Ekranın en üstünde yatay kayan cam hap butonlar sunar. Alışılmış masaüstü deneyimini tercih edenler için idealdir.</li>
-                    <li><strong>🌿 Fresh (Giriş Teması):</strong> Aviva (Yan Menü) düzenini kullanır, ancak giriş ekranındaki sade ve ferah görünümü panelin tamamına taşır: seçtiğiniz temanın rengine boyanmış koyu degrade yan menü, beyaz kartlar, düz ve yumuşak köşeli düğmeler. Fresh seçildiğinde giriş ekranı da yeni yerleşimiyle açılır.</li>
+                    <li><strong>🌿 Nova:</strong> Aviva ile aynı yan menü düzenini sade ve ferah bir görünümle sunar: temanın rengine boyanmış yan menü, beyaz kartlar, düz ve yumuşak köşeli düğmeler. Varsayılan görünümdür.</li>
                 </ul>
                 <p>
-                    Üç görünüm <strong>Profilim</strong> penceresindeki <em>"Arayüz Görünümü &amp; Modu"</em> bölümünden tek tıkla değiştirilir. Yan Menü ve Fresh aynı menü düzenini kullandığı için sekmeler, ☰ düğmesi ve telefondaki çekmece davranışı ikisinde de aynıdır.
+                    Görünüm <strong>Profilim</strong> penceresindeki <em>"Arayüz Görünümü &amp; Modu"</em> bölümünden tek tıkla değiştirilir. İki görünümde sekmeler, ☰ düğmesi ve telefondaki çekmece davranışı aynıdır.
                 </p>
 
                                 <h3>📱 Telefonda Yan Menü (Çekmece):</h3>
                 <p>
-                    Yan Menü ve Fresh arayüzleri dar ekranlarda (yaklaşık 768 piksel ve altı) telefona uygun çalışır: menü varsayılan olarak gizlidir.
+                    Aviva ve Nova dar ekranlarda (yaklaşık 768 piksel ve altı) telefona uygun çalışır: menü varsayılan olarak gizlidir.
                 </p>
                 <ul>
                     <li><strong>Açma:</strong> Üst bardaki <code>☰</code> düğmesine dokunun; menü soldan bir çekmece olarak açılır.</li>
                     <li><strong>Kapatma:</strong> Menünün dışındaki karartılmış alana dokunun, bir sekmeyi seçin ya da klavyeden <code>Esc</code> tuşuna basın.</li>
                     <li><strong>Masaüstünde:</strong> Aynı <code>☰</code> düğmesi menüyü daraltır/genişletir (yalnızca simgeler kalır).</li>
-                    <li><strong>Menü sekmeleri:</strong> Anasayfa, Yönetim/Öğrenci İşlemleri (okunmamış mesaj sayacıyla), Bokashi Takip, Üretimlerim, Tohum Bankası, Hava Durumu, Barkod/Satış, Tablo &amp; Grafikler ve (yalnızca yöneticilere) Ayarlar.</li>
+                    <li><strong>Menü sekmeleri:</strong> Anasayfa, Yönetim/Öğrenci İşlemleri (okunmamış mesaj sayacıyla), Bokashi Takip, Üretim &amp; Besleme, Tohum Bankası, Hava Durumu, Barkod/Satış, Tablo &amp; Grafikler ve (yalnızca yöneticilere) Ayarlar.</li>
                 </ul>
-                <div class="callout callout-info">
-                    <strong>Küçük ipucu:</strong>
-                    Telefonda Klasik (üst menü) görünümü tercih ederseniz Profilim penceresinden tek tıkla geri dönebilirsiniz; seçiminiz hesabınıza kaydedilir.
-                </div>
 
                 <h3>🔲 Tam Ekran ve 🎓 BKV Akademi Düğmeleri:</h3>
                 <ul>
                     <li><strong>Tam Ekran:</strong> Akıllı tahta veya projeksiyon kullanımında paneli tüm ekrana yayar. Düğmeye basabilir ya da <code>F11</code> tuşunu kullanabilirsiniz.</li>
                     <li><strong>BKV Akademi:</strong> BKV Akademi çevrimiçi portalını yeni sekmede açar; panel oturumunuz bundan etkilenmez.</li>
-                    <li><strong>Çıkış:</strong> Oturumu güvenle kapatır. Klasik arayüzde bu düğmeler üst barda, Yan Menü arayüzünde menünün en altında bulunur.</li>
+                    <li><strong>Çıkış:</strong> Oturumu güvenle kapatır. Bu düğmeler yan menünün en altında bulunur.</li>
                 </ul>
 
                 <h3>📝 Giriş Yapma ve "Kayıt Ol":</h3>
@@ -946,13 +941,14 @@
 
 <h3>Frutiger Aero Renk Temaları:</h3>
                 <p>
-                    Sistem 5 farklı renk temasını destekler. Temalar her üç arayüz modunda da çalışır; görünüm mod bazında değişir: Klasik ve Yan Menü'de canlı cam (Frutiger Aero) efektiyle, Fresh'te sade beyaz kartlar ve temanın ana rengiyle uygulanır. Seçilen tema giriş ekranının renklerini de belirler.
+                    Sistem 6 farklı renk temasını destekler. Temalar iki arayüz modunda da çalışır ve giriş ekranının renklerini de belirler.
                 </p>
                 <ul>
                     <li>💧 <strong>Buz Mavisi (Varsayılan):</strong> Dinlendirici gökyüzü ve berrak su tonları.</li>
+                    <li>🐺 <strong>Turan Mavisi:</strong> Derin mavi tonları.</li>
                     <li>🌿 <strong>Doğa Zümrüt:</strong> Kulübün ruhuna uygun organik yeşil ve pınar ferahlığı.</li>
                     <li>🍊 <strong>Sıcak Amber:</strong> Gün batımı ve toprak sıcaklığını yansıtan turuncu palet.</li>
-                    <li>🍷 <strong>Kraliyet Yakutu:</strong> Canlı yakut ve bordeaux tonları.</li>
+                    <li>🦅 <strong>BKV Kırmızısı:</strong> Canlı yakut ve bordeaux tonları.</li>
                     <li>🌸 <strong>Pudra Rose Gold:</strong> Dingin pudra ve pastel gül kurusu cam efekti.</li>
                 </ul>
 
@@ -963,7 +959,7 @@
 
                 <div class="callout callout-success">
                     <strong>☁️ Kişisel Tercihlerin Buluta Kaydedilmesi:</strong>
-                    Seçtiğiniz renk teması ve arayüz modu (Klasik / Yan Menü / Fresh), doğrudan <code>users</code> koleksiyonundaki profilinize kaydedilir. Farklı bir telefondan, tabletten veya bilgisayardan giriş yaptığınızda sistem sizi tanır ve kendi tema tercihinizle otomatik açılır.
+                    Seçtiğiniz renk teması ve arayüz modu (Aviva / Nova), doğrudan <code>users</code> koleksiyonundaki profilinize kaydedilir. Farklı bir telefondan, tabletten veya bilgisayardan giriş yaptığınızda sistem sizi tanır ve kendi tema tercihinizle otomatik açılır.
                 </div>
 
                 <h3>👤 "Profilim & Tercihler" Modalı Kullanımı:</h3>
@@ -972,8 +968,8 @@
                 </p>
                 <ul>
                     <li><strong>Hesap Bilgileri:</strong> Adınız, e-posta adresiniz, kayıtlı sınıfınız ve kulüp yetki seviyeniz görüntülenir.</li>
-                    <li><strong>Arayüz Görünümü & Modu:</strong> Klasik, Yan Menü ve Fresh arasında tek tıkla anında geçiş yapabilirsiniz.</li>
-                    <li><strong>Renk Teması:</strong> 💧 Buz Mavisi, 🌿 Doğa Zümrüt, 🍊 Sıcak Amber, 🍷 Kraliyet Yakutu ve 🌸 Pudra Rose Gold temalarından dilediğinizi seçebilirsiniz.</li>
+                    <li><strong>Arayüz Görünümü & Modu:</strong> Aviva ve Nova arasında tek tıkla anında geçiş yapabilirsiniz.</li>
+                    <li><strong>Renk Teması:</strong> 💧 Buz Mavisi, 🐺 Turan Mavisi, 🌿 Doğa Zümrüt, 🍊 Sıcak Amber, 🦅 BKV Kırmızısı ve 🌸 Pudra Rose Gold temalarından dilediğinizi seçebilirsiniz.</li>
                     <li><strong>Şifremi Değiştir:</strong> Mevcut şifrenizi girip en az 4 karakterlik yeni şifrenizi tanımlayarak şifrenizi güncelleyebilirsiniz (bulutla anında eşitlenir).</li>
                     <li><strong>🔔 Bildirimleri Aç:</strong> Tarayıcı / telefon bildirim iznini etkinleştirir. İzin verildiğinde düğmenin yazısı <em>"🔔 Bildirimler Açık"</em> olur. İzin daha önce reddedildiyse tarayıcı veya uygulama ayarlarından yeniden açmanız gerekir.</li>
                     <li><strong>📲 Uygulamayı Yükle:</strong> Cihazınıza PWA olarak tek tıkla kurar.</li>
@@ -1177,19 +1173,26 @@
 
             <!-- 7. ÜRETİM VE DÖNEMLER -->
             <section id="sec-uretim">
-                <h2><span>🌾</span> 7. Üretimlerim (Dönem, Girdi, Süreç, Çıktı & Maliyet Analizi)</h2>
-                <p>
-                    Kulübün yetiştirdiği tüm tarımsal mahsullerin (Domates, Biber, Çilek, Marul vb.) tohumdan hasada kadar olan bilimsel, operasyonel ve finansal yolculuğunu takip eden kapsamlı modüldür.
-                </p>
+                <h2><span>🌾</span> 7. Üretim &amp; Besleme</h2>
+                <p>Menüde iki sekme vardır: <strong>🌾 Üretimlerim</strong> (ürünlerin tohumdan hasada takibi ve maliyet analizi) ve <strong>🍽️ Beslemeler</strong>.</p>
 
-                                <h3>Ürün ve Dönem Seçimi:</h3>
+                <h3>Üretimlerim: Adım Adım Kullanım</h3>
                 <ul>
-                    <li><strong>Ürün seçimi:</strong> Üstteki alana ürün adını yazın (örn. Domates) ya da listeden seçin. Seçim yapılmadan Genel Bakış ve kayıt sekmeleri boş kalır; "Tüm Ürünler" sekmesi ürün seçmeden de çalışır.</li>
-                    <li><strong>Dönem seçimi:</strong> Seçtiğiniz ürünün <em>tüm dönemlerini</em>, <em>dönemsiz kayıtlarını</em> veya belirli bir dönemi görüntüleyebilirsiniz. Seçili dönem için <em>"➕ Yeni Dönem"</em>, <em>"✏️ Düzenle"</em> ve <em>"🗑️ Sil"</em> düğmeleri kullanılır.</li>
-                    <li><strong>Kayıt düzenleme:</strong> Girdi, süreç ve çıktı kayıtları sonradan düzenlenebilir veya silinebilir.</li>
+                    <li><strong>1. Hangi ürün?</strong> Listeden ürünü seçin ya da "Listede yok" seçeneğiyle adını yazın. Dönem seçmek isteğe bağlıdır; <em>"➕ Yeni Dönem"</em>, <em>"✏️ Düzenle"</em> ve <em>"🗑️ Sil"</em> düğmeleri kullanılır.</li>
+                    <li><strong>2. Ne yapmak istiyorsunuz?</strong> 📥 Harcama / Malzeme, ⚙️ Yaptığım İş, 📤 Hasat, 📊 Sonuçları Gör veya 🗂️ Tüm Ürünler düğmesine dokunun.</li>
+                    <li><strong>Formlar:</strong> Temel alanlar görünür; diğerleri <em>"➕ Ayrıntı ekle"</em> altındadır. Gelir hesabı için hasatta birim fiyatı girin.</li>
+                    <li><strong>Kayıt düzenleme:</strong> ✏️ ve 🗑️ düğmeleri yöneticiye ve kaydı ekleyen kişiye görünür.</li>
                 </ul>
 
-<h3>Üretim Dönemi (Cycle) Yönetimi:</h3>
+                <h3>🍽️ Beslemeler</h3>
+                <ul>
+                    <li><strong>Ad ekleme:</strong> Neyi beslediğinizi (örn. Kırmızı Kaliforniya solucanı) yazıp <em>"➕ Ekle"</em> düğmesine basın. Henüz kaydı olmayan bir adı yönetici veya ekleyen kişi silebilir.</li>
+                    <li><strong>Kayıt:</strong> Ada dokunun; tarihi, isterseniz kap/kasayı ve verdiğiniz kiloları girip <em>"💾 Kaydet"</em> düğmesine basın: Bokashi atığı, çay/kahve, sebze/meyve, karton/kâğıt, hazır yem, diğer.</li>
+                    <li><strong>Takip:</strong> Toplam verilen miktarlar ve geçmiş kayıtlar her ad için ayrı listelenir; CSV (Excel) indirme tüm beslemeleri içerir.</li>
+                    <li><strong>Not:</strong> Burada yazılan bokashi miktarı Bokashi Takip bölümündeki kayıtlardan otomatik düşülmez.</li>
+                </ul>
+
+                <h3>Üretim Dönemi (Cycle) Yönetimi:</h3>
                 <p>
                     Her ürün için farklı üretim dönemleri tanımlanabilir (Örn: <em>2026 İlkbahar Serası</em>, <em>2026 Yaz Açık Tarla</em>). Dönem kaydında:
                 </p>
@@ -1199,22 +1202,22 @@
                     <li><strong>Dönem Durumu:</strong> <code>Planlandı</code>, <code>Devam Ediyor</code>, <code>Tamamlandı</code> veya <code>İptal</code>.</li>
                 </ul>
 
-                <h3>Alt Sekmeler ve Veri Girişleri:</h3>
+                <h3>Üretimlerim Bölümleri:</h3>
                 <div class="feature-grid">
                     <div class="feature-card">
-                        <h4><span>📊</span> 1. Genel Bakış (Analiz)</h4>
-                        <p>Dönem hedefi gerçekleşme yüzdesi çubuğu, 8 KPI özet kartı (Girdi, Çıktı, Süreç, Maliyet, Gelir, Net Kâr/Zarar, Fire Oranı, Verim kg/m²), maliyet çubuk grafiği, çıktı zaman çizelgesi, toprak ve sensör ölçüm ortalamaları.</p>
+                        <h4><span>📊</span> 1. Sonuçları Gör</h4>
+                        <p>Hasat, maliyet, tahmini gelir ve net sonuç ilk bakışta görünür; dönem hedefi de üstte yer alır. "📋 Tüm ayrıntılar ve grafikler" altında girdi, süreç, fire, verim, grafikler, ölçüm ortalamaları ve son hareketler bulunur.</p>
                     </div>
                     <div class="feature-card">
-                        <h4><span>📥</span> 2. Girdiler</h4>
+                        <h4><span>📥</span> 2. Harcama / Malzeme (Girdi)</h4>
                         <p>Tohum/fide, kompost/gübre, su, bitki koruma, harç, işgücü, enerji vb. Girdinin adı, ölçümü, maliyeti (TL) ve kökeni (kendi üretimimiz, satın alma, bağış, geri dönüşüm).</p>
                     </div>
                     <div class="feature-card">
-                        <h4><span>⚙️</span> 3. Süreç & Sensör Ölçümleri</h4>
+                        <h4><span>⚙️</span> 3. Yaptığım İş (Süreç)</h4>
                         <p>Ekim, sulama, budama, çapalama ve zararlı kontrolü adımları; çalışma süresi (dk), yapan ekip ve çevresel ölçüm değerleri: Sıcaklık (°C), Hava Nemi (%), Toprak Nemi (%), pH ve EC (dS/m).</p>
                     </div>
                     <div class="feature-card">
-                        <h4><span>📤</span> 4. Çıktılar (Hasat & Satış)</h4>
+                        <h4><span>📤</span> 4. Hasat (Çıktı)</h4>
                         <p>Hasat edilen ana ürün, yan ürün veya fire miktarı. Kalite sınıfı (1., 2., 3. Sınıf), birim satış fiyatı (TL/kg) ve hedef (satış, kulüp tüketimi, bağış, stok).</p>
                     </div>
                     <div class="feature-card">
@@ -1531,7 +1534,7 @@
                     </div>
                     <div class="feature-card">
                         <h4><span>🗂️</span> Aviva (Yan Menü) &amp; Üst Arama Çubuğu</h4>
-                        <p>Aviva (Yan Menü) ve Fresh arayüzlerinde üst bardaki arama çubuğundan veya kenar menüden Eagle Ai'ya anında ulaşabilirsiniz.</p>
+                        <p>Aviva ve Nova arayüzlerinde üst bardaki arama çubuğundan veya kenar menüden Eagle Ai'ya anında ulaşabilirsiniz.</p>
                     </div>
                     <div class="feature-card">
                         <h4><span>🫧</span> Yüzen Balon (📱 Mobil)</h4>
@@ -1682,10 +1685,10 @@
                 <p><strong>C:</strong> Giriş ekranındaki "Kulübümüze Katılmak İçin Kayıt Ol" bağlantısına dokunun, Ad Soyad, Sınıf/Şube, e-posta ve şifrenizi girin. Hesabınız Normal Üye olarak açılır; yönetici yetkisi için kulüp öğretmeninize başvurun.</p>
 
                 <h3>S: Temayı veya arayüzü nasıl değiştiririm?</h3>
-                <p><strong>C:</strong> Üst bardaki kullanıcı kartınıza tıklayıp Profilim penceresini açın. "Arayüz Görünümü &amp; Modu" bölümünden Klasik, Yan Menü veya Fresh'i; "Renk Teması Seçimi" bölümünden beş temadan birini seçin. Tercihiniz hesabınıza kaydedilir, başka cihazdan girince aynı açılır.</p>
+                <p><strong>C:</strong> Üst bardaki kullanıcı kartınıza tıklayıp Profilim penceresini açın. "Arayüz Görünümü &amp; Modu" bölümünden Aviva veya Nova'yı; "Renk Teması Seçimi" bölümünden altı temadan birini seçin. Tercihiniz hesabınıza kaydedilir, başka cihazdan girince aynı açılır.</p>
 
                 <h3>S: Telefonda yan menü görünmüyor, sekmelere nasıl geçerim?</h3>
-                <p><strong>C:</strong> Yan Menü arayüzünde telefon ekranında menü gizlidir. Üst bardaki <code>☰</code> düğmesine dokunarak açın; bir sekmeyi seçtiğinizde veya menü dışına dokunduğunuzda kapanır. Dilerseniz Profilim penceresinden Klasik (üst menü) görünüme de geçebilirsiniz.</p>
+                <p><strong>C:</strong> Telefon ekranında menü gizlidir. Üst bardaki <code>☰</code> düğmesine dokunarak açın; bir sekmeyi seçtiğinizde veya menü dışına dokunduğunuzda kapanır.</p>
 
                 <h3>S: Uygulama tamamen kapalıyken de bildirim gelir mi?</h3>
                 <p><strong>C:</strong> Bildirimler panel açıkken veya arka planda çalışırken gelir. Uygulama tamamen kapalıysa bildirim, panel yeniden açıldığında ulaşır; yeni mesajlar her durumda gelen kutunuzda bekler.</p>
@@ -1703,7 +1706,7 @@
                 <p><strong>C:</strong> Sayfanın sağ üst köşesinde yer alan <strong>"📄 PDF Olarak Kaydet / Yazdır"</strong> butonuna tıklayın. Açılan yazdırma penceresinde hedefi <em>"PDF Olarak Kaydet"</em> seçerek dokümanı temiz bir kitapçık formatında bilgisayarınıza veya telefonunuza indirebilirsiniz.</p>
 
                 <h3>S: Eagle Ai'ya nasıl ulaşırım?</h3>
-                <p><strong>C:</strong> Anasayfadaki yeşil "🦅 Eagle Ai" kartından veya Yan Menü arayüzünde menünün altındaki alandan ulaşabilirsiniz. Telefonda ekranın sağ altındaki yeşil 🦅 düğmesine dokunun. Ayrıntılar için Bölüm 15'e bakın.</p>
+                <p><strong>C:</strong> Anasayfadaki yeşil "🦅 Eagle Ai" kartından veya menünün altındaki alandan ulaşabilirsiniz. Telefonda ekranın sağ altındaki yeşil 🦅 düğmesine dokunun. Ayrıntılar için Bölüm 15'e bakın.</p>
 
                 <h3>S: Eagle Ai sesli soru almıyor, ne yapmalıyım?</h3>
                 <p><strong>C:</strong> Sesli dikteyi Chrome, Edge ve Safari destekler; Firefox desteklemez. Chrome'da adres çubuğundaki kilit simgesine tıklayıp Mikrofon iznini "İzin Ver" yapın. Daha önce reddettiyseniz tarayıcı site ayarlarından yeniden açmanız gerekir.</p>

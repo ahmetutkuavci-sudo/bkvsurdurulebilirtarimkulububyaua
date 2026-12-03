@@ -3244,6 +3244,30 @@ body.theme-ocean.ui-modern .nav-link.active {
             #tab-uretim .ur-panel > .ur-grid > .wide { grid-column: span 2; }
             #tab-uretim .ur-panel > .ur-grid > .wide:has(textarea) { grid-column: 1 / -1; }
         }
+        #ur-ana-besleme { width: 100%; max-width: 760px; margin: 0 auto; }
+        .bs-card { background: rgba(255,255,255,0.85); border: 1px solid rgba(2,136,209,0.15); border-radius: 16px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+        .bs-card h3 { margin: 0 0 12px 0; font-size: 16px; color: #01579b; }
+        .bs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .bs-chips:not(:empty) { margin-bottom: 12px; }
+        .bs-chip { border: 1.5px solid rgba(2,136,209,0.35); background: #fff; color: #01579b; border-radius: 999px; padding: 7px 16px; font-weight: 700; font-size: 13px; cursor: pointer; max-width: 100%; word-break: break-word; }
+        .bs-chip.active { background: #0288d1; border-color: #0288d1; color: #fff; }
+        .bs-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .bs-add input { flex: 1 1 160px; max-width: 300px; min-width: 0; }
+        .bs-add .aero-btn { padding: 8px 14px; }
+        .bs-link { border: none; background: none; color: #c62828; font-weight: 700; font-size: 12px; cursor: pointer; }
+        .bs-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+        .bs-two input { width: 100%; min-width: 0; }
+        .bs-yemler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0 12px; }
+        .bs-yem { display: flex; flex-direction: column; align-items: center; gap: 6px; background: rgba(2,136,209,0.06); border: 1px solid rgba(2,136,209,0.14); border-radius: 14px; padding: 12px 8px; text-align: center; cursor: text; }
+        .bs-yem:focus-within { border-color: #0288d1; background: rgba(2,136,209,0.12); }
+        .bs-yem .ic { font-size: 22px; line-height: 1; }
+        .bs-yem .ad { font-size: 12px; font-weight: 700; color: #455a64; min-height: 30px; display: flex; align-items: center; }
+        .bs-yem .kg { display: flex; align-items: center; gap: 4px; background: #fff; border: 1px solid rgba(2,136,209,0.25); border-radius: 10px; padding: 4px 8px; width: 100%; max-width: 120px; }
+        .bs-yem input { border: none !important; outline: none; background: transparent !important; box-shadow: none !important; width: 100%; min-width: 0; padding: 2px !important; text-align: right; font-weight: 800; font-size: 15px; color: #01579b; }
+        .bs-yem em { font-style: normal; font-size: 12px; color: #78909c; font-weight: 700; }
+        .bs-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+        .bs-actions .aero-btn { padding: 10px 22px; font-weight: bold; }
+        @media (max-width: 480px) { .bs-yemler { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bs-actions .btn-green { flex: 1; } }
         .ur-more { margin-top: 10px; }
         .ur-more summary { cursor: pointer; font-weight: 700; font-size: 13px; color: #0277bd; padding: 6px 0; }
         .ur-row > select, .ur-row > input { flex: 1 1 200px; min-width: 0; }
@@ -3929,7 +3953,7 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
     </script>
 
 
-    <script>try{var _v=localStorage.getItem('bkvUIVersion');if(_v==='modern'||_v==='classic'){document.body.classList.add('ui-'+_v);}else if(_v==='fresh'){document.body.classList.add('ui-modern','ui-fresh');}}catch(e){}</script>
+    <script>try{var _v=localStorage.getItem('bkvUIVersion');if(_v==='modern'){document.body.classList.add('ui-modern');}else{document.body.classList.add('ui-modern','ui-fresh');}}catch(e){}</script>
 
     <!-- Uygulama İçi Bildirim Toast Alanı -->
     <div id="app-toast-container"></div>
@@ -3997,9 +4021,6 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
                 </h3>
                 <p style="margin: 0 0 10px 0; font-size: 12px; opacity: 0.8;">Dilediğiniz temalar arasında isteğinizie göre geçiş yapın.</p>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button class="aero-btn ui-version-btn" data-version="classic" onclick="switchUIVersion('classic')" style="flex: 1 1 180px; padding: 10px 12px; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; cursor: pointer;">
-                        <span>💎</span> <span>Fresh</span>
-                    </button>
                     <button class="aero-btn ui-version-btn" data-version="modern" onclick="switchUIVersion('modern')" style="flex: 1 1 180px; padding: 10px 12px; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; cursor: pointer;">
                         <span>🚀</span> <span>Aviva</span>
                     </button>
@@ -4950,13 +4971,14 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
                         </div>
 
                         <div id="ur-ana-besleme" class="ur-wrap" style="display:none;">
-                            <div class="ur-head"><div class="pb-top"><div class="pb-text"><h2>🍽️ Beslemeler</h2><p>Neyi beslediğinizi bir kez ekleyin, sonra ona dokunup verdiklerinizi yazın.</p></div></div></div>
-                            <div class="ur-step">1️⃣ Neyi beslediniz?</div>
-                            <div class="ur-tabs" id="ur-canlilar"></div>
-                            <div class="ur-row">
-                                <input type="text" id="ur-canli-yeni" class="aero-input" maxlength="40" placeholder="Yeni ad yazın">
-                                <button class="aero-btn btn-green" data-act="canli-ekle">➕ Ekle</button>
-                                <button class="aero-btn btn-red" data-act="canli-sil" id="ur-canli-sil" style="display:none;">🗑️ Seçili adı sil</button>
+                            <div class="bs-card">
+                                <h3>🍽️ Neyi beslediniz?</h3>
+                                <div class="bs-chips" id="ur-canlilar"></div>
+                                <div class="bs-add">
+                                    <input type="text" id="ur-canli-yeni" class="aero-input" maxlength="40" placeholder="Yeni ad yazın">
+                                    <button class="aero-btn btn-green" data-act="canli-ekle">➕ Ekle</button>
+                                    <button class="bs-link" data-act="canli-sil" id="ur-canli-sil" style="display:none;">🗑️ Seçili adı sil</button>
+                                </div>
                             </div>
                             <div id="ur-sec-besleme"></div>
                         </div>
@@ -7534,7 +7556,7 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
            🚀 AERO 2.0 DUAL-INTERFACE & KPI ENGINE
            ======================================================== */
         function switchUIVersion(version, showToast = true) {
-            if (version !== 'modern' && version !== 'classic' && version !== 'fresh') version = 'classic';
+            if (version !== 'modern') version = 'fresh';   // eski 'classic' görünümü kaldırıldı → Nova
             localStorage.setItem('bkvUIVersion', version);
             document.body.classList.remove('ui-classic', 'ui-modern', 'ui-fresh');
             if (version === 'fresh') document.body.classList.add('ui-modern', 'ui-fresh');   // Fresh = yan menü düzeni + giriş ekranı teması
@@ -7585,7 +7607,7 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
             }
 
             if (showToast) {
-                const label = version === 'fresh' ? '🌿 Nova' : (version === 'modern' ? '🚀 Aviva' : '💎 Fresh');
+                const label = version === 'fresh' ? '🌿 Nova' : '🚀 Aviva';
                 if (typeof showNotification === 'function') {
                     showNotification(`Arayüz görünümü güncellendi: ${label}`, 'success');
                 }
@@ -7593,7 +7615,7 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
         }
 
         function loadUIVersion() {
-            const ver = localStorage.getItem('bkvUIVersion') || 'classic';
+            const ver = localStorage.getItem('bkvUIVersion') || 'fresh';
             switchUIVersion(ver, false);
         }
 
@@ -14665,23 +14687,23 @@ body.theme-ocean.ui-fresh    { --fr-d:#1d457f; --fr-m:#2869c6; --fr-l:#a5c9fc; -
             solucanId = null;
             ['kap','not','digerad'].concat(YEMLER.map(y => y[0])).forEach(k => $('ur-s-' + k).value = '');
             $('ur-s-date').value = bugun();
-            $('ur-s-baslik').textContent = '2️⃣ Yeni Besleme Kaydı'; $('ur-s-kaydet').textContent = '💾 Kaydet'; $('ur-s-iptal').style.display = 'none';
+            $('ur-s-baslik').textContent = '📝 Yeni Besleme Kaydı'; $('ur-s-kaydet').textContent = '💾 Kaydet'; $('ur-s-iptal').style.display = 'none';
         }
         function renderSolucan() {
             const kap = $('ur-sec-besleme');
             const adlar = canliListe();
             if (adlar.indexOf(canli) < 0) canli = adlar[0] || '';
-            $('ur-canlilar').innerHTML = adlar.map(c => '<button class="portal-subtab-btn' + (c === canli ? ' active' : '') + '" data-act="b-canli" data-id="' + esc(c) + '"><b>' + esc(c) + '</b></button>').join('');
+            $('ur-canlilar').innerHTML = adlar.map(c => '<button class="bs-chip' + (c === canli ? ' active' : '') + '" data-act="b-canli" data-id="' + esc(c) + '">' + esc(c) + '</button>').join('');
             if (!kap.dataset.hazir) {
                 const alan = (k, l, ek) => '<div><label class="ur-lbl">' + l + '</label><input id="ur-s-' + k + '" class="aero-input" ' + ek + '></div>';
-                kap.innerHTML = '<div class="ur-panel"><h3 id="ur-s-baslik"></h3><div class="ur-grid">' +
+                const yem = y => '<label class="bs-yem"><span class="ic">' + y[1].split(' ')[0] + '</span><span class="ad">' + y[1].slice(y[1].indexOf(' ') + 1) + '</span><span class="kg"><input id="ur-s-' + y[0] + '" type="number" step="any" min="0" inputmode="decimal" placeholder="0"><em>kg</em></span></label>';
+                kap.innerHTML = '<div class="bs-card"><h3 id="ur-s-baslik"></h3><div class="bs-two">' +
                     alan('date', 'Tarih', 'type="date"') +
-                    '<div class="wide"><label class="ur-lbl">Hangi kap / kasa? (isteğe bağlı)</label><input id="ur-s-kap" class="aero-input" list="ur-s-kaplar" placeholder="örn. 1 numaralı"><datalist id="ur-s-kaplar"></datalist></div></div>' +
-                    '<div class="ur-sub">Ne kadar verdiniz? (kg olarak, yalnızca verdiklerinizi doldurun)</div><div class="ur-grid">' +
-                    YEMLER.map(y => alan(y[0], y[1] + ' (kg)', 'type="number" step="any" min="0" inputmode="decimal" placeholder="0"')).join('') +
-                    alan('digerad', 'Diğer ise nedir?', 'type="text"') +
-                    '<div class="wide"><label class="ur-lbl">Not (isteğe bağlı)</label><input id="ur-s-not" class="aero-input" placeholder="örn. hangi bokashi kovasından, gözlemleriniz"></div></div>' +
-                    '<div class="ur-row"><button class="aero-btn btn-green" style="flex:1 1 200px; padding:10px; font-weight:bold;" data-act="s-kaydet" id="ur-s-kaydet"></button><button class="aero-btn" data-act="s-iptal" id="ur-s-iptal">✖ Vazgeç</button></div></div>' +
+                    '<div><label class="ur-lbl">Kap / kasa (isteğe bağlı)</label><input id="ur-s-kap" class="aero-input" list="ur-s-kaplar" placeholder="örn. 1 numaralı"><datalist id="ur-s-kaplar"></datalist></div></div>' +
+                    '<div class="ur-sub">Ne kadar verdiniz?</div><div class="bs-yemler">' + YEMLER.map(yem).join('') + '</div><div class="bs-two">' +
+                    alan('digerad', '"Diğer" ise nedir?', 'type="text"') +
+                    alan('not', 'Not (isteğe bağlı)', 'type="text" placeholder="örn. hangi kovadan"') + '</div>' +
+                    '<div class="bs-actions"><button class="aero-btn" data-act="s-iptal" id="ur-s-iptal">✖ Vazgeç</button><button class="aero-btn btn-green" data-act="s-kaydet" id="ur-s-kaydet"></button></div></div>' +
                     '<div id="ur-s-liste" style="margin-top:12px;"></div>';
                 kap.dataset.hazir = 1; solucanFormSifirla();
             }
