@@ -523,6 +523,28 @@
             }
         }
 
+        /* Baskı: sıkı A4 düzeni (bölümler sayfalar arasında akar, boş sayfa kalmaz) */
+        @media print {
+            @page { size: A4; margin: 12mm 11mm; }
+            html, body { font-size: 9.5pt !important; line-height: 1.35 !important; }
+            body * { box-shadow: none !important; text-shadow: none !important; animation: none !important; }
+            .layout-container, .content-area { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+            section { page-break-inside: auto !important; break-inside: auto !important; margin: 0 0 10px 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+            h1 { font-size: 17pt !important; margin: 4px 0 !important; }
+            h2 { font-size: 13pt !important; margin: 10px 0 6px !important; padding-bottom: 3px !important; }
+            h3 { font-size: 11pt !important; margin: 8px 0 4px !important; }
+            h4 { font-size: 10pt !important; margin: 4px 0 2px !important; }
+            h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+            p, ul, ol { margin: 3px 0 5px !important; }
+            li { margin-bottom: 1px !important; font-size: inherit !important; }
+            p, td, th { font-size: inherit !important; }
+            td, th { padding: 3px 6px !important; }
+            tr, li, .callout { break-inside: avoid; page-break-inside: avoid; }
+            .callout { margin: 5px 0 !important; padding: 6px 10px !important; }
+            .content-area div { margin-top: 0; }
+            .content-area img { max-height: 60px; }
+        }
+
         /* Mobil Uyum */
         @media (max-width: 900px) {
             .layout-container {
@@ -599,8 +621,8 @@
                     <span class="meta-pill">🌱 Sürdürülebilir Tarım</span>
                     <span class="meta-pill meta-pill-blue">☁️ Google Cloud Firestore Realtime</span>
                     <span class="meta-pill">📱 PWA Çevrimdışı Destekli</span>
-                    <span class="meta-pill">🚀 Aero 2.0 Üç Arayüz Modu</span>
-                    <span class="meta-pill">🎨 5 Renk Teması</span>
+                    <span class="meta-pill">🚀 Aero 2.0 İki Arayüz Modu</span>
+                    <span class="meta-pill">🎨 6 Renk Teması</span>
                     <span class="meta-pill">📱 Telefon Uyumlu Yan Menü</span>
                     <span class="meta-pill meta-pill-blue">🔔 Mesaj Bildirimleri</span>
                     <span class="meta-pill">🔒 Rol & Cihaz Güvenliği</span>
