@@ -3603,6 +3603,16 @@ body.theme-ocean.ui-modern .nav-link.active {
         }
         /* Bilgisayar/tablet: rozet büyük, yazının sağında (Bokashi kendi ayarını kullanır) */
         @media (min-width:701px){ body .pb-top .pb-badge, body .pb-top.pb-edge .pb-badge, body .pb-right .pb-badge{--pb-h:clamp(80px,7vw,104px)} }
+        /* Büyük ekran ölçeği (%125, %150): yan menü kendi içinde kayar, kısa ekranda sıkışır; geniş kartlar alt alta geçer */
+        @media (min-width:769px){ body.ui-modern #main-sidebar{overflow-y:auto !important;overscroll-behavior:contain} body.ui-modern #main-sidebar > *{flex-shrink:0} }
+        @media (min-width:769px) and (max-height:700px){
+            body.ui-modern #main-sidebar{padding:8px !important}
+            body.ui-modern #main-sidebar button{padding-top:6px !important;padding-bottom:6px !important;margin-top:0 !important;margin-bottom:0 !important;min-height:0 !important}
+        }
+        @media (min-width:769px) and (max-width:1100px){
+            body.ui-modern .main-content *{min-width:0}
+            body.ui-modern .main-content .aero-btn{max-width:100%;white-space:normal}
+        }
         @media print{ .pb-badge{display:none} }
     
         /* =========================================================
